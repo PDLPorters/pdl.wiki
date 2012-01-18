@@ -58,23 +58,23 @@ some formats include NetCDF, HDF5, FITS, raw binary, ASCII tables, etc...
 gif or Postscript format. The commands to generate these graphs are
 very simple to use.
 
-[[image:2D plot example.gif]]
+[[2D_plot_example.gif]]
 
 '''Analysis of 3D data'''. You can make 3D plots in PDL to analyze your data.
 You can rotate and zoom into it interactively using you mouse.
 
-[[image:3D plot example.gif]]
+[[3D_plot_example.gif]]
 
 '''Surface and Contour plots'''. PDL also allows you to make contour and surface
 plots of 3D data.
 
-[[image:Surface plot.gif]]
+[[Surface_plot.gif]]
 
 '''Image data processing'''. There are many built in functions for image
 processing. You can filter images, process them, Fourier transform, etc.
 with PDL.
 
-[[image:Image processing.gif]]
+[[Image_processing.gif]]
 
 '''Signal processing'''. You also have many functions for signal
 processing: Fourier transforms, eigenvectors, etc.
@@ -101,12 +101,12 @@ application you can think of (http://www.cpan.org/).
 '''Scientific functions'''. PDL has many scientific functions
 from Slatec, GSL, Bessel functions, etc...
 
-[[image:Bessel.gif]]
+[[Bessel.gif]]
 
 '''Cartography capabilities'''. PDL has some very powerful functions
 to display data on different mapping projections.
 
-[[image:Mapping.gif]]
+[[Mapping.gif]]
 
 
 
@@ -114,10 +114,10 @@ to display data on different mapping projections.
 create your own GUI applications in a breeze. Perl/Tk is a well
 known and powerful Perl language extension to crete GUI applications.
 
-[[image:GUI.gif]]
+[[GUI.gif]]
 
 '''PDL''' compares very well with other costly numerical calculation packages.
 Have a look at this
 [http://www.freesoftwaremagazine.com/articles/cool_fractals_with_perl_pdl_a_benchmark benchmark].
 
-[[image:benchmark.jpeg]].
+[[benchmark.jpeg]].
