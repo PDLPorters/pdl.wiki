@@ -86,6 +86,7 @@ of a well established language (Perl). Perl is one of the languages with
 the highest number of add on packages for any kind of programming
 application you can think of (http://www.cpan.org/).
 
+```
  #!/usr/bin/perl -w 
  use PDL;
  use PDL::Graphics::PGPLOT::Window;
@@ -95,6 +96,7 @@ application you can think of (http://www.cpan.org/).
  $y=bessj0($x);
  $w->line($x,$y,{Title=>'Bessel',XTitle=>'x',YTitle=>'y'});
  $w->close;
+```
 
 '''Scientific functions'''. PDL has many scientific functions
 from Slatec, GSL, Bessel functions, etc...
