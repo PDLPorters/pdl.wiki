@@ -1,0 +1,26 @@
+The "Getting Started with PDL" is a wikibook to
+get you up and running with PDL in no time.
+Soon you will be performing numerical
+calculations and plots easily.
+
+The Contents of "Getting Started with PDL" are:
+
+# [[The power of PDL]]
+# [[Installing PDL the quick and easy way]]
+# [[Installing PDL Manually]]
+# [[The PDL environment]]
+# [[Reading and writing data]]
+# 2-D Plotting
+# [[Introduction to PDL Threading]]
+# Signal Processing.
+# Surface and Contour Plotting
+# Image processing
+# 3-D_Plotting
+# PDL::PP Basics: [[Using Inline::Pdlpp]]
+# Mapping
+# Plotting Irregularly-Gridded Data.
+# [[Animation with SDL]]
+# Programming in PDL.
+# Manipulating Data.
+# Creating a GUI interface with Perl/Tk.
+# Where to go from here.
