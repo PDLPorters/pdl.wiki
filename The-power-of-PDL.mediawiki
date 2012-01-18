@@ -24,6 +24,7 @@ create and manipulate data. It has many more of these type of
 functions than any other language of its type. They are also
 easy to use with a clear Perl syntax.
 
+```
   perldl> $x=zeroes(3,2)->xlinvals(-2,2)
   perldl> print $x
   [
@@ -48,6 +49,7 @@ easy to use with a clear Perl syntax.
    [1 0]
    [0 1]
   ]
+```
 
 '''Read and write data'''. You can read almost any type of data from PDL,
 some formats include NetCDF, HDF5, FITS, raw binary, ASCII tables, etc...
