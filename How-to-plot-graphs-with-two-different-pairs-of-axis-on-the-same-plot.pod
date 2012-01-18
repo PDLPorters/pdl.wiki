@@ -4,6 +4,7 @@ to use PGPLOT.
 
 You would need to run a program like this
 
+```
  #!/usr/bin/env perl
  
  use PDL;
@@ -31,5 +32,6 @@ You would need to run a program like this
  $w->line($x,$z,{Color=>'red'});
 
 To get a figure like this
+```
 
 [[twoaxis.gif]]
