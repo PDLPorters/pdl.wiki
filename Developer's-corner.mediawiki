@@ -1,7 +1,7 @@
 This page contains documentation and links related to the
 maintenance and development of the Perl Data Language.
 
-==[[PDL_way_forward_draft|Development Ideas]]==
+==Development Ideas==
 
 This is meant to be a collection of ideas currently floating
 around the PDL mailing list for current and future development.
