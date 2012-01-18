@@ -16,7 +16,7 @@ very often.
 '''PDL''' runs on many different platforms (Windows, UNIX, Linux, OS X). And it
 is free!!
 
-[[image:free.jpeg]]
+[[free.jpeg]]
 
 '''Create and manipulate data'''. PDL has many built in powerful
 functions which
