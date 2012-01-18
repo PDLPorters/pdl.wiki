@@ -16,4 +16,4 @@ To just see a list of available colour tables, use:
   perl -e 'use PDL::Graphics::LUT;foreach(lut_names()){print"$_\n";}'
 ```
 
-[[image:ColorTables.png]]
+[[ColorTables.png]]
