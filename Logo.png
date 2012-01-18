@@ -1,0 +1,272 @@
+<!doctype html>
+<!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"><![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="no-js ie7"><![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="no-js ie8"><![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="no-js ie9"><![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--><html lang="en" class="no-js"><!--<![endif]-->
+    <head>
+        
+        <meta charset="utf-8">
+        <!--SourceForge.net: Find and Build Open Source Software-->
+        <!--Copyright (c) 1999-2012 SourceForge, Inc. All rights reserved.-->
+        <!-- Create Server: sfs-web-23 -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                        <meta name="description" content="SourceForge.net. Fast, secure and free downloads from the largest Open Source applications and software directory." />
+                <meta name="keywords" content="Open Source, Development, Community, Source Code, Downloads, Software" />
+                <title>SourceForge.net: Log In to SourceForge.net</title>        <link href='//fonts.googleapis.com/css?family=Ubuntu:regular,bold' rel='stylesheet' type='text/css'>
+                <style type="text/css">
+            @font-face {
+                font-family: "Pictos";
+                src: url('https://static.sourceforge.net/include/fonts/sftheme/pictos-web.eot');
+                src: local("☺"), url('https://static.sourceforge.net/include/fonts/sftheme/pictos-web.woff') format('woff'), url('https://static.sourceforge.net/include/fonts/sftheme/pictos-web.ttf') format('truetype'), url('https://static.sourceforge.net/include/fonts/sftheme/pictos-web.svg') format('svg');
+            }
+        </style>
+        <link rel="stylesheet" type="text/css" href="https://static.sourceforge.net/css/develop/style.php?secure=1&amp;1325649823" media="all" />
+        <link rel="stylesheet" type="text/css" href="https://static.sourceforge.net/css/develop/global.php?secure=1&amp;1325649823" media="all" />
+        
+        <link rel="stylesheet" type="text/css" href="https://static.sourceforge.net/css/neotheme/sfx.css?1325649823" media="all" />
+                                                               <!--   -->
+        <script type="text/javascript" src="https://static.sourceforge.net/include/js/sftheme/modernizr.custom.90514.js"></script>
+        <script type="text/javascript" src="https://static.sourceforge.net/include/jquery/jquery-1.3.2.min.js"></script>
+        <script type="text/javascript">
+            
+                jQuery.noConflict();
+            
+        </script>
+
+        <script type="text/javascript" src="https://static.sourceforge.net/include/jquery/jquery.cookie.js"></script>
+                                        <script type="text/javascript">
+            openid_img_path = "https://static.sourceforge.net/include/openid-selector/images/";
+        </script>
+        <link rel="stylesheet" type="text/css" href="https://static.sourceforge.net/include/openid-selector/css/openid.css" />
+        <script src="https://static.sourceforge.net/include/openid-selector/js/openid-jquery.js" type="text/javascript"></script>
+    
+                            <script type="text/javascript">
+                        var _visitor = "670495ca4f05cb306ff02f126dbd8b9e";
+            var jsonly = document.createElement('link');
+            jsonly.setAttribute('rel', 'stylesheet');
+            jsonly.setAttribute('type', 'text/css');
+            jsonly.setAttribute('href', 'https://static.sourceforge.net/css/phoneix/jsonly.css?secure=1&amp;1325649823');
+            document.getElementsByTagName('head')[0].appendChild(jsonly);
+                    </script>
+                                <script type="text/javascript" src="https://static.sourceforge.net/include/c_jquerytip.js"></script>
+        <link rel="stylesheet" href="https://static.sourceforge.net/css/phoneix/jquery.cluetip.php?secure=1" media="screen"/>
+                <script type="text/javascript">
+        //<![CDATA[
+
+            var ie6SelectsShowing = true;
+            function toggleIE6Selects(){
+                if(jQuery.browser.msie && jQuery.browser.version == '6.0'){
+                    if(ie6SelectsShowing){
+                        jQuery('select').hide();
+                        ie6SelectsShowing = false;
+                    } else {
+                        jQuery('select').show();
+                        ie6SelectsShowing = true;
+                    }
+                }
+            }
+            jQuery(function(){
+                jQuery('.pop').cluetip({sticky: true, titleAttribute: 'title', local:true, cursor: 'pointer', dropShadow: true, activation: 'click' });
+                jQuery('.jt').cluetip({cluetipClass: 'jtip', positionBy: false, arrows: false, dropShadow: true, local:true, mouseOutClose: true});
+                jQuery('.jt_sticky').cluetip({cluetipClass: 'jtip', positionBy: false, arrows: false, dropShadow: true, local:true, closePosition: 'title', sticky:true});
+                jQuery('.ph_sticky').click(toggleIE6Selects).cluetip({cluetipClass: 'default', arrows: false, cursor: 'pointer', dropShadow: true, local:true, closePosition: 'title', sticky:true, activation: 'click', onShow: function(){jQuery('#cluetip-close a').click(toggleIE6Selects);}});
+                jQuery('.ajax_sticky').cluetip({cluetipClass: 'default', width: '400', cursor: 'pointer', positionBy: 'mouse', arrows: false, dropShadow: true, closePosition: 'title', sticky:true, ajaxSettings: {success: function(msg){alert( "Data Saved: " + msg );}}});
+            });
+        //]]>
+        </script>
+                                            <!-- DoubleClick Random Number -->
+    <script type="text/javascript">var dfp_ord=Math.random()*10000000000000000; var dfp_tile = 1; var dfp_ptile = 1;</script>
+    <!-- End DoubleClick Random Number -->
+    <!-- After META tags -->
+                                    
+        <script type="text/javascript" src="https://static.sourceforge.net/sfx.js"></script>
+        
+            <script type="text/javascript">
+                        var _gaq = _gaq || [];
+            _gaq.push(['_setAccount', 'UA-32013-6']);
+            _gaq.push(['_setCustomVar', 1, 'Page Type', 'login', 3]);                                                _gaq.push(['_trackPageview']);
+            _gaq.push(['_trackPageLoadTime']);
+            (function() {
+                var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+                ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(ga);
+            })();
+        </script>
+        </head>
+
+    <body id="c2" class="short-head">
+    
+    <!--[if IE 7]><div id="ie7only"><![endif]-->
+    <!--[if IE 6]><div id="ie6only"><![endif]-->
+    <!--[if IE]><div id="ieonly"><![endif]-->
+        
+        <div id="doc3" class="login">
+            <header id="site-header">
+                <div class="wrapper">
+                    <a href="/" class="logo">
+                        <span>SourceForge</span>
+                    </a>
+                    <form method="get" action="/directory/">
+                        <input type="text" id="words" name="q" placeholder="Find Open Source Software">
+                    </form>
+                    <nav id="nav-site">
+                        <a href="/directory/" title="Browse our software.">Browse</a>
+                        <a href="/blog/" title="Read the latest news from the SF HQ.">Blog</a>
+                        <a href="/support" title="Contact us for help and feedback.">Support</a>
+                        <a href="http://jobs.sourceforge.net/" onClick="_gaq.push(['_trackEvent', 'GlobalNavbarClick', 'Jobs']);">Jobs</a>
+                                                <a href="https://sourceforge.net/user/registration" onClick="_gaq.push(['_trackEvent', 'GlobalNavbarClick', 'Newsletters']);">Newsletters</a>
+                                                <a href="http://geek.net/events/" onClick="_gaq.push(['_trackEvent', 'GlobalNavbarClick', 'Resources']);">Resources</a>
+                    </nav>
+                    <nav id="nav-account">
+                                                <a href="https://sourceforge.net/user/registration">Register</a>
+                        <a href="https://sourceforge.net/account/login.php">Log In</a>
+                                            </nav>
+                </div>
+            </header>
+            <div id="bd" class="inner-bd">
+                <div id="doc4" class="yui-t6">
+                                                            <div id="breadcrumbs">
+                                                    <a href="/">Home</a>
+ / <a href="/account/login.php?return_to=https%3A%2F%2Fsourceforge.net%2Fapps%2Fmediawiki%2Fpdl%2Fnfs%2Fproject%2Fp%2Fpd%2Fpdl%2Fc%2Fc9%2FLogo.png"  class="selected">Log in</a>
+                                            </div>
+                    <!-- begin content -->
+    
+
+
+
+<script type="text/javascript">
+
+	jQuery(document).ready(function() {
+	    openid.init('openid_identifier');
+	});
+
+</script>
+
+
+	
+<div id="securemodeTip" class="hide">Bind this session to my IP address so that only this internet connection can access it.</div>
+<div id="remembermeTip" class="hide">Remember my login session for two weeks so that I can come back without logging in.</div>
+
+<div class="yui-g" style="margin: 1em auto 2em; width: 60em">
+	<div class="yui-u first">
+							<h3 class="titlebar">Log in with a SourceForge account</h3>
+				<form action="https://sourceforge.net/account/login.php" method="post" name="login_userpw">
+								<input type="hidden" name="_visit_cookie" value="670495ca4f05cb306ff02f126dbd8b9e" />
+				<input type="hidden" name="return_to" value="https://sourceforge.net/apps/mediawiki/pdl/nfs/project/p/pd/pdl/c/c9/Logo.png" />
+				<input type="hidden" name="ssl_status" value="" />
+				                <p>Enter your account info:</p>
+				<fieldset style="padding: 0">
+					<legend>Log in</legend>
+                        <div class="login_credentials">
+                            <div style="padding: 0.2em 0pt 0.2em 4em; margin-top: 0.5em;"><div class="login_left">Username:</div><div><input type="text" name="form_loginname" maxlength="15" value="" style="padding: .2em; border: 1px solid #789" /></div></div>
+                            <div style="padding: 0.2em 0pt 0.2em 4em; margin-top: 0.5em;"><div class="login_left">Password:</div><div><input type="password" name="form_pw" maxlength="32" style="padding: .2em; border: 1px solid #789" /></div></div>
+                        </div>
+				        					    <div style="padding: 22px 0.5em 0.5em 5em;"><div class="login_left"><input type="checkbox" name="form_rememberme" id="remember_usernamepwd" value="yes" style="padding: .5em; border: 1px solid #789; vertical-align: middle;" /></div> <label for="remember_usernamepwd" style="padding-top: .5em;">Remember Me <a class="jt tip" href="#remembermeTip" rel="#remembermeTip" title="Help" style="margin-left: .5em; text-decoration: none; font-size: 85%;">?</a></label></div>
+						                        						<div style="padding: 0.5em 0.5em 0.5em 6em;"><div class="login_left">&nbsp;</div><div><input type="submit" name="login" value="Log in" /></div></div>
+				</fieldset>
+				</form>
+
+				<p style="border: 2px solid #eee; background: #f5f5f5; text-align: center; line-height: 160%;">
+					<a href="/account/registration/recover.php">Forgot your username/password?</a><br /><br />
+					Need an account on SourceForge.net?<br /><strong><a href="/user/registration/">Create Account</a></strong><br/><br/>
+				</p>
+				</div>
+		<div class="yui-u">
+		<div style="text-align: left; margin-left: 2em">
+			                <div id="passwordTip" class="hide">Your current SourceForge.net password is required for increased security before you can alter the OpenID accounts associated with your SourceForge.net account.</div>
+				<h3 class="titlebar">Log in with <span id="openid_title_graphic">OpenID</span></h3>
+				<form action="https://sourceforge.net/account/login.php" method="post" id="openid_form" name="login_openid">
+								<input type="hidden" name="_visit_cookie" value="670495ca4f05cb306ff02f126dbd8b9e" />
+				<input type="hidden" name="return_to" value="https://sourceforge.net/apps/mediawiki/pdl/nfs/project/p/pd/pdl/c/c9/Logo.png" />
+
+				<fieldset style="padding: 0">
+				    				    
+				    
+        <input type="hidden" name="action" value="verify" />
+
+             <fieldset>
+                <legend>Sign-in or Create New Account</legend>
+
+                <div id="openid_choice">
+                        <p>Please click your account provider:</p>
+                        <div id="openid_btns"></div>
+                        </div>
+
+                        <div id="openid_input_area" style="width: 310px; text-align: center;">
+                                <input id="openid_identifier" name="openid_identifier" type="text" value="http://" style="border: 1px solid #789; padding: 0.2em;"/>
+                        </div>
+                        <noscript>
+                        <p>OpenID is service that allows you to log-on to many different websites using a single indentity.
+                        Find out <a href="http://openid.net/what/">more about OpenID</a> and <a href="http://openid.net/get/">how to get an OpenID enabled account</a>.</p>
+                        </noscript>
+             </fieldset>
+        					
+											    <div style="padding: 0.5em 0.5em 0.5em 4em;"><div class="login_left"><input type="checkbox" name="form_rememberme" id="remember_openid" value="yes" style="padding: .5em; border: 1px solid #789; vertical-align: middle;" /></div> <label for="remember_openid" style="padding-top: .5em;">Remember Me <a class="jt tip" href="#remembermeTip" rel="#remembermeTip" title="Help" style="margin-left: .5em; text-decoration: none; font-size: 85%;">?</a></label></div>
+						                        						<div style="padding: 0.5em 0.5em 0.5em 5em;"><div class="login_left">&nbsp;</div><div><input type="submit" name="login_openid" value="Log in" /></div></div>
+				</fieldset>
+				</form>
+
+				<p style="border: 2px solid #eee; background: #f5f5f5; text-align: center; line-height: 160%;">
+				<a href="http://p.sf.net/sourceforge/openidfaq">Problems logging in with OpenID?</a><br /><br />
+				OpenID eliminates the need for multiple usernames across different websites. <br /><strong><a href="http://p.sf.net/sourceforge/openid">Learn more</a> - <a href="http://openid.net/get/">Get an OpenID</a></strong></p>
+					</div>
+	</div>
+	</div>
+
+
+            </div>
+        </div>
+
+    <footer id="site-footer">
+        <hr>
+        <nav>
+            <a href="http://twitter.com/sfnet_ops">Status</a>
+            <a href="http://geek.net/terms-of-use">Terms</a>
+            <a href="http://geek.net/privacy-statement">Privacy</a>
+            <a href="http://geek.net/advertise/">Advertise</a>
+            <a href="/about">About</a>
+            <a href="http://html5center.sourceforge.net/blog/">HTML5 Center</a>
+            <a href="http://sourceforge.jp/">SourceForge.JP</a>
+        </nav>
+        <div id="copyright">
+            &copy; 2012 <a href="http://geek.net" title="Network which provides and promotes Open Source software downloads, development, discussion and news.">Geeknet, Inc.</a>
+        </div>
+    </footer>
+        <!--[if lt IE 7 ]>
+    <script type="text/javascript" src="https://static.sourceforge.net/include/js/sftheme/dd_belatedpng.js"></script>
+    <script> DD_belatedPNG.fix('img, .png_bg'); //fix any <img> or .png_bg background-images </script>
+    <![endif]-->
+<!--[if IE]></div><![endif]-->
+<!--[if IE 6]></div><![endif]-->
+<!--[if IE 7]></div><![endif]-->
+
+    
+    <!-- Begin comScore Tag -->
+    <script>
+        document.write(unescape("%3Cscript src='" + (document.location.protocol == "https:" ? "https://sb" : "http://b") + ".scorecardresearch.com/beacon.js' %3E%3C/script%3E"));
+    </script>
+    <script>
+        COMSCORE.beacon({
+            c1:2,
+            c2:6035546,
+            c3:"",
+            c4:"",
+            c5:"",
+            c6:"",
+            c15:""
+        });
+    </script>
+    <noscript>
+        <img src="http://b.scorecardresearch.com/p?c1=2&amp;c2=6035546&amp;c3=&amp;c4=&amp;c5=&amp;c6=&amp;c15=&amp;cj=1" />
+    </noscript>
+    <!-- End comScore Tag -->
+    
+
+
+
+
+        </div>
+    </body>
+</html>
