@@ -46,7 +46,7 @@ There are many places one can ask questions and report bugs regarding Perl modul
 
 A question in one of the various fora (including CPAN bug reports and the PDL wiki comments) is not likely to be seen and answered in a timely manner.  The PDL community primarily uses the [http://pdl.perl.org/?page=mailing-lists mailing lists] for questions and [http://sourceforge.net/tracker/?func=browse&group_id=612&atid=100612 SourceForge] for bug reports.
 
-== [[Developer's Corner]] ==
+== Developer's Corner ==
 
 The [http://pdl.perl.org/?page=mailing-lists Mailing Lists] offer a great forum for discussing ideas, but not for organizing them.  The [[Developer's Corner]] is a place for the developers and any other interested PDL folk to flesh-out and organize the directions for future development.
 
