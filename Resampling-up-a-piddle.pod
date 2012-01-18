@@ -72,5 +72,5 @@ A simple Benchmark test with an input piddle of 5000 x 3000 with n = 10 yielded 
     dummy took  0 wallclock secs ( 0.28 usr +  0.23 sys =  0.51 CPU)
     clump took  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)
 
-The fastest method, C<clump()>, uses the threading engine, which is quite fast, and produces a full-size output copy only once. The rescale2d and reshape methods both make at least two copies of the data and probably break L2 cache.   Direct indexing can be generalized beyond this affine expansion but is very slow -- mostly because of the additional memory overhead (and CPU cache breakage) required to calculate and access the index variable, which is several times larger than the data.
+The fastest method, C<clump>, uses the threading engine, which is quite fast, and produces a full-size output copy only once. The C<rescale2d> and C<reshape> methods both make at least two copies of the data and probably break L2 cache.   Direct indexing can be generalized beyond this affine expansion but is very slow -- mostly because of the additional memory overhead (and CPU cache breakage) required to calculate and access the index variable, which is several times larger than the data.
 =cut
