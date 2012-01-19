@@ -1,4 +1,4 @@
-=pod
+=head1 How to call C functions from PDL
 
 You have a C function that performs some numerical
 computation and you want to call it from within L<PDL>.
