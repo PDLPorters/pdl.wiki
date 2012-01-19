@@ -25,7 +25,7 @@ You could write that even more compactly by not even assigning the start and nex
   $deltas = $time_series(1:-1) - $time_series(0:-2);
   analyze_time_distr($deltas);
 
-Note - I assume you've L<use>d NiceSlice in all of these.
+Note - I assume you've C<use>d L<PDL::NiceSlice> in all of these.
 
 To do: discuss using L<Inline::Pdlpp>
 
