@@ -16,7 +16,7 @@ If you want to get started with the PDL documentation on this wiki, start here:
 
 [[PDL for IDL users]] - a quick reference and migration guide for people who are used to IDL
 
-[[A Map of PDL Users Worldwide]] - a quick view of PDL users, where they are and how they use PDL
+L<A Map of PDL Users Worldwide|http://punkish.org/PDL-Users-Worldwide> - a quick view of PDL users, where they are and how they use PDL
 
 =head2 Installation Information
 
