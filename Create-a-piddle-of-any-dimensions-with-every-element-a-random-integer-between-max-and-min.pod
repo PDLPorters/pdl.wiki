@@ -1,4 +1,4 @@
-=pod
+=head1 Create a piddle of any dimensions with every element a random integer between max and min
 
     perldl> $a = (( (zeroes( <dim> [, <dim> ..] ))->random * ( <max> - <min> + 1 )) + <min> )->floor
 
