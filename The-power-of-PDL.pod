@@ -135,8 +135,7 @@ known and powerful Perl language extension to crete GUI applications.
 [[GUI.gif]]
 
 PDL compares very well with other costly numerical calculation packages.
-Have a look at this
-L<http://www.freesoftwaremagazine.com/articles/cool_fractals_with_perl_pdl_a_benchmark benchmark>.
+Have a look at this L<benchmark|http://www.freesoftwaremagazine.com/articles/cool_fractals_with_perl_pdl_a_benchmark>.
 
 [[benchmark.jpeg]]
 
