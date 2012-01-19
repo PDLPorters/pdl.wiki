@@ -1,7 +1,7 @@
 =pod
 
 You have a C function that performs some numerical
-computation and you want to call it from within PDL.
+computation and you want to call it from within L<PDL>.
 
 Assume you have a function like the following
 in a file called F<suma.c>:
@@ -65,12 +65,12 @@ We can now compile and run the program to see the results:
  2 : cos(3.000000) + 7.000000 = 6.010007
  3 : cos(4.000000) + 8.000000 = 7.346356
 
-Now we want to make a PDL module called '''Suma'''
-that will allow us to access the '''suma''' function
+Now we want to make a PDL module called C<Suma>
+that will allow us to access the C<suma> function
 from within PDL. Note the important name change (uppercase) between
-the name of the C function and filename, '''suma''' and '''suma.c''', and the name of the PDL module or package to include the C function,
-'''Suma'''. The easiest way to do this is to use the '''PDL::PP'''
-module. It is documented in L<PDL::PP documentation|http://pdl.sourceforge.net/PDLdocs/PP.html> and in the L<PDL FAQs|http://pdl.sourceforge.net/FAQ/>. We can generate the '''PDL::PP''' definition code in a file called '''Suma.pd''',
+the name of the C function and filename, C<suma> and F<suma.c>, and the name of the PDL module or package to include the C function,
+C<Suma>. The easiest way to do this is to use the L<PDL::PP>
+module. It is documented in L<PDL::PP documentation|http://pdl.sourceforge.net/PDLdocs/PP.html> and in the L<PDL FAQs|http://pdl.sourceforge.net/FAQ/>. We can generate the PDL::PP definition code in a file called F<Suma.pd>,
 
  $VERSION = '0.1';
  
@@ -84,13 +84,13 @@ module. It is documented in L<PDL::PP documentation|http://pdl.sourceforge.net/P
  
  pp_done();
   
-Most of the contents of the '''Suma.pd''' file should be self explanatory.
+Most of the contents of the F<Suma.pd> file should be self explanatory.
 Note the special syntax
 
   $SIZE(n)
 
-which tells '''PDL::PP''' to use the size of the piddles as input to
-the '''suma''' C function. 
+which tells PDL::PP to use the size of the piddles as input to
+the C<suma> C function. 
 
 Also worth noting is the
 
@@ -98,12 +98,12 @@ Also worth noting is the
 
 prependend to what we want to be the output parameters of the
 C function. This is important because it will allow us to call
-the '''suma''' function within PDL with an output parameter as will
+the C<suma> function within PDL with an output parameter as will
 be shown below.
 
 Now comes the tricky part. We want to compile everything together
-and make PDL be aware of our newly created '''suma''' function inside
-PDL. For this the best thing is to copy the '''Makefile.PL''' file shown
+and make PDL be aware of our newly created C<suma> function inside
+PDL. For this the best thing is to copy the F<Makefile.PL> file shown
 here:
 
  # Use this as a template for the Makefile.PL for
@@ -148,9 +148,9 @@ separated by spaces in the
 
  for $file ( qw( suma ) ) {
 
-line. Note that the files are listed without the '''c''' extension.
+line. Note that the files are listed without the F<.c> extension.
 You should also change the name of the current module,
-'''Suma''', to the name you want to give to your newly created
+C<Suma>, to the name you want to give to your newly created
 PDL module all throughout your F<Makefile.PL>.
 This F<Makefile.PL> is designed to work automatically,
 if it does not work for you, try with a more manual
