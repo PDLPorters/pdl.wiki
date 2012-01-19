@@ -1,7 +1,9 @@
-This page contains documentation and links related to the
-maintenance and development of the Perl Data Language.
+=head1 Developer's Corner
 
-==Development Ideas==
+This page contains documentation and links related to the
+maintenance and development of the L<Perl Data Language|PDL>.
+
+=head2 Development Ideas
 
 This is meant to be a collection of ideas currently floating
 around the PDL mailing list for current and future development.
@@ -16,24 +18,53 @@ move forward with PDL.
 
 The list is long but there are some major thoughts and key ideas that stick out:
 
-# [[PDL_way_forward_draft#General Thoughts|General Thoughts]]
-# [[PDL_way_forward_draft#Modularize PDL|Modularize PDL]]
-# [[PDL_way_forward_draft#Better Handling of External Dependencies|Better Handling of External Dependencies]]
-# [[PDL_way_forward_draft#Provide a Baseline Default 2D and 3D Graphics Capability|Provide a Baseline Default 2D and 3D Graphics Capability]]
-# [[PDL_way_forward_draft#Documentation and Usability Fixes|Documentation and Usability Fixes]]
-# [[PDL_way_forward_draft#Build Process Fixes|Build Process Fixes]]
-# [[PDL_way_forward_draft#Computational Improvements|Computational Improvements]]
-# [[PDL_way_forward_draft#Padre Development for Strawberry Perl Pro Release|Padre Development for Strawberry Perl Pro Release]]
-# [[PDL_way_forward_draft#Coordinate PDL Plans with Perl6|Coordinate PDL Plans with Perl6]]
+=over
 
+=item * 
 
-==Accessing the latest from Git==
+[[PDL_way_forward_draft#General Thoughts|General Thoughts]]
 
-The first step in developing PDL is getting the source files from the Git repository on Sourceforge.  To begin, [http://book.git-scm.com/2_installing_git.html you should install Git].  Once you've done that, go to an appropriate directory and issue this command:
+=item *
+
+[[PDL_way_forward_draft#Modularize PDL|Modularize PDL]]
+
+=item *
+
+[[PDL_way_forward_draft#Better Handling of External Dependencies|Better Handling of External Dependencies]]
+
+=item *
+
+[[PDL_way_forward_draft#Provide a Baseline Default 2D and 3D Graphics Capability|Provide a Baseline Default 2D and 3D Graphics Capability]]
+
+=item *
+
+[[PDL_way_forward_draft#Documentation and Usability Fixes|Documentation and Usability Fixes]]
+
+=item *
+
+[[PDL_way_forward_draft#Build Process Fixes|Build Process Fixes]]
+
+=item *
+
+[[PDL_way_forward_draft#Computational Improvements|Computational Improvements]]
+
+=item *
+
+[[PDL_way_forward_draft#Padre Development for Strawberry Perl Pro Release|Padre Development for Strawberry Perl Pro Release]]
+
+=item *
+
+[[PDL_way_forward_draft#Coordinate PDL Plans with Perl6|Coordinate PDL Plans with Perl6]]
+
+=back
+
+=head2 Accessing the latest from Git
+
+The first step in developing PDL is getting the source files from the Git repository on Sourceforge.  To begin, L<you should install Git|http://book.git-scm.com/2_installing_git.html>.  Once you've done that, go to an appropriate directory and issue this command:
 
  git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl
 
-After running this command, you should have a copy of the current state of PDL in a subdirectory named 'pdl'.  You can then edit the files as you like.  As you are going along, you should regularly commit your changes to your local repository by issuing a command like this:
+After running this command, you should have a copy of the current state of PDL in a subdirectory named F<pdl>.  You can then edit the files as you like.  As you are going along, you should regularly commit your changes to your local repository by issuing a command like this:
 
  git commit -a
 
@@ -43,33 +74,57 @@ at which point you will be put into your normal text editor so that you can expl
 
 I could go into further details, but I believe that most of this (and much more yet to be added) should be put into a PDL-Git best-practices page, so I will hold off for now.
 
-==Pushing commits==
+=head2 Pushing commits
 
 Note that if you have developer access and you want to push your most recent work back to the repository at Sourceforge, you will need to set up your local repository's remote-configuration option to use the ssh protocol.  A command along these lines should work:
 
  git config remote.origin.url ssh://YOUR-USER-NAME@pdl.git.sourceforge.net/gitroot/pdl/pdl
 
 
-==Modifying the Website==
+=head2 Modifying the Website
 
 Daniel did a big rewrite of the website, so many things do not work like they used to.  The site now makes heavy use of PHP (instead of the previous Server Side Includes), and he also installed some Javascript libraries to make the banner, the front page slideshow, and the interactive installation instructions.  If you want to make an edit to the website, here are the steps:
 
-#pull the latest pdl-www git repository.
-#set up two convenience aliases (see below) in your ~/.bashrc or ~/.profile or wherever is appropriate on your machine.
-#make your changes, use pdl-www-sync-test to push them to /future, iterate until satisfied.
-#use pdl-www-sync to push your changes to the main site.
-#use the standard git ''status'', ''diff'', ''add'', ''commit'', and ''push origin master'' commands to upload your changes to the git repository.
+=over 
+
+=item *
+
+pull the latest pdl-www git repository.
+
+=item *
+
+set up two convenience aliases (see below) in your F<~/.bashrc> or F<~/.profile> or wherever is appropriate on your machine.
+
+=item *
+
+make your changes, use C<pdl-www-sync-test> to push them to F</future>, iterate until satisfied.
+
+=item *
+
+use C<pdl-www-sync> to push your changes to the main site.
+
+=item *
+
+use the standard git C<status>, C<diff>, C<add>, C<commit>, and C<push origin master> commands to upload your changes to the git repository.
+
+=back
 
 Here are the recommended aliases, where USER is your Sourceforge username, and we assume that ~/Build/PDL-WWW/ is the directory where the pdl-www git repository is stored on your machine.
-  alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs/future; cd -;'
-  alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
-The first of these aliases pushes your changes to the server and they are available at http://pdl.perl.org/future.  This is important because you want to see how your changes will look with the PHP processor working and all of the image links correct, etc.  If you are satisfied, then you can run the second one, which will push those changes to the main website.  Note that you may wish to add the -n option to the rsync command at first, i.e.,
- rysnc -avin <etc>
-which just does a dry-run and does not actually push anything.  This is helpful because of the --delete option, which will delete anything in the destination directory that is not excluded by the rsync.excludes file.
 
-===Updating the Online Documentation===
+ alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs/future; cd -;'
+ alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
+
+The first of these aliases pushes your changes to the server and they are available at L<http://pdl.perl.org/future>.  This is important because you want to see how your changes will look with the PHP processor working and all of the image links correct, etc.  If you are satisfied, then you can run the second one, which will push those changes to the main website.  Note that you may wish to add the -n option to the rsync command at first, i.e.,
+
+ rysnc -avin <etc>
+
+which just does a dry-run and does not actually push anything.  This is helpful because of the C<--delete> option, which will delete anything in the destination directory that is not excluded by the F<rsync.excludes> file.
+
+=head3 Updating the Online Documentation
 
 To do this, you need to have some documentation to put online.  At present this requires building PDL, so it is best to do this from a machine on which you can install all the optional libraries.  The online documentation should be as complete as possible.
+
+=begin html
 
 <ol>
 <li>perl Makefile.PL (make sure there are no modules that will not be built)</li>
@@ -92,12 +147,14 @@ if you mess something up you can always remake the html documents by going up a 
 <li>if you're really nervous you can upload them to htdocs/future/PDLdocs first and check them out at [http://pdl.perl.org/future]</li>
 </ol>
 
-==Survey Results==
+=end html
+
+=head2 Survey Results
 
 Read the [[Results from the Fall 2009 Usage and Installation Survey]].
 
 
-==Building SciPDL for Release ==
+=head2 Building SciPDL for Release
 
 This section is for Matt and other Mac OS X PDL users/developers
 to document the recipe for building SciPDL for a new PDL release.
@@ -105,7 +162,7 @@ Ideally, following these instructions would allow another PDL
 developer with a Mac OS X platform to build a new SciPDL package
 for release.
 
-== Checking Dependencies with [http://search.cpan.org/~mattn/Devel-CheckLib-0.93/lib/Devel/CheckLib.pm Devel::CheckLib] ==
+=head2 Checking Dependencies with Devel::CheckLib
 
 Dependency checking is a critical component of the build
 process for PDL where many of the submodules depend on
@@ -113,11 +170,14 @@ external libraries to provide needed functionality.
 We would like to move to a common framework for dependency
 detection that this platform independent and robust.
 
-[http://search.cpan.org/~mattn/Devel-CheckLib-0.93/lib/Devel/CheckLib.pm Devel::CheckLib] looks like a promising approach.  The
-idea is that [http://search.cpan.org/~mattn/Devel-CheckLib-0.93/lib/Devel/CheckLib.pm Devel::CheckLib] implements checks for
+L<Devel::CheckLib> looks like a promising approach.  The
+idea is that Devel::CheckLib implements checks for
 libraries, include files, and functionality by compiling
 test programs with candidate options and verifying that
 they build and run.  To this end, the current release
-of [http://search.cpan.org/~mattn/Devel-CheckLib-0.93/bin/use-devel-checklib Devel::CheckLib] is bundled with the PDL release to
+of Devel::CheckLib is bundled with the PDL release to
 support checks without additional required external
 dependencies.
+
+=cut
+
