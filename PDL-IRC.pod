@@ -1,12 +1,17 @@
 PDL has an irc channel on irc.perl.org, as mentioned on the home page.
 
 =head1 Basic Usage
+
 =over
+
 =item cpan
+
 =item help
+
 =back
 
 =head1 Trusted Nicks
+
 If your nick gets added to the Trusted list, you will be automatically added as a channel operator the next time you sign on. Begin a channel operator means you can regulate the conversation in certain ways, as described at http://www.irchelp.org/irchelp/irctutorial.html. Begin a trusted nick means that you can tell the bot to trust others by saying
 
  liddle_piddle_bot: trust <nick>
