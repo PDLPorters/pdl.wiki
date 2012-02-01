@@ -14,7 +14,13 @@ If you send a message in which the first word is C<cpan>, liddle will take the r
 
 =item help
 
-If the first word in your message is C<help>, ...
+If you type C<< help <module-name> >>, liddle will try to construct a useful link to the online PDL documentation at pdl.perl.org. For example,
+
+ help FFT
+
+should garner the response
+
+ http://pdl.perl.org/?docs=FFT&title=PDL::FFT
 
 =back
 
