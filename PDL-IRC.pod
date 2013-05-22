@@ -4,13 +4,17 @@ The PDL channel on irc.perl.org is a good place to ask questions or discuss PDL 
 
 =head1 Channel Bots
 
-In addition to channel regulars, #pdl has a couple of bots that provide basic assistance and help maintain channel operator control. These include Bender2, a channel op bot, and liddle_piddle_bot, a help and op bot. Liddle responds to a few helpful commands, including
+In addition to channel regulars, #pdl has a couple of bots that provide basic assistance and help maintain channel operator control. These include the Bender bots (which help maintain channel operators), and liddle_piddle_bot, a helper bot. Liddle responds to a few helpful commands, including
 
 =over
 
 =item cpan
 
 If you send a message in which the first word is C<cpan>, liddle will take the remainder of your message as a module name and attempt to construct a url to that module's page on metacpan.
+
+=item whereis
+
+This is the generic lookup command for PDL documentation. To find documentation about the outer product, you can simply say C<whereis outer>, for example.
 
 =item help
 
@@ -22,6 +26,10 @@ should garner the response
 
  http://pdl.perl.org/?docs=FFT&title=PDL::FFT
 
+=item paste
+
+If you can't remember where to paste (it should be in the channel subject), liddle will give you the url.
+
 =back
 
 =head1 Trusted Nicks
@@ -30,3 +38,16 @@ If your nick gets added to the Trusted list, you will be automatically added as 
 
  liddle_piddle_bot: trust <nick>
 
+=head1 Leaving Messages
+
+It may happen that somebody asked a question while you were away and left before you could answer. If you want to leave them a message the next time they join the channel, say:
+
+ liddle_piddle_bot, tell <nick> <message>
+
+For example,
+
+ liddle_piddle_bot, tell run4flat can you answer LimitSupremum's question? http://irclog.perlgeek.de/pdl/2013-05-22#i_7101409
+
+When run4flat logs on next time, run4flat will get a message from liddle_piddle_bot of this form:
+
+ run4flat, can you answer LimitSupremum's question? http://irclog.perlgeek.de/pdl/2013-05-22#i_7101409
