@@ -2,7 +2,7 @@ PDL stands for Perl Data Language. It is a numerical calculation language based 
 
 **PDL** runs on many different platforms (Windows, UNIX, Linux, OS X). And it is free!! 
 
-[Image:free.jpeg] 
+[[/image/Free.jpeg]] 
 
 **Create and manipulate data**. PDL has many built in powerful functions which create and manipulate data. It has many more of these type of functions than any other language of its type. They are also easy to use with a clear Perl syntax. 
     
@@ -37,19 +37,19 @@ PDL stands for Perl Data Language. It is a numerical calculation language based 
 
 **Plotting with PDL**. PDL generates publication quality plots in 2D, in gif or Postscript format. The commands to generate these graphs are very simple to use. 
 
-[Image:2D_plot_example.gif] 
+[[/image/2D_plot_example.gif]] 
 
 **Analysis of 3D data**. You can make 3D plots in PDL to analyze your data. You can rotate and zoom into it interactively using you mouse. 
 
-[Image:3D_plot_example.gif] 
+[[/image/3D_plot_example.gif]] 
 
 **Surface and Contour plots**. PDL also allows you to make contour and surface plots of 3D data. 
 
-[Image:Surface_plot.gif] 
+[[/image/Surface_plot.gif]] 
 
 **Image data processing**. There are many built in functions for image processing. You can filter images, process them, Fourier transform, etc. with PDL. 
 
-[Image:Image_processing.gif] 
+[[/image/Image_processing.gif]] 
 
 **Signal processing**. You also have many functions for signal processing: Fourier transforms, eigenvectors, etc. 
 
@@ -68,19 +68,19 @@ PDL stands for Perl Data Language. It is a numerical calculation language based 
 
 **Scientific functions**. PDL has many scientific functions from Slatec, GSL, Bessel functions, etc... 
 
-[Image:Bessel.gif] 
+[[/image/Bessel.gif]] 
 
 **Cartography capabilities**. PDL has some very powerful functions to display data on different mapping projections. 
 
-[Image:Mapping.gif] 
+[[/image/Mapping.gif]] 
 
   
 
 
 **Create GUI applications**. Using the Perl/Tk extension you can create your own GUI applications in a breeze. Perl/Tk is a well known and powerful Perl language extension to crete GUI applications. 
 
-[Image:GUI.gif] 
+[[/image/GUI.gif]] 
 
 **PDL** compares very well with other costly numerical calculation packages. Have a look at this [benchmark](http://www.freesoftwaremagazine.com/articles/cool_fractals_with_perl_pdl_a_benchmark). 
 
-[Image:benchmark.jpeg]. 
+[[/image/Benchmark.jpeg]]. 

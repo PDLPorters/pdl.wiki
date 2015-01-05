@@ -77,7 +77,7 @@ Because the size of a tuple is not known in advance (and different tuple sizes c
 
 That should produce a simple plot on your default output device. On most systems, it will appear on your screen and look more-or-less like this: 
 
-[Image:PGG-simple.png] 
+[[/image/PGG-simple.png]] 
 
 Different systems will render the plot slightly differently because they use different output devices ("terminals") by default. On Linux it is X11; on MaxOS it is a program called AquaTerm. You can change the default output device with an environment variable. 
 

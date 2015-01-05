@@ -32,4 +32,4 @@ You would need to run a program like this
 
 To get a figure like this 
 
-[Image:twoaxis.gif] 
+[[/image/Twoaxis.gif]] 
