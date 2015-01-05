@@ -4,7 +4,7 @@ about scope, implementation, or other details can be collected.
 
 * * *
 
-[[_TOC_]]
+[[TOC]]
 
 ## Expand and enhance PDL's help database API
 

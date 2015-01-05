@@ -1,6 +1,6 @@
 We are starting a quarterly colloquium on subjects relevant to PDL users. The colloquia is a great opportunity to learn about PDL, as well as socialize and meet other PDL users. If you are not a developer, but would like to contribute to PDL, please consider doing a presentation for a colloquium. Write to the [PerlDL](http://mailman.jach.hawaii.edu/mailman/listinfo/perldl) list if you are interested. 
 
-[[_TOC_]]
+[[TOC]]
 
 ## Previous Colloquia
 

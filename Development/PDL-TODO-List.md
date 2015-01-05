@@ -24,7 +24,7 @@ This is a short-term list. Please add things here that need to be done before
   11. <s>update Easiest install for Windows (new directions are in
       win32/INSTALL</s>
   12. <s>put www guide on wiki so other developers can help with edits</s> This
-      was added to the [[Developer's_Corner#modifying-the-website]] page.
+      was added to the [[Developer's-Corner#modifying-the-website]] page.
 
 ## Code TODO
 

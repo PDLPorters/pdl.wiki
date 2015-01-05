@@ -4,7 +4,7 @@ questions. If you think any of the questions were silly, you know who to blame!
 Each question is given below as well as the possible responses and how they
 broke down. Every question required an answer except the second one. 
 
-[[_TOC_]]
+[[TOC]]
 
 ## Which of these best describes your use of PDL?
 

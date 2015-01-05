@@ -6,7 +6,7 @@ You can get full documentation for gnuplot itself at the [gnuplot.info](http://g
 
 Here we include some cookbooks and recipes for simple plots. 
 
-[[_TOC_]]
+[[TOC]]
 
 # Basics
 

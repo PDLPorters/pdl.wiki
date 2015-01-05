@@ -1,6 +1,6 @@
 _This needs a little bit of clean-up in the examples at the beginning (before the Game of Life example) to make sure that variables are consistent across lines and with the text._ [Lambd](User:Lambd) 05:44, 7 December 2009 (UTC) 
 
-[[_TOC_]]
+[[TOC]]
 
 ## Introducing PDL Threads
 

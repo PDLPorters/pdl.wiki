@@ -2,7 +2,7 @@ If you are a MATLAB user, this page is for you. It explains the key differences 
 
 **This document is not a tutorial**. For that, go to the PDL [Quick Start guide](http://pdl.sourceforge.net/PDLdocs/Impatient.html). This document **complements** the Quick Start guide, as it highlights the differences between MATLAB and PDL. 
 
-[[_TOC_]]
+[[TOC]]
 
 # Perl
 

@@ -1,6 +1,6 @@
 This tutorial is under construction, for the time being it targets Ubuntu Linux circa 11.04, hopefully it can be expanded while remaining simple. 
 
-[[_TOC_]]
+[[TOC]]
 
 ## Installing App::cpanminus (cpanm)
 

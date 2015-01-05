@@ -11,12 +11,12 @@ page summary should pop up. You can find more technical documentation of most
 everything in the POD docs that come with PDL, which you can access using
 `perldoc`.
 
-[[_TOC_]]
+[[TOC]]
 
 
 ## PDL Ideas for Google Summer of Code 2012
 
-Please add your suggestions, feedback, and updates to our list at [[GSoC_2012_Ideas]]. 
+Please add your suggestions, feedback, and updates to our list at [[GSoC-2012-Ideas]]. 
 
 * * *
 
@@ -24,38 +24,38 @@ Please add your suggestions, feedback, and updates to our list at [[GSoC_2012_Id
 
 If you want to get started with the PDL documentation on this wiki, start here: 
 
-[[Getting_Started_with_PDL]] - (Meant to be) an introduction to all of the
+[[Getting-Started-with-PDL]] - (Meant to be) an introduction to all of the
 major features of PDL. 
 
-[[PDL_Cookbook]] - Short and quick recipes to perform common tasks in PDL. (If
+[[PDL-Cookbook]] - Short and quick recipes to perform common tasks in PDL. (If
 you need a recipe or have suggestions for recipes, try sending a message to the
 [mailing list](http://pdl.perl.org/?page=mailing-lists) or sign onto the #pdl
 irc channel at irc.perl.org.) 
 
-[[PDL_for_Matlab_users]] - a quick reference and migration guide for Matlab
+[[PDL-for-Matlab-users]] - a quick reference and migration guide for Matlab
 people. 
 
-[[PDL_for_IDL_users]] - a quick reference and migration guide for people who
+[[PDL-for-IDL-users]] - a quick reference and migration guide for people who
 are used to IDL 
 
-[[A_Map_of_PDL_Users_Worldwide]] - a quick view of PDL users, where they are
+[[A-Map-of-PDL-Users-Worldwide]] - a quick view of PDL users, where they are
 and how they use PDL 
 
-[[Plotting_with_PDL::Graphics::Gnuplot]] - a tutorial and reference guide for
+[[Plotting-with-PDL::Graphics::Gnuplot]] - a tutorial and reference guide for
 making publication-quality plots and images 
 
 ## Installation Information
 
 PDL can be difficult to install. Fortunately, many operating systems including
 Mac, Windows, and major flavors of Linux, have pre-compiled binaries that you
-can install. Check the [[easy installation page|Installing_PDL_the_quick_and_easy_way]] and look for your operating
+can install. Check the [[easy installation page|Installing-PDL-the-quick-and-easy-way]] and look for your operating
 system. 
 
 Alternatively, you can [install PDL from source or via
-CPAN](Installing_PDL_Manually). The instructions are not the greatest, but
+CPAN](Installing-PDL-Manually). The instructions are not the greatest, but
 hopefully they will be enough to get you going. 
 
-For a more modern installation tutorial see [[Installing_Using_cpanm]].
+For a more modern installation tutorial see [[Installing-Using-cpanm]].
 `App::cpanminus` (`cpanm` to its friends) is a new CPAN client which makes
 installing Perl modules easier in most cases. Even though it is fairly new, it
 is stable and extremely popular. 
@@ -118,14 +118,14 @@ PDL community primarily uses the [mailing lists](http://pdl.perl.org/?page=maili
 [SourceForge](http://sourceforge.net/tracker/?func=browse&group_id=612&atid=100612)
 for bug reports. 
 
-## [[Developer's_Corner]]
+## [[Developer's Corner]]
 
 The [Mailing Lists](http://pdl.perl.org/?page=mailing-lists) offer a great
 forum for discussing ideas, but not for organizing them. The
-[[Developer's_Corner]] is a place for the developers and any other interested
+[[Developer's Corner]] is a place for the developers and any other interested
 PDL folk to flesh-out and organize the directions for future development. 
 
-Please review and edit/update/delete items from the [[PDL_TODO_List]]. The TODO
+Please review and edit/update/delete items from the [[PDL TODO List]]. The TODO
 file from the PDL source tree has been dormant for too long. This wiki page
 contains the items from that file and a new TODO file will be implemented with
 current items. 
@@ -135,7 +135,7 @@ current items.
 Meaningful contributions to PDL don't come through the code-base alone. PDL can
 always use new, more, and updated documentation, which can start with this
 wiki. If you are interested in helping out with the wiki, check out the
-[[PDL_Wiki_Editors_Page]]. 
+[[PDL Wiki Editors Page]]. 
 
 ## Alternatives
 

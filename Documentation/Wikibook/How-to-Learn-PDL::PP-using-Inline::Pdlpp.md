@@ -1,6 +1,6 @@
 If you would like to interface your PDL code with routines written in C then you will need to begin working with PDL::PP. PDL::PP allows you to use a syntax very similar to C in which you specify - with the verbosity and precision of C - exactly what you want PDL to do with your data. 
 
-[[_TOC_]]
+[[TOC]]
 
 ## A brief interlude - whence comes PDL::PP?
 
