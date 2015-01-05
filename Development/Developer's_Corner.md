@@ -36,7 +36,9 @@ out:
 
 The first step in developing PDL is getting the source files from the Git repository on Sourceforge. To begin, [you should install Git](http://book.git-scm.com/2_installing_git.html). Once you've done that, go to an appropriate directory and issue this command: 
     
-    git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl
+```
+git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl
+```
     
 
 After running this command, you should have a copy of the current state of PDL in a subdirectory named 'pdl'. You can then edit the files as you like. As you are going along, you should regularly commit your changes to your local repository by issuing a command like this: 
