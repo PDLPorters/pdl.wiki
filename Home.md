@@ -130,6 +130,8 @@ file from the PDL source tree has been dormant for too long. This wiki page
 contains the items from that file and a new TODO file will be implemented with
 current items. 
 
+There is also a [[Roadmap]] to see where the project is going.
+
 ## Editing the PDL Wiki
 
 Meaningful contributions to PDL don't come through the code-base alone. PDL can
