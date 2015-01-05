@@ -92,13 +92,17 @@ once.
 
 #### Join the talk
 
-Send a message to **pdl-host** saying you want to join the talk. The PDL host will add you to the Skype chat room and the conference call. 
+Send a message to **pdl-host** saying you want to join the talk. The PDL host
+will add you to the Skype chat room and the conference call. 
 
-    1\. On your contacts list, select **PDL Colloquium Host** and click on the blue bubble to send a text message. 
-    [[img src=pdl-host-04.png]] 
+1. On your contacts list, select **PDL Colloquium Host** and click on the blue
+   bubble to send a text message. 
 
-    2\. On the new window, just send a message saying you want to join the PDL talk. 
+   [[/image/Pdl-host-04.png]] 
+
+2. On the new window, just send a message saying you want to join the PDL talk. 
 
 #### Asking Questions
 
-Ask questions during the talk by posting them on the public chat. The speaker is responsible for following the public chat and responding to questions. 
+Ask questions during the talk by posting them on the public chat. The speaker
+is responsible for following the public chat and responding to questions. 
