@@ -147,132 +147,210 @@ The loop construct that is most similar to IDL's for loop is:
 ```perl
 for $i (1..10) { <do stuff> }
 ```
-
 which will assign the values 1 through 10 to `$i`, in sequence, and execute the
-commands in the block each time. There are several variants of for. In
+commands in the block each time. There are several variants of `for`. In
 particular, you can replace the iteration expression with any old list of
 values: 
 ```perl
-    for $i(@list) { <do stuff> }
+for $i(@list) { <do stuff> }
 ```
-iterates over all the elements of @list, in order, rather than over a numerical range. You can even specify the list explicitly: 
+which iterates over all the elements of `@list`, in order, rather than over a
+numerical range. You can even specify the list explicitly: 
 ```perl    
-    for $i('foo','bar','baz',17,1) { <do stuff> }
+for $i('foo','bar','baz',17,1) { <do stuff> }
 ``` 
-will execute your code with $i set to each of those comma-delimited values, in
-order. Because this is similar to the behavior of the UNIX csh's foreach
-construct, you can also use “foreach” instead of “for” -- they're synonyms.. 
+will execute your code with `$i` set to each of those comma-delimited values,
+in order. Because this is similar to the behavior of the UNIX csh's foreach
+construct, you can also use `foreach` instead of `for` -- they're synonyms.. 
 
-Don't be confused if you encounter a loop with no explicit iterator at all! It's quite legal to say 
-    
-    for(1..10) { <do stuff> }
-    
+Don't be confused if you encounter a loop with no explicit iterator at all!
+It's quite legal to say 
+```perl
+for(1..10) { <do stuff> }
+```
+That will use perl's default operand `$_` as an iterator. Remember, `$_` works
+in most cases like a regular variable except that you can sometimes omit its
+name for brevity. 
 
-That will use perl's default operand $_ as an iterator. Remember, $_ works in most cases like a regular variable except that you can sometimes omit its name for brevity. 
+There's also a three-element version of `for` that follows the C language rather
+than FORTRAN: 
+```perl
+for($i=0; $i <do stuff> }
+```
 
-There's also a three-element version of for that follows the C language rather than FORTRAN: 
-    
-    for($i=0; $i <do stuff> }
-    
-
-This three-argument form of for has an initializer, a test, and an incrementer. The initializer sets up the loop, the test (which can be any Boolean expression) is evaluated at the top of the loop, and the incrementer is executed at the end of the loop. 
+This three-argument form of `for` has an initializer, a test, and an
+incrementer. The initializer sets up the loop, the test (which can be any
+Boolean expression) is evaluated at the top of the loop, and the incrementer is
+executed at the end of the loop. 
 
 ### while loops
 
-The while construct looks a lot like the IDL while: 
+The `while` construct looks a lot like the IDL `while`: 
     
-    while( <boolean> ) { <do stuff> }
+```perl
+while( <boolean> ) { <do stuff> }
+```
     
 
 ### until loops
 
-The until construct is just like while, but the sense of the boolean expression is inverted: 
-    
-    until( $i==10 ) { print $i++; }
-    
-
-will print “0123456789” (provided that $i is undefined to start with). 
+The `until` construct is just like `while`, but the sense of the boolean
+expression is inverted: 
+```perl    
+until( $i==10 ) { print $i++; }
+```
+will print `0123456789` (provided that `$i` is undefined to start with). 
 
 ### Post-checked loops and do
 
-To get a loop that always executes at least once, you can use do (which is similar to IDL's do): 
+To get a loop that always executes at least once, you can use do (which is
+similar to IDL's `do`): 
     
-    do {<stuff>} while(test);
-    do {<stuff>} until(test);
-    do {<stuff>} if(test);     # alternative form of if
-    do {<stuff>} unless(test); # alternative form of unless
+```perl
+do {<stuff>} while(test);
+do {<stuff>} until(test);
+do {<stuff>} if(test);     # alternative form of if
+do {<stuff>} unless(test); # alternative form of unless
+```
     
-
 ## Loop exits: next and last
 
-You can iterate a loop prematurely, or exit the loop entirely, anywhere within the loop block, by saying next or last. That's handy if you have several exit conditions and want to exit from the middle of the block of code: it prevents your “hot code” from being nested in several levels of if statements. Usually it pops you out of the innermost loop you're in, but you can exercise greater control; see the perl man page for details. 
+You can iterate a loop prematurely, or exit the loop entirely, anywhere within
+the loop block, by saying next or last. That's handy if you have several exit
+conditions and want to exit from the middle of the block of code: it prevents
+your “hot code” from being nested in several levels of `if` statements. Usually
+it pops you out of the innermost loop you're in, but you can exercise greater
+control; see the perl man page for details. 
 
 Here's an example: 
-    
-    for $i(1..10) { 
-       next if($i==5); 
-       print $i; 
-    }
+
+```perl    
+for $i(1..10) { 
+   next if($i==5); 
+   print $i; 
+}
+```
     
 
 will print “1234678910”, because the 5 case gets skipped by the next. 
 
-Neither next nor last works with do blocks, for reasons that are historical, but they do work in naked blocks, so you can enclose your do block inside another block to make them work properly; this is explained in more detail in the perl man page. If it doesn't make sense to you, you probably don't need to know. 
+Neither next nor last works with do blocks, for reasons that are historical,
+but they do work in naked blocks, so you can enclose your do block inside
+another block to make them work properly; this is explained in more detail in
+the perl man page. If it doesn't make sense to you, you probably don't need to
+know. 
 
 ## Variables and Types
 
-Perl variables come in four basic sorts: scalars, which hold a single value; lists, which can hold a bunch of scalars indexed by number (they're also called arrays but are quite unlike IDL arrays; see below); hashes, which can hold a bunch of scalars indexed by string (sort of like IDL structures, but more general and without the arbitrary restrictions); and refs, which are like pointers with built-in crash protection. PDL adds a new type of variable, also called a PDL or, in English, a “piddle”, that is closely analogous to an IDL array: it is useful for holding millions of scalar values all of the same type (though a PDL can also hold a single value, or even no values at all). PDLs (the variables) are the bread-and-butter variable type for scientific computing with PDL (the language extension). 
+Perl variables come in four basic sorts: scalars, which hold a single value;
+lists, which can hold a bunch of scalars indexed by number (they're also called
+arrays but are quite unlike IDL arrays; see below); hashes, which can hold a
+bunch of scalars indexed by string (sort of like IDL structures, but more
+general and without the arbitrary restrictions); and refs, which are like
+pointers with built-in crash protection. PDL adds a new type of variable, also
+called a PDL or, in English, a “piddle”, that is closely analogous to an IDL
+array: it is useful for holding millions of scalar values all of the same type
+(though a PDL can also hold a single value, or even no values at all). PDLs
+(the variables) are the bread-and-butter variable type for scientific computing
+with PDL (the language extension). 
 
-In IDL, you refer to variables by name alone. In perl/PDL, variables always have a sigil in front of them to identify both that they are variables, and what kind of value you expect to get out. In IDL, you'd say 
+In IDL, you refer to variables by name alone. In perl/PDL, variables always
+have a sigil in front of them to identify both that they are variables, and
+what kind of value you expect to get out. In IDL, you'd say 
     
+```idl
     A = 5             ; assign 5 to the variable A (short int by default)
     B = indgen(5)     ; assign [0,1,2,3,4] to B (short int by default)
     C = findgen(1e6)  ; assign [0..999999] to C (floats) 
     D = {a:1,b:2,c:3} ; Set D to be an IDL structure
+```
     
 
 In perl/PDL, the analogous commands are: 
     
-    $a = 5;      # assign 5 to the perl scalar A 
-    @b = (0..4); # assign the list (0,1,2,3,4) to B 
-    $c = xvals(1e6); # Assign the sequence 0..999999 to C.
-    %d = (a=>1,b=>2,c=>3); # Set %d to be a perl hash.
+```perl
+$a = 5;      # assign 5 to the perl scalar A 
+@b = (0..4); # assign the list (0,1,2,3,4) to B 
+$c = xvals(1e6); # Assign the sequence 0..999999 to C.
+%d = (a=>1,b=>2,c=>3); # Set %d to be a perl hash.
+```
+
+The sigils help sort out what's what, and also divide up the namespace -- so
+you can simultaneously have a scalar variable `$a`, a list `@a`, a hash `%a`,
+and a subroutine called `a`. The syntax keeps them straight. That can seem
+confusing if you're used to the idea of “one identifier, one thing” in IDL --
+but putting sigils in front of the identifier expands the name space and
+prevents collisions like the infamous array--subroutine ambiguity in IDL. In
+general, scalar values are denoted by `$`, lists are denoted by `@`, and hashes
+are denoted by `%`. 
+
+A caveat: while `@a` is a list, its elements are themselves scalars -- so
+`$a[5]` is element number 5 from `@a`, and `@a[5,6,7]` is a list of three
+elements from `@a`. `@a[5]` is a trivial list of one element from `$a`. In some
+cases there is a difference between a list of one element and the element
+itself (see [[#typing-and-context]]) 
+
+As far as Perl itself is concerned, PDL variables are special, magic (yes, that
+is a technical term) perl scalars. That is less confusing in practice than it
+may sound -- it just means that, anywhere you can put a single perl scalar
+value, you can put a PDL that contains (in principle) millions of values. For
+example, you can create a perl list of PDLs, each of which contains a complete
+FITS image, by saying something like: 
     
+```perl
+for $f(@files) {
+   push(@imlist, rfits($f));
+}
+```
 
-The sigils help sort out what's what, and also divide up the namespace -- so you can simultaneously have a scalar variable $a, a list @a, a hash %a, and a subroutine called a. The syntax keeps them straight. That can seem confusing if you're used to the idea of “one identifier, one thing” in IDL -- but putting sigils in front of the identifier expands the name space and prevents collisions like the infamous array--subroutine ambiguity in IDL. In general, scalar values are denoted by '$', lists are denoted by '@', and hashes are denoted by '%'. 
-
-A caveat: while @a is a list, its elements are themselves scalars -- so $a[5] is element number 5 from @a, and @a[5,6,7] is a list of three elements from @a. @a[5] is a trivial list of one element from $a. In some cases there is a difference between a list of one element and the element itself (see [sub:Typing-and-context:]) 
-
-As far as Perl itself is concerned, PDL variables are special, magic (yes, that is a technical term) perl scalars. That is less confusing in practice than it may sound -- it just means that, anywhere you can put a single perl scalar value, you can put a PDL that contains (in principle) millions of values. For example, you can create a perl list of PDLs, each of which contains a complete FITS image, by saying something like: 
-    
-    for $f(@files) {
-       push(@imlist, rfits($f));
-    }
-    
-
-In fact, the supplied routine mrfits does exactly that, returning a Perl list of separate images. 
+In fact, the supplied routine `mrfits` does exactly that, returning a Perl list
+of separate images.
 
 ## Scalars vs. IDL variables
 
-IDL is a strictly typed language. Its variables have a particular type (e.g. short) that they retain until they are destroyed. Ordinary Perl variables (not PDLs) are polymorphic: they change type according to use. So you can treat numeric values as strings and they work correctly; or you can use numeric values without regard for their initial type, and they will work correctly. This is useful, for example, in loops. In IDL, loops crash by default after 32,767 iterations. That's because loop variables are short integers by default, and after 32,767 iterations the loop variable overflows to become -32,768. In Perl that never happens -- the variable gets promoted to an appropriate type that can contain the value. Similarly, if you have a number and you want to put it into a string, you can just use it in a string context and you will get What You Want. 
+IDL is a strictly typed language. Its variables have a particular type (e.g.
+short) that they retain until they are destroyed. Ordinary Perl variables (not
+PDLs) are polymorphic: they change type according to use. So you can treat
+numeric values as strings and they work correctly; or you can use numeric
+values without regard for their initial type, and they will work correctly.
+This is useful, for example, in loops. In IDL, loops crash by default after
+32,767 iterations. That's because loop variables are short integers by default,
+and after 32,767 iterations the loop variable overflows to become -32,768. In
+Perl that never happens -- the variable gets promoted to an appropriate type
+that can contain the value. Similarly, if you have a number and you want to put
+it into a string, you can just use it in a string context and you will get What
+You Want. 
 
-Like IDL scalars, perl scalars can represent the undefined value. Unlike IDL, perl deals gracefully with undefined values. You can test whether a variable is defined or not, using the built-in boolean function defined(), but if you don't bother and just use an undefined value in an expression, it will evaluate as the empty string, 0, or false, whichever is appropriate. 
+Like IDL scalars, perl scalars can represent the undefined value. Unlike IDL,
+perl deals gracefully with undefined values. You can test whether a variable is
+defined or not, using the built-in boolean function `defined()`, but if you
+don't bother and just use an undefined value in an expression, it will evaluate
+as the empty string, 0, or false, whichever is appropriate. 
 
 ## Lists vs. IDL arrays
 
-Perl lists are designed for handling short to midsized collections of things. Each element of the list has a separate scalar (or ref) value, so that perl lists can be completely heterogeneous. Perl has provision for handling undefined values, so you can leave some elements in the middle of a list undefined. You can index elements off the end of a list and they will be automagically created (with the undefined value, if you create them by reading from them). Or you can index elements from the back of the list instead of from the front, by using negative indices. In IDL: 
+Perl lists are designed for handling short to midsized collections of things.
+Each element of the list has a separate scalar (or ref) value, so that perl
+lists can be completely heterogeneous. Perl has provision for handling
+undefined values, so you can leave some elements in the middle of a list
+undefined. You can index elements off the end of a list and they will be
+automagically created (with the undefined value, if you create them by reading
+from them). Or you can index elements from the back of the list instead of from
+the front, by using negative indices. In IDL: 
     
-    A = INDGEN(10)
-    PRINT, A[10] ; this makes IDL throw an exception.
-    PRINT, A[-1] ; this also throws an exception.
-    
+```idl
+A = INDGEN(10)
+PRINT, A[10] ; this makes IDL throw an exception.
+PRINT, A[-1] ; this also throws an exception.
+```
 
 In Perl: 
     
-    @a = 0..9;
-    print $a[10]; # prints nothing (element is undefined)
-    print $a[-1]; # prints '9'.
-    
+```perl
+@a = 0..9;
+print $a[10]; # prints nothing (element is undefined)
+print $a[-1]; # prints '9'.
+```
 
 Notice that the elements have the '$' sigil rather than the '@' sigil. That's because we're asking for a scalar value. 
 
