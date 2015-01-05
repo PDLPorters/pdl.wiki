@@ -6,7 +6,7 @@ This page contains documentation and links related to the maintenance and develo
 
 This is meant to be a collection of ideas currently floating around the PDL mailing list for current and future development. 
 
-All, I've consolidated the topics and discussion from perldl and pdl-porters from the past few weeks as part of an effort to produce a [PDL_way_forward_draft]. It still needs some corrections to wiki as well as some reorganization. 
+All, I've consolidated the topics and discussion from perldl and pdl-porters from the past few weeks as part of an effort to produce a [[PDL_way_forward_draft]]. It still needs some corrections to wiki as well as some reorganization. 
 
 However, the summary list should, at least, be a single place to look for the ideas and consensus as I saw it forming. I see this as a scratch page of specific tasks to move forward with PDL. 
 
@@ -119,7 +119,7 @@ if you mess something up you can always remake the html documents by going up a 
 
 ## Survey Results
 
-Read the [Results_from_the_Fall_2009_Usage_and_Installation_Survey]. 
+Read the [[Results_from_the_Fall_2009_Usage_and_Installation_Survey]]. 
 
   
 
@@ -136,7 +136,7 @@ Dependency checking is a critical component of the build process for PDL where m
 
 ## Sorting files based on last commit date
 
-Portions of PDL have not been modified in a long time, in some cases a decade or more. The following command (in a bash shell from the top of the PDL git repository) sorts all the files in the tree by the date of last commit. You might find something you never knew was in there! (note: this may take some time to run because git, unlike cvs, does not keep track of files, but of commits, so there is not [to my knowledge] a one-off way to do this). 
+Portions of PDL have not been modified in a long time, in some cases a decade or more. The following command (in a bash shell from the top of the PDL git repository) sorts all the files in the tree by the date of last commit. You might find something you never knew was in there! (note: this may take some time to run because git, unlike cvs, does not keep track of files, but of commits, so there is not (to my knowledge) a one-off way to do this). 
     
     git ls-tree -r --name-only HEAD | while read filename; do echo "$(git log -1 --format="%ai" -- $filename) $filename"; done | sort -r
     

@@ -130,7 +130,7 @@ You should modify this file by listing all your C files separated by spaces in t
      for $file ( qw( suma ) ) {
     
 
-line. Note that the files are listed without the **c** extension. You should also change the name of the current module, **Suma**, to the name you want to give to your newly created PDL module all throughout your **Makefile.PL**. This **Makefile.PL** is designed to work automatically, if it does not work for you, try with a more manual approach of **Makefile.PL** as the one in [How_to_call_C_and_FORTRAN_functions_from_PDL]. 
+line. Note that the files are listed without the **c** extension. You should also change the name of the current module, **Suma**, to the name you want to give to your newly created PDL module all throughout your **Makefile.PL**. This **Makefile.PL** is designed to work automatically, if it does not work for you, try with a more manual approach of **Makefile.PL** as the one in [[How_to_call_C_and_FORTRAN_functions_from_PDL]]. 
 
 We are now ready to compile the module, but it is better to finish up one more thing before doing that in order for the Makefile generator to work properly. To call the function from within PDL we have to run perl/PDL allowing it access to the module. The easiest way to do this it to write a short program called **test.pl** in the following way, 
     

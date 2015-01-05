@@ -115,9 +115,9 @@ Of course, we also need maintainers willing to write or maintain a chapter. With
 
 These are resources that are separate from the POD documentation, but could form the basis of new chapters in the PDL book: 
 
-  * [Getting_Started_with_PDL] 
-  * [PDL_Cookbook] 
-  * [PDL_for_IDL_users] 
+  * [[Getting_Started_with_PDL]] 
+  * [[PDL_Cookbook]] 
+  * [[PDL_for_IDL_users]] 
   * [ easy installation page](Installing_PDL_the_quick_and_easy_way_) 
   * [ install PDL from source or via CPAN](Installing_PDL_Manually_) 
   * [Scientific Programming with PDL](http://pdl.cvs.sourceforge.net/viewvc/*checkout*/pdl/PDL-Book/PDL-Book-latest.pdf)

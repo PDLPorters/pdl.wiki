@@ -14,7 +14,7 @@ Packet|Description|Resources
 ------|-----------|---------
 CFITSIO|CFITSIO is a library you can use to handle data in the FITS (Flexible Image Transport System) format.|[HOMEPAGE](http://hea-www.harvard.edu/~rpete/cfitsio/)
 NETCDF|NetCDF (Network Common Data Form) is an interface for array-oriented data access and a library that provides an implementation of the interface. The netCDF library also defines a machine-independent format for representing scientific data. Together, the interface, library, and format support the creation, access, and sharing of scientific data. This data format is heavily used in the atmospheric sciences.|[DOWNLOAD](http://www.perl.com/CPAN/modules/by-module/PDL/DHUNT/)
-PDL::IO::NDF|The N-dimensional data format is a cross-platform hierarchical data format and is described in [Starlink User Note 33]http://rlspc5.bnsc.rl.ac.uk/star/docs/sun33.htx/sun33.html#xref_).|[HOMEPAGE](http://rlspc5.bnsc.rl.ac.uk/star/docs/sun33.htx/sun33.html#xref_)
+PDL::IO::NDF|The N-dimensional data format is a cross-platform hierarchical data format and is described in [Starlink User Note 33](http://rlspc5.bnsc.rl.ac.uk/star/docs/sun33.htx/sun33.html#xref).|[HOMEPAGE](http://rlspc5.bnsc.rl.ac.uk/star/docs/sun33.htx/sun33.html#xref)
 PDL::IO::Grib|Grib is a data file format specification of the World Meteorological Organization (WMO) commonly used for the storage and transmission of meteorological data. Please read the [format specification](http://www.wmo.ch/web/www/reports/Guide-binary-2.html) for further details.|[DOWNLOAD](http://www.cpan.org/modules/by-authors/id/J/JE/JEDWARDS/)
 
 ## Visualisation Frontends
