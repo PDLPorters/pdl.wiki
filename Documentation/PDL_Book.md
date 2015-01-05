@@ -135,6 +135,6 @@ These are resources that are separate from the POD documentation, but could form
   * [[Getting_Started_with_PDL]] 
   * [[PDL_Cookbook]] 
   * [[PDL_for_IDL_users]] 
-  * [ easy installation page](Installing_PDL_the_quick_and_easy_way_) 
-  * [ install PDL from source or via CPAN](Installing_PDL_Manually_) 
+  * [[easy installation page|Installing_PDL_the_quick_and_easy_way]] 
+  * [[install PDL from source or via CPAN|Installing_PDL_Manually]] 
   * [Scientific Programming with PDL](http://pdl.cvs.sourceforge.net/viewvc/*checkout*/pdl/PDL-Book/PDL-Book-latest.pdf)
