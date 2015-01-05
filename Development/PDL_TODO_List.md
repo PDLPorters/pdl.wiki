@@ -48,9 +48,9 @@ This is a short-term list. Please add things here that need to be done before
        ways of determining whether to be built or not.
     2. there`s too much screen output during the `perl Makefile.PL' phase.
        This info is useful for testing/debugging/developing but:
-       a. should be made optional
-       b. could be output at the end of the run rather than during it,
-          to make it easier to track down what has/has not been decided
+         a. should be made optional
+         b. could be output at the end of the run rather than during it,
+            to make it easier to track down what has/has not been decided
 
 
   * Think about subclassed PDLs and how to stop them from breaking indexing
