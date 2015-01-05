@@ -288,7 +288,7 @@ A caveat: while `@a` is a list, its elements are themselves scalars -- so
 `$a[5]` is element number 5 from `@a`, and `@a[5,6,7]` is a list of three
 elements from `@a`. `@a[5]` is a trivial list of one element from `$a`. In some
 cases there is a difference between a list of one element and the element
-itself (see [[#typing-and-context]]) 
+itself (see [[typing and context|PDL for IDL users#typing-and-context]]) 
 
 As far as Perl itself is concerned, PDL variables are special, magic (yes, that
 is a technical term) perl scalars. That is less confusing in practice than it

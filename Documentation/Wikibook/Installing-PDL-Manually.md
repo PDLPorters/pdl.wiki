@@ -236,7 +236,7 @@ When it comes to acquiring the source code for PDL, you have at least three opti
 
 ### CPAN
 
-Start CPAN as discussed in [[#firing-up-cpan]]. Your next step depends on how much work you want CPAN to do for you. 
+Start CPAN as discussed in [[Firing up CPAN|Installing PDL Manually#firing-up-cpan]]. Your next step depends on how much work you want CPAN to do for you. 
 
 #### Automated Installation
 
@@ -277,7 +277,7 @@ If PDL does not install because one or two tests did not pass, chances are prett
     cpan> force install PDL
     
 
-If the **install PDL** command above does not work and you don't want to force the installation, jump into the current state of the installation (as discussed in the next section) and continue below in the section, [[#finishing-a-source-code-installation]] 
+If the **install PDL** command above does not work and you don't want to force the installation, jump into the current state of the installation (as discussed in the next section) and continue below in the section, [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]] 
 
 #### Manipulating the State of the Installation
 
@@ -308,7 +308,7 @@ If you intend to tweak your PDL installation, issue these commands
     cpan> install PDL
     
 
-For instructions on tweaking the configuration file, see [[#tweaking-the-perldl.conf-file]] below. 
+For instructions on tweaking the configuration file, see [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] below. 
 
 ### Sourceforge
 
@@ -317,7 +317,7 @@ You can find the latest official releases on sourceforge at <http://sourceforge.
     tar -xzf PDL-2.4.5.tar.gz
     
 
-This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[#tweaking-the-perldl.conf-file]] if you care to do that, or [#finishing-a-source-code-installation]. 
+This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
 
 ### GIT
 
@@ -330,13 +330,13 @@ If you download PDL from the GIT repository, you will have the bleeding-edge edi
     git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl PDL
     
 
-Continue below with [[#tweaking-the-perldl.conf-file]] if you care to do that, or [[#finishing-a-source-code-installation]]. 
+Continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
 
 ### Tweaking the perldl.conf file
 
 This should be documented here. However, the file itself is fairly well
 self-documented, so give it a read and see if anything stands out. If in doubt,
-[[#send-an-email-to-the-pdl-mailing-list]]. why social media seems 
+[[send an Email to the PDL Mailing List|Installing PDL Manually##send-an-email-to-the-pdl-mailing-list]].
 
 ### Finishing a source-code installation
 
@@ -404,7 +404,7 @@ or
 
 . These are not errors: you should be able to get PDL to build and install despite these warnings. 
 
-If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [[dependencies|#installing-necessary-and-recommended-external-dependencies]] section (above). If everything looks right but you're still having trouble, [[#send-an-email-to-the-pdl-mailing-list]]. 
+If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [[dependencies|#installing-necessary-and-recommended-external-dependencies]] section (above). If everything looks right but you're still having trouble, [[send an Email to the PDL Mailing List|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]]. 
 
 ### Problems with make
 
