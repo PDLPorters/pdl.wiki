@@ -87,7 +87,7 @@ Respondents had the opportunity to describe what kinds of difficulties they enco
   * On any new (Linux) system, getting all the dependencies and header files that I need requires multiple Makefile.PL iterations. 
   * I put my sysadmin through this, and didn't install myself. The biggest problems were the HDF hooks, and PGPLOT. I looked at the PLPLOT install and didn't even ask my techs to attempt that. 
   * did not work with the default installation of perl; needed to install perl-devel. 
-  * 1\. Dependencies, 2. use PDL; fails with use warnings fatal =&gt; qw (all); Point 4 below: downloaded packages and followed by-hand instructions. Ended up writing an install script. 
+  * 1\. Dependencies, 2. use PDL; fails with `use warnings fatal => qw (all);` Point 4 below: downloaded packages and followed by-hand instructions. Ended up writing an install script. 
   * I had to run the installer before I got a clear sense of the required external libraries that I had to install. 
   * PLPLOT and HDF wouldn't install on Mac OS X 
 

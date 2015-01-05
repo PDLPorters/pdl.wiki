@@ -72,7 +72,7 @@ Here are the recommended aliases, where USER is your Sourceforge username, and w
 
 The first of these aliases pushes your changes to the server and they are available at http://pdl.perl.org/future. This is important because you want to see how your changes will look with the PHP processor working and all of the image links correct, etc. If you are satisfied, then you can run the second one, which will push those changes to the main website. Note that you may wish to add the -n option to the rsync command at first, i.e., 
     
-    rysnc -avin &lt;etc&gt;
+    rysnc -avin <etc>
     
 
 which just does a dry-run and does not actually push anything. This is helpful because of the --delete option, which will delete anything in the destination directory that is not excluded by the rsync.excludes file. 
@@ -115,7 +115,7 @@ if you mess something up you can always remake the html documents by going up a 
         rsync -avi --delete . USER,pdl@web.sourceforge.net:htdocs/PDLdocs
         
 
-  10. if you're really nervous you can upload them to htdocs/future/PDLdocs first and check them out at &lt;http://pdl.perl.org/future&gt;
+  10. if you're really nervous you can upload them to htdocs/future/PDLdocs first and check them out at <http://pdl.perl.org/future>
 
 ## Survey Results
 

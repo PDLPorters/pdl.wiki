@@ -2,18 +2,18 @@
 
 This is a short-term list. Please add things here that need to be done before 2.4.8 release. Derek will get to as much as he can after March 18th. 
 
-  1. &lt;s&gt;change scikarl to sciPDL&lt;/s&gt;
-  2. &lt;s&gt;update image on homepage slideshow for 2.4.8&lt;/s&gt;
-  3. &lt;s&gt;update link for release notes to 2.4.8&lt;/s&gt;
-  4. &lt;s&gt;users map needs to be fixed. It currently doesn't show any pushpins&lt;/s&gt;
+  1. <s>change scikarl to sciPDL</s>
+  2. <s>update image on homepage slideshow for 2.4.8</s>
+  3. <s>update link for release notes to 2.4.8</s>
+  4. <s>users map needs to be fixed. It currently doesn't show any pushpins</s>
   5. fix online doc link processing [SF#3161459](http://sourceforge.net/tracker/?func=detail&aid=3161459&group_id=612&atid=100612)
-  6. &lt;s&gt;update fedora install docs (see Leandro Hermida's emails from March 2011 to perldl list)&lt;/s&gt;
-  7. &lt;s&gt;upload docs for 2.4.8&lt;/s&gt;
-  8. &lt;s&gt;change Get Docs link from frontpage (owl) to point to content/reference.html&lt;/s&gt;
-  9. &lt;s&gt;add Git Browse to Development submenu&lt;/s&gt;
-  10. &lt;s&gt;reorganize ["PDL Mailing Lists"](http://pdl.sourceforge.net/?page=mailing-lists) to simplify (I think it would be to clearer if the Perldl list [Subscribe](http://mailman.jach.hawaii.edu/mailman/listinfo/perldl) link was moved to the list name line (e.g. "Users list" becomes "Users list ([Subscribe)"](http://mailman.jach.hawaii.edu/mailman/listinfo/perldl) and making the sub-bullets [Archives](http://mailman.jach.hawaii.edu/pipermail/pdl-porters/) and ["Old Archives (pre-2005)"](http://www.xray.mpe.mpg.de/mailing-lists/perldl). Similarly for the other two lists items on that page.&lt;/s&gt;
-  11. &lt;s&gt;update Easiest install for Windows (new directions are in win32/INSTALL&lt;/s&gt;
-  12. &lt;s&gt;put www guide on wiki so other developers can help with edits&lt;/s&gt; This was added to the [Developer's Corner](Developer's_Corner#Modifying_the_Website) page. 
+  6. <s>update fedora install docs (see Leandro Hermida's emails from March 2011 to perldl list)</s>
+  7. <s>upload docs for 2.4.8</s>
+  8. <s>change Get Docs link from frontpage (owl) to point to content/reference.html</s>
+  9. <s>add Git Browse to Development submenu</s>
+  10. <s>reorganize ["PDL Mailing Lists"](http://pdl.sourceforge.net/?page=mailing-lists) to simplify (I think it would be to clearer if the Perldl list [Subscribe](http://mailman.jach.hawaii.edu/mailman/listinfo/perldl) link was moved to the list name line (e.g. "Users list" becomes "Users list ([Subscribe)"](http://mailman.jach.hawaii.edu/mailman/listinfo/perldl) and making the sub-bullets [Archives](http://mailman.jach.hawaii.edu/pipermail/pdl-porters/) and ["Old Archives (pre-2005)"](http://www.xray.mpe.mpg.de/mailing-lists/perldl). Similarly for the other two lists items on that page.</s>
+  11. <s>update Easiest install for Windows (new directions are in win32/INSTALL</s>
+  12. <s>put www guide on wiki so other developers can help with edits</s> This was added to the [Developer's Corner](Developer's_Corner#Modifying_the_Website) page. 
 
 ## Code TODO
 
