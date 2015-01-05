@@ -16,35 +16,48 @@ We are starting a quarterly colloquium on subjects relevant to PDL users. The co
 
 **TIME:** [4:00 pm GMT](http://www.timeanddate.com/worldclock/fixedtime.html?month=6&day=29&year=2010&hour=16&min=0&sec=0&p1=0)
 
-**ABSTRACT:** PLplot's PDL bindings have a low-level and a high-level interface. In this talk, I will demonstrate how to create various plots using the high-level, object-oriented interface. After giving a quick example of how to make a number of basic plots, I will explain how to plot multiple data sets, how to select precise areas on the drawing canvas for plotting, how to create histograms, how to annotate your plots with text, and how to plot directly onto an image using the mem device. 
+**ABSTRACT:** PLplot's PDL bindings have a low-level and a high-level
+interface. In this talk, I will demonstrate how to create various plots using
+the high-level, object-oriented interface. After giving a quick example of how
+to make a number of basic plots, I will explain how to plot multiple data sets,
+how to select precise areas on the drawing canvas for plotting, how to create
+histograms, how to annotate your plots with text, and how to plot directly onto
+an image using the mem device. 
 
 ## Next Colloquium
 
-We just had our first colloquium. You can check them out below. We will likely not have another until September or October. 
+We just had our first colloquium. You can check them out below. We will likely
+not have another until September or October. 
 
 ## Summary (you already know Skype)
 
-A few minutes before the colloquium starts, send a message to **pdl-host** saying you want to join the talk. The PDL host will add you to the Skype chat room and the conference call. Ask questions during the talk by posting them on the public chat. The speaker is responsible for following the public chat and responding to questions. 
+A few minutes before the colloquium starts, send a message to **pdl-host**
+saying you want to join the talk. The PDL host will add you to the Skype chat
+room and the conference call. Ask questions during the talk by posting them on
+the public chat. The speaker is responsible for following the public chat and
+responding to questions. 
 
 ## Detailed Instructions (you are new to Skype)
 
 ### Computer Setup
 
-We **strongly advise** that you complete your computer setup at least two days before the colloquium. You don't want to be figuring out why Skype audio is not working 10 minutes before the colloquium starts.
+We **strongly advise** that you complete your computer setup at least two days
+before the colloquium. You don't want to be figuring out why Skype audio is not
+working 10 minutes before the colloquium starts.
 
 #### Hardware
 
-You will need head phones or speakers to listen to the talk. A microphone may be useful but is not required. Participants will discuss and ask questions via text chat (otherwise it is too difficult to understand each other). 
+You will need head phones or speakers to listen to the talk. A microphone may
+be useful but is not required. Participants will discuss and ask questions via
+text chat (otherwise it is too difficult to understand each other). 
 
 #### Get Skype
 
-Download [Skype](http://www.skype.com) if you don't have it already and create an account. Test Skype: Click on the Skype Test Call. 
+Download [Skype](http://www.skype.com) if you don't have it already and create
+an account. Test Skype: Click on the Skype Test Call. 
 
-    
 
-    
-
-    [[img src=skype-test.png]] 
+    [[Skype-test.png]] 
 
     **Text Chat**
 
