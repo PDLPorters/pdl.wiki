@@ -30,9 +30,11 @@ Run the **perldl** command to start the PDL shell.
 
 In Perl, variables always start with the '$' sign, and to create a PDL object (matrix / array) you use the "pdl" constructor. 
     
-     ; IDL
-     IDL> A = [1,2,3,4]
-     IDL> print, A
+```idl
+; IDL
+IDL> A = [1,2,3,4]
+IDL> print, A
+```
     
     
      # PDL
