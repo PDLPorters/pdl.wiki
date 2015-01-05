@@ -26,9 +26,10 @@ http://mailman.jach.hawaii.edu/mailman/listinfo/perldl
 
 ## Basics
 
-Run the **perldl** command to start the PDL shell. 
+Run the `perldl` command to start the PDL shell. 
 
-In Perl, variables always start with the '$' sign, and to create a PDL object (matrix / array) you use the "pdl" constructor. 
+In Perl, variables always start with the `$` sign, and to create a PDL object
+(matrix / array) you use the `pdl` constructor. 
     
 ```idl
 ; IDL
@@ -45,7 +46,9 @@ perldl> print $A
 
 ## Multi-line commands
 
-In IDL you can use '&' to separate multiple statements in the same line. A single statement can go over over multiple lines if you put it inside a ".run" block. 
+In IDL you can use `&` to separate multiple statements in the same line. A
+single statement can go over over multiple lines if you put it inside a `.run`
+block. 
     
 ```idl
 ; Multiple commands in one line.
@@ -60,62 +63,78 @@ IDL> .run
 - )
 IDL> print, c
 ```
-    
 
-The PDL shell uses ';' to separate multiple statements in the same line. PDL automatically detects when a single command spans multiple lines. 
+The PDL shell uses `;` to separate multiple statements in the same line. PDL
+automatically detects when a single command spans multiple lines. 
     
-     # Multiple commands in one line.
-     perldl> $a = 3; $b = 4; $c = sqrt($a**2 + $b**2)
-     perldl> print $c
-     
-     # One command over multiple lines.
-     perldl> $a = 3; $b = 4
-     perldl> $c = sqrt(
-     ..(    >     $a**2 + $b**2
-     ..(    > )
-     perldl> print $c
-    
+```perl
+# Multiple commands in one line.
+perldl> $a = 3; $b = 4; $c = sqrt($a**2 + $b**2)
+perldl> print $c
 
-But when writing a stand-alone program, you have to terminate all statements with ';'. Line breaks don't matter at all. 
+# One command over multiple lines.
+perldl> $a = 3; $b = 4
+perldl> $c = sqrt(
+..(    >     $a**2 + $b**2
+..(    > )
+perldl> print $c
+```
+
+But when writing a stand-alone program, you have to terminate all statements
+with `;`. Line breaks don't matter at all. 
 
 **BAD**
     
-     use PDL;          # Import PDL module into Perl.
-     
-     $a = pdl [1,2,3]  # ERROR!! Need a ';' here.
-     print $a;
-    
+```perl
+use PDL;          # Import PDL module into Perl.
+
+$a = pdl [1,2,3]  # ERROR!! Need a ';' here.
+print $a;
+```
 
 **GOOD**
     
-     use PDL;          # Import PDL module into Perl.
-     
-     $a = pdl [1,2,3]; # Correct.
-     print $a;
-    
+```perl
+use PDL;          # Import PDL module into Perl.
 
-You can usually copy and paste code directly from a working program into the PDL shell. 
+$a = pdl [1,2,3]; # Correct.
+print $a;
+```
+
+You can usually copy and paste code directly from a working program into the
+PDL shell. 
 
 ## Conditionals
 
-A standard conditional ("if-statement") in Perl behaves like the one in IDL, with a more C-like syntax: 
+A standard conditional ("`if`-statement") in Perl behaves like the one in IDL,
+with a more C-like syntax: 
     
-     ; IDL conditional
-     if value gt MAX then begin
-         print, "Value too large"
-     endif else if value lt MIN then begin
-         print, "Value too small"
-     endif else begin
-         print, "Value is perfect"
-     endelse
+```idl
+; IDL conditional
+if value gt MAX then begin
+    print, "Value too large"
+endif else if value lt MIN then begin
+    print, "Value too small"
+endif else begin
+    print, "Value is perfect"
+endelse
+```
      
-     # Perl conditional
-     if ($value > $MAX) {
-         print "Value too large\n";
-     } elsif ($value <do stuff> }
-    
+```perl
+# Perl conditional
+if ($value > $MAX) {
+    print "Value too large\n";
+} elsif ($value < $MIN ) {
+    print "Value too small\n";
+} else {
+    print "Value is perfect\n";
+}
+```
 
-which will assign the values 1 through 10 to $i, in sequence, and execute the commands in the block each time. There are several variants of for. In particular, you can replace the iteration expression with any old list of values: 
+which will assign the values 1 through 10 to `$i`, in sequence, and execute the
+commands in the block each time. There are several variants of for. In
+particular, you can replace the iteration expression with any old list of
+values: 
     
     for $i(@list) { <do stuff> }
     

@@ -9,7 +9,7 @@ mailing list for current and future development.
 
 All, I've consolidated the topics and discussion from perldl and pdl-porters
 from the past few weeks as part of an effort to produce a
-[[PDL_way_forward_draft]]. It still needs some corrections to wiki as well as
+[[PDL-way-forward-draft]]. It still needs some corrections to wiki as well as
 some reorganization.
 
 However, the summary list should, at least, be a single place to look for the
