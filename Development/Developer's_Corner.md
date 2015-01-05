@@ -4,23 +4,30 @@ This page contains documentation and links related to the maintenance and develo
 
 ## [Development Ideas](PDL_way_forward_draft)
 
-This is meant to be a collection of ideas currently floating around the PDL mailing list for current and future development. 
+This is meant to be a collection of ideas currently floating around the PDL
+mailing list for current and future development. 
 
-All, I've consolidated the topics and discussion from perldl and pdl-porters from the past few weeks as part of an effort to produce a [[PDL_way_forward_draft]]. It still needs some corrections to wiki as well as some reorganization. 
+All, I've consolidated the topics and discussion from perldl and pdl-porters
+from the past few weeks as part of an effort to produce a
+[[PDL_way_forward_draft]]. It still needs some corrections to wiki as well as
+some reorganization. 
 
-However, the summary list should, at least, be a single place to look for the ideas and consensus as I saw it forming. I see this as a scratch page of specific tasks to move forward with PDL. 
+However, the summary list should, at least, be a single place to look for the
+ideas and consensus as I saw it forming. I see this as a scratch page of
+specific tasks to move forward with PDL. 
 
-The list is long but there are some major thoughts and key ideas that stick out: 
+The list is long but there are some major thoughts and key ideas that stick
+out: 
 
-  1. [General Thoughts](PDL_way_forward_draft#General_Thoughts) 
-  2. [Modularize PDL](PDL_way_forward_draft#Modularize_PDL) 
-  3. [Better Handling of External Dependencies](PDL_way_forward_draft#Better_Handling_of_External_Dependencies) 
-  4. [Provide a Baseline Default 2D and 3D Graphics Capability](PDL_way_forward_draft#Provide_a_Baseline_Default_2D_and_3D_Graphics_Capability) 
-  5. [Documentation and Usability Fixes](PDL_way_forward_draft#Documentation_and_Usability_Fixes) 
-  6. [Build Process Fixes](PDL_way_forward_draft#Build_Process_Fixes) 
-  7. [Computational Improvements](PDL_way_forward_draft#Computational_Improvements) 
-  8. [Padre Development for Strawberry Perl Pro Release](PDL_way_forward_draft#Padre_Development_for_Strawberry_Perl_Pro_Release) 
-  9. [Coordinate PDL Plans with Perl6](PDL_way_forward_draft#Coordinate_PDL_Plans_with_Perl6) 
+  1. [General Thoughts](PDL_way_forward_draft#general_thoughts) 
+  2. [Modularize PDL](PDL_way_forward_draft#modularize_pdl) 
+  3. [Better Handling of External Dependencies](PDL_way_forward_draft#better_handling_of_external_dependencies) 
+  4. [Provide a Baseline Default 2D and 3D Graphics Capability](PDL_way_forward_draft#provide_a_baseline_default_2d_and_3d_graphics_capability) 
+  5. [Documentation and Usability Fixes](PDL_way_forward_draft#documentation_and_usability_fixes) 
+  6. [Build Process Fixes](PDL_way_forward_draft#build_process_fixes) 
+  7. [Computational Improvements](PDL_way_forward_draft#computational_improvements) 
+  8. [Padre Development for Strawberry Perl Pro Release](PDL_way_forward_draft#padre_development_for_strawberry_perl_pro_release) 
+  9. [Coordinate PDL Plans with Perl6](PDL_way_forward_draft#coordinate_pdl_plans_with_perl6) 
 
   
 
