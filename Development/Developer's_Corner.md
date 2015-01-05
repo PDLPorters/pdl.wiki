@@ -34,50 +34,75 @@ out:
 
 ## Accessing the latest from Git
 
-The first step in developing PDL is getting the source files from the Git repository on Sourceforge. To begin, [you should install Git](http://book.git-scm.com/2_installing_git.html). Once you've done that, go to an appropriate directory and issue this command: 
+The first step in developing PDL is getting the source files from the Git
+repository on Sourceforge. To begin, [you should install Git](http://book.git-scm.com/2_installing_git.html).
+Once you've done that, go to an appropriate directory and issue this command: 
     
 ```shell
 git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl
 ```
-    
 
-After running this command, you should have a copy of the current state of PDL in a subdirectory named 'pdl'. You can then edit the files as you like. As you are going along, you should regularly commit your changes to your local repository by issuing a command like this: 
+After running this command, you should have a copy of the current state of PDL
+in a subdirectory named `pdl`. You can then edit the files as you like. As you
+are going along, you should regularly commit your changes to your local
+repository by issuing a command like this: 
     
-    git commit -a
-    
+```shell
+git commit -a
+```
 
-at which point you will be put into your normal text editor so that you can explain what it is you've done so far. You should give a one-line summary of what this commit contains, followed optionally by more verbose paragraphs explaining some of the details. You should probably also occasionally check for any recent updates from other developers by pulling from the repository on sourceforge with a command like this: 
+at which point you will be put into your normal text editor so that you can
+explain what it is you've done so far. You should give a one-line summary of
+what this commit contains, followed optionally by more verbose paragraphs
+explaining some of the details. You should probably also occasionally check for
+any recent updates from other developers by pulling from the repository on
+sourceforge with a command like this: 
     
-    git pull
-    
+```
+git pull
+```
 
-I could go into further details, but I believe that most of this (and much more yet to be added) should be put into a PDL-Git best-practices page, so I will hold off for now. 
+I could go into further details, but I believe that most of this (and much more
+yet to be added) should be put into a PDL-Git best-practices page, so I will
+hold off for now. 
 
 ## Pushing commits
 
-Note that if you have developer access and you want to push your most recent work back to the repository at Sourceforge, you will need to set up your local repository's remote-configuration option to use the ssh protocol. A command along these lines should work: 
+Note that if you have developer access and you want to push your most recent
+work back to the repository at Sourceforge, you will need to set up your local
+repository's remote-configuration option to use the ssh protocol. A command
+along these lines should work: 
     
-    git config remote.origin.url ssh://YOUR-USER-NAME@pdl.git.sourceforge.net/gitroot/pdl/pdl
-    
-
-  
-
+```shell
+git config remote.origin.url ssh://YOUR-USER-NAME@pdl.git.sourceforge.net/gitroot/pdl/pdl
+```
 
 ## Modifying the Website
 
-Daniel did a big rewrite of the website, so many things do not work like they used to. The site now makes heavy use of PHP (instead of the previous Server Side Includes), and he also installed some Javascript libraries to make the banner, the front page slideshow, and the interactive installation instructions. If you want to make an edit to the website, here are the steps: 
+Daniel did a big rewrite of the website, so many things do not work like they
+used to. The site now makes heavy use of PHP (instead of the previous Server
+Side Includes), and he also installed some Javascript libraries to make the
+banner, the front page slideshow, and the interactive installation
+instructions. If you want to make an edit to the website, here are the steps: 
 
-  1. pull the latest pdl-www git repository. 
-  2. set up two convenience aliases (see below) in your ~/.bashrc or ~/.profile or wherever is appropriate on your machine. 
-  3. make your changes, use pdl-www-sync-test to push them to /future, iterate until satisfied. 
-  4. use pdl-www-sync to push your changes to the main site. 
-  5. use the standard git _status_, _diff_, _add_, _commit_, and _push origin master_ commands to upload your changes to the git repository. 
+  1. pull the latest `pdl-www` git repository. 
+  2. set up two convenience aliases (see below) in your `~/.bashrc` or `~/.profile`
+     or wherever is appropriate on your machine. 
+  3. make your changes, use `pdl-www-sync-test` to push them to `/future`,
+     iterate until satisfied. 
+  4. use `pdl-www-sync` to push your changes to the main site. 
+  5. use the standard `git status`, `diff`, `add`, `commit`, and
+     `push origin master` commands to upload your changes to the git
+     repository. 
 
-Here are the recommended aliases, where USER is your Sourceforge username, and we assume that ~/Build/PDL-WWW/ is the directory where the pdl-www git repository is stored on your machine. 
+Here are the recommended aliases, where `USER` is your Sourceforge username, and
+we assume that `~/Build/PDL-WWW/` is the directory where the `pdl-www` git
+repository is stored on your machine. 
     
-     alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs/future; cd -;'
-     alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
-    
+```shell
+alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs/future; cd -;'
+alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
+```
 
 The first of these aliases pushes your changes to the server and they are available at http://pdl.perl.org/future. This is important because you want to see how your changes will look with the PHP processor working and all of the image links correct, etc. If you are satisfied, then you can run the second one, which will push those changes to the main website. Note that you may wish to add the -n option to the rsync command at first, i.e., 
     
