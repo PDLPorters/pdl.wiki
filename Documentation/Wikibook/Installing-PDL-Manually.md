@@ -310,7 +310,7 @@ If you intend to tweak your PDL installation, issue these commands
     cpan> install PDL
     
 
-For instructions on tweaking the configuration file, see [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] below. 
+For instructions on tweaking the configuration file, see [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldlconf-file]] below. 
 
 ### Sourceforge
 
@@ -319,7 +319,7 @@ You can find the latest official releases on sourceforge at <http://sourceforge.
     tar -xzf PDL-2.4.5.tar.gz
     
 
-This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
+This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldlconf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
 
 ### GIT
 
@@ -332,7 +332,7 @@ If you download PDL from the GIT repository, you will have the bleeding-edge edi
     git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl PDL
     
 
-Continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldl.conf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
+Continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#tweaking-the-perldlconf-file]] if you care to do that, or [[Finishing a source-code installation|Installing PDL Manually#finishing-a-source-code-installation]]. 
 
 ### Tweaking the perldl.conf file
 
