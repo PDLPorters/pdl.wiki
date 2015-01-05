@@ -10,7 +10,7 @@ For more on XS, see <http://perldoc.perl.org/perlxs.html>. For more about the gu
 
 ## Using Inline::Pdlpp
 
-While PDL::PP is great, [this cookbook](How_to_call_C_functions_from_PDL) shows that it's not trivial to get plain ol' PDL::PP code set up. This sort of arrangement makes sense if you want to package an interface to a C or FORTRAN library, but if you simply want to write some customized code in C, it seems like quite a barrier. 
+While PDL::PP is great, [[this cookbook|How to call C functions from PDL]] shows that it's not trivial to get plain ol' PDL::PP code set up. This sort of arrangement makes sense if you want to package an interface to a C or FORTRAN library, but if you simply want to write some customized code in C, it seems like quite a barrier. 
 
 Enter Inline, and Inline::Pdlpp. You can read more about both of those on the web, but I will get down to some code to illustrate how it works. (Note: you'll need to get Inline from the CPAN for these scripts to run, but I will assure you it is definitely worth it.) 
 
