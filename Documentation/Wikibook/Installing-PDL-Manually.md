@@ -2,7 +2,7 @@
 
 ## Why install PDL Manually?
 
-Unless you really need to have a manually installed version of PDL, we highly recommend that you [ install PDL the quick and easy way](Installing_PDL_the_quick_and_easy_way_). The manual installation process still has a few wrinkles that could be ironed out a bit better, so if you can get away with your OS's distribution of PDL, it would probably make your life better. 
+Unless you really need to have a manually installed version of PDL, we highly recommend that you [[install PDL the quick and easy way|Installing PDL the quick and easy way]]. The manual installation process still has a few wrinkles that could be ironed out a bit better, so if you can get away with your OS's distribution of PDL, it would probably make your life better. 
 
 However, you may want to install PDL manually, despite what I just said. Some reasons include: 
 
@@ -448,9 +448,9 @@ Although
     
     prove -vb t/fastraw.t
 
-This is not strictly necessary, but it might tell you exactly what you need to know. If you're as ambitious as you are good looking, you will dig into the source code and try to fix the problem. If you do that, be sure that you work with the most recent GIT version (see [#GIT], above), and when you've fixed the problem, be sure to [submit a patch](Submitting_a_Patch). 
+This is not strictly necessary, but it might tell you exactly what you need to know. If you're as ambitious as you are good looking, you will dig into the source code and try to fix the problem. If you do that, be sure that you work with the most recent GIT version (see [#GIT], above), and when you've fixed the problem, be sure to [[submit a patch|Submitting-a-Patch]]. 
 
-If you're not so ambitious, you should [file a bug report](Filing_a_Bug_Report). 
+If you're not so ambitious, you should [[file a bug report|Filing_a_Bug_Report]]. 
 
 ### Problems with make install
 
