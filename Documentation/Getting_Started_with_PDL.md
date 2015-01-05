@@ -13,7 +13,7 @@ The Contents of "Getting Started with PDL" are:
   9. Surface and Contour Plotting 
   10. Image processing 
   11. 3-D_Plotting 
-  12. PDL::PP Basics: [[Using_Inline::Pdlpp]] 
+  12. PDL::PP Basics: [[Using Inline::Pdlpp|How_to_Learn_PDL::PP_using_Inline::Pdlpp]] 
   13. Mapping 
   14. Plotting Irregularly-Gridded Data. 
   15. [[Animation_with_SDL]] 
