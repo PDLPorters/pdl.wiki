@@ -9,7 +9,7 @@ broke down. Every question required an answer except the second one.
 ## Which of these best describes your use of PDL?
 
 | Answer  | Respondents |  Percent |
-====================================
++---------+-------------+----------+
 | I write code that directly uses PDL on a regular basis.  | 24 | 49%  |
 | I make regular use of PDL through a script I wrote a while back, but I don't directly use PDL much. | 10 | 20.4% |
 | I used to use PDL, but now I primarily use some other software for numeric programming. | 5 | 10.2% |
