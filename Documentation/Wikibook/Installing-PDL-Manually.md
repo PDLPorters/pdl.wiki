@@ -20,7 +20,7 @@ PDL can be very tricky to install, and the primary reason it gives such trouble 
 
 You can find the full list of dependencies in the DEPENDENCIES file in the root of the PDL tarball. To see this file without downloading and unwrapping that tarball, take a look at the DEPENDENCIES file in [PDL's GIT repository](http://pdl.git.sourceforge.net/git/gitweb.cgi?p=pdl/pdl;a=tree). 
 
-At the moment, only OpenGL is required, but many are recommended. In what follows, we try to give instructions for installing the necessary libraries on your OS. If yours is not listed, we would love to add it. Please [[send a list of installation instructions to the PDL mailing list|#send-an-email-to-the-pdl-mailing-list]]. Thanks! 
+At the moment, only OpenGL is required, but many are recommended. In what follows, we try to give instructions for installing the necessary libraries on your OS. If yours is not listed, we would love to add it. Please [[send a list of installation instructions to the PDL mailing list|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]]. Thanks! 
 
 ### All Dependencies
 
@@ -206,7 +206,9 @@ You will know that everything is working if you see text that looks like this:
 
 That cc command is your compiler. Your computer may appear to hang after one or more of these commands, but don't worry - it's just busy compiling the OpenGL bindings. It should be done in a couple of minutes. If all goes well, you will have Perl's OpenGL bindings compiled and you will be ready to move on to the next stage. 
 
-However, if you get errors (and you get your cpan prompt back in a matter of seconds), chances are pretty good that you don't have the OpenGL libraries or one of their dependencies installed on your system. [ Check the external dependencies above](#Installing_Necessary_and_Recommended_Dependencies_). If you still have trouble, [ send an email to the PDL mailing list](#Send_an_Email_to_the_PDL_Mailing_List_). 
+However, if you get errors (and you get your cpan prompt back in a matter of seconds), chances are pretty good that you don't have the OpenGL libraries or one of their dependencies installed on your system.
+[[Check the external dependencies above|Installing PDL Manually#installing-necessary-and-recommended-external-dependencies]]. If you still have trouble,
+[[send an email to the PDL mailing list|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]]
 
 You've compiled POGL, but you haven't tested or installed it (yet). To test POGL, issue this command: 
     
@@ -228,7 +230,7 @@ Be sure to type **q** when you're done. Finally, you should install OpenGL:
     cpan> install OpenGL
     
 
-Again, if you have any trouble with this, [ send an email to the PDL mailing list](#Send_an_Email_to_the_PDL_Mailing_List_). 
+Again, if you have any trouble with this, [[send an email to the PDL mailing list|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]].
 
 ## Acquiring and Installing PDL
 
@@ -349,7 +351,7 @@ This command will spit out lots of lines saying,
     
     writing Makefile for ...
 
-. The most important part of this step is to check for anything that says, "Not building..." or "Will skip...", which indicate either that you've told perldl.conf to skip that part or you don't have a dependency installed. For example, the first time I ran this I was told my PDL wouldn't have GSL support or FFTW. If you want one of these skipped capabilities, go back up to the [ dependencies](#Installing_Necessary_and_Recommended_External_Dependencies_) section for information on how to fix that. Install whatever dependencies you think you need, tweak the perldl.conf file, and run it again. Once everything seems to be working the way you want run the makefile: 
+. The most important part of this step is to check for anything that says, "Not building..." or "Will skip...", which indicate either that you've told perldl.conf to skip that part or you don't have a dependency installed. For example, the first time I ran this I was told my PDL wouldn't have GSL support or FFTW. If you want one of these skipped capabilities, go back up to the [[dependencies|Installing PDL Manually#installing-necessary-and-recommended-external-dependencies]] section for information on how to fix that. Install whatever dependencies you think you need, tweak the perldl.conf file, and run it again. Once everything seems to be working the way you want run the makefile: 
     
     make
     
@@ -404,7 +406,7 @@ or
 
 . These are not errors: you should be able to get PDL to build and install despite these warnings. 
 
-If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [[dependencies|#installing-necessary-and-recommended-external-dependencies]] section (above). If everything looks right but you're still having trouble, [[send an Email to the PDL Mailing List|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]]. 
+If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [[dependencies|Installing PDL Manually#installing-necessary-and-recommended-external-dependencies]] section (above). If everything looks right but you're still having trouble, [[send an Email to the PDL Mailing List|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]]. 
 
 ### Problems with make
 
