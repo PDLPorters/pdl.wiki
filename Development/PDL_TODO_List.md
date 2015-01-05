@@ -46,10 +46,9 @@ This is a short-term list. Please add things here that need to be done before
   * At the very least we could do with an overhaul of the build processr:
     1. there are a number of optional modules that have slightly-different
        ways of determining whether to be built or not.
-    2. there`s too much screen output during the `perl Makefile.PL' phase.
-       This info is useful for testing/debugging/developing but:
-         1. should be made optional
-         2. could be output at the end of the run rather than during it,
+    2. there`s too much screen output during the `perl Makefile.PL' phase. This info is useful for testing/debugging/developing but:
+       * 1. should be made optional
+       * 2. could be output at the end of the run rather than during it,
             to make it easier to track down what has/has not been decided
 
 
