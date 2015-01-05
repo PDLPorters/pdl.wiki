@@ -5,10 +5,9 @@ The PDL installation process on your computer will depend on the operating syste
     2. [[Installing PDL on Gentoo]] 
     3. [[Installing PDL on Knoppix]] 
       * [[Running PDL on your machine without installing it on your hard disk]] 
-    4. [[Installing PDL on SuSE]] 
-    5. [[Installing PDL on Ubuntu 6.10 Edgy Eft]] 
-    6. [[Installing PDL on Ubuntu 7.10 Gutsy Gibbon]] 
-    7. [[Installing PDL on Ubuntu 11.10 Oneiric Ocelot]] 
+    4. [[Installing PDL on Ubuntu 6.10 Edgy Eft]] 
+    5. [[Installing PDL on Ubuntu 7.10 Gutsy Gibbon]] 
+    6. [[Installing PDL on Ubuntu 11.10 Oneiric Ocelot]] 
   * [[Mac OS X|Installing PDL on Mac OS X]]
   * MS Windows 
     1. [[Installing PDL on Windows]] 
