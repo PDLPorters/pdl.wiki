@@ -336,7 +336,7 @@ Continue below with [[Tweaking the perldl.conf file|Installing PDL Manually#twea
 
 This should be documented here. However, the file itself is fairly well
 self-documented, so give it a read and see if anything stands out. If in doubt,
-[[send an Email to the PDL Mailing List|Installing PDL Manually##send-an-email-to-the-pdl-mailing-list]].
+[[send an Email to the PDL Mailing List|Installing PDL Manually#send-an-email-to-the-pdl-mailing-list]].
 
 ### Finishing a source-code installation
 
