@@ -450,7 +450,7 @@ Although
 
 This is not strictly necessary, but it might tell you exactly what you need to know. If you're as ambitious as you are good looking, you will dig into the source code and try to fix the problem. If you do that, be sure that you work with the most recent GIT version (see [#GIT], above), and when you've fixed the problem, be sure to [[submit a patch|Submitting a Patch]]. 
 
-If you're not so ambitious, you should [[file a bug report|Filing_a_Bug_Report]]. 
+If you're not so ambitious, you should [[file a bug report|Filing a Bug Report]]. 
 
 ### Problems with make install
 
