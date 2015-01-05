@@ -104,24 +104,37 @@ alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=
 alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
 ```
 
-The first of these aliases pushes your changes to the server and they are available at http://pdl.perl.org/future. This is important because you want to see how your changes will look with the PHP processor working and all of the image links correct, etc. If you are satisfied, then you can run the second one, which will push those changes to the main website. Note that you may wish to add the -n option to the rsync command at first, i.e., 
+The first of these aliases pushes your changes to the server and they are
+available at <http://pdl.perl.org/future>. This is important because you want
+to see how your changes will look with the PHP processor working and all of the
+image links correct, etc. If you are satisfied, then you can run the second
+one, which will push those changes to the main website. Note that you may wish
+to add the `-n` option to the `rsync` command at first, i.e., 
     
-    rysnc -avin <etc>
+```shell
+rysnc -avin <etc>
+```
     
-
-which just does a dry-run and does not actually push anything. This is helpful because of the --delete option, which will delete anything in the destination directory that is not excluded by the rsync.excludes file. 
+which just does a dry-run and does not actually push anything. This is helpful
+because of the `--delete` option, which will delete anything in the destination
+directory that is not excluded by the `rsync.excludes` file. 
 
 ### Updating the Online Documentation
 
-To do this, you need to have some documentation to put online. At present this requires building PDL, so it is best to do this from a machine on which you can install all the optional libraries. The online documentation should be as complete as possible. 
+To do this, you need to have some documentation to put online. At present this
+requires building PDL, so it is best to do this from a machine on which you can
+install all the optional libraries. The online documentation should be as
+complete as possible. 
 
-  1. perl Makefile.PL (make sure there are no modules that will not be built)
-  2. make
-  3. make doctest
-  4. cd blib/lib/PDL/HtmlDocs/PDL
-  5. if 'perl -V:perladmin' gives a personal email address that you don't want in the header of every html file, then run:
+  1. `perl Makefile.PL` (make sure there are no modules that will not be built)
+  2. `make`
+  3. `make doctest`
+  4. `cd blib/lib/PDL/HtmlDocs/PDL`
+  5. if `perl -V:perladmin` gives a personal email address that you don't want in the header of every html file, then run:
         
-         find . -name '*.html' |xargs perl -pi -e 's/mailto:email-adress//;'
+     ```shell
+     find . -name '*.html' |xargs perl -pi -e 's/mailto:email-adress//;'
+     ```
         
 
 where email-address is the appropriately \escaped perladmin email address 
