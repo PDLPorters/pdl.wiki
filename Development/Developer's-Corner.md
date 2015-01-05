@@ -32,7 +32,7 @@ out:
 ## Accessing the latest from Git
 
 The first step in developing PDL is getting the source files from the Git
-repository on Sourceforge. To begin, [you should install Git](http://book.git-scm.com/2_installing_git.html).
+repository on Sourceforge. To begin, [you should install Git](http://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
 Once you've done that, go to an appropriate directory and issue this command:
 
 ```shell
