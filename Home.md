@@ -115,7 +115,7 @@ you have a PDL question, the best places to find more information are:
 A question in one of the various fora (including CPAN bug reports and the PDL
 wiki comments) is not likely to be seen and answered in a timely manner. The
 PDL community primarily uses the [mailing lists](http://pdl.perl.org/?page=mailing-lists) for questions and
-[SourceForge](http://sourceforge.net/tracker/?func=browse&group_id=612&atid=100612)
+[SourceForge](http://sourceforge.net/p/pdl/bugs/)
 for bug reports. 
 
 ## [[Developer's Corner]]
