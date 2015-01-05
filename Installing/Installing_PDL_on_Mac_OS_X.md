@@ -108,7 +108,7 @@ hash one by one, its settings, what it does, and how to build its dependencies.
 
 The following controls whether or not the HTML docs will be built. 
     
-       HTML_DOCS =&gt; 1,
+       HTML_DOCS => 1,
     
 
 Setting the above to 
@@ -138,7 +138,7 @@ or something simple like that. I suggest you do the same, as you will need to co
 
 The following controls the location of directory for temporary files created during the build/test process. 
     
-       TEMPDIR =&gt; undef,
+       TEMPDIR => undef,
     
 
 Leave it as 'undef' 
@@ -151,7 +151,7 @@ Decides if the output of attempts to link various function during
 
 will be hidden when building PDL 
     
-       HIDE_TRYLINK =&gt; 1,
+       HIDE_TRYLINK => 1,
     
 
 Leave it set to 1 
@@ -160,7 +160,7 @@ Leave it set to 1
 
 You can set machine specific optimizations here. 
     
-       OPTIMIZE =&gt; undef, # '-g',
+       OPTIMIZE => undef, # '-g',
     
 
 Don't tinker with it unless you know what you are doing (if you know what you are doing then you shouldn't be reading my instructions anyway). 
@@ -169,14 +169,14 @@ Don't tinker with it unless you know what you are doing (if you know what you ar
 
 Use posix threading to make use of multiprocessor machines 
     
-       WITH_POSIX_THREADS =&gt; undef,
+       WITH_POSIX_THREADS => undef,
     
 
 Leave it as is. 
 
 ##### MALLOCDBG
     
-       MALLOCDBG =&gt; undef,
+       MALLOCDBG => undef,
        
     
 
@@ -186,14 +186,14 @@ Leave unchanged.
 
 Do you want routines to handle bad values? I do, so I have set it to 1 
     
-       WITH_BADVAL =&gt; 1,
+       WITH_BADVAL => 1,
        
        # If WITH_BADVAL == 1 above, do we use NaN/Inf to represent badvalues
-       BADVAL_USENAN =&gt; 0,
+       BADVAL_USENAN => 0,
        
        # The original BADVAL implementation assigned bad-values on 
        # pdl-types. Apparently THIS IS AN EXPERIMENTAL FEATURE -- BEWARE...
-       BADVAL_PER_PDL =&gt; 0,
+       BADVAL_PER_PDL => 0,
        
     
 
@@ -203,16 +203,16 @@ You can read about bad values in the PDL documentation. I turned on bad value su
 
 Try to build Graphics/TriD. I did, and I succeeded. You should also do the same. 
     
-       WITH_3D =&gt; 1,
+       WITH_3D => 1,
     
 
 ##### USE_POGL
 
 Build Graphics/TriD using Perl OpenGL (experimental). Again, I did, and it worked. 
     
-       USE_POGL =&gt; undef,
-       POGL_VERSION =&gt; 0.62,           # minimum compatible OpenGL version
-       POGL_WINDOW_TYPE =&gt; 'glut',     # use GLUT for windows
+       USE_POGL => undef,
+       POGL_VERSION => 0.62,           # minimum compatible OpenGL version
+       POGL_WINDOW_TYPE => 'glut',     # use GLUT for windows
     
 
 Use cpanm to install OpenGL. Here is what I did. 
@@ -231,32 +231,32 @@ I didn't mess with any of the settings below. They didn't apply to me, so I left
        #
        # For Mesa 3.2
        #
-       #       OPENGL_LIBS =&gt; '-L/usr/local/Mesa/lib -lGL -lGLU -lXext -lX11',
+       #       OPENGL_LIBS => '-L/usr/local/Mesa/lib -lGL -lGLU -lXext -lX11',
        #
        # Mesa needs -DGL_GLEXT_LEGACY for glPolygonOffsetEXT among others
        #
-       #       OPENGL_DEFINE =&gt; '-DGL_GLEXT_LEGACY',
-       #       OPENGL_INC =&gt; '-I/usr/include/GL/',
+       #       OPENGL_DEFINE => '-DGL_GLEXT_LEGACY',
+       #       OPENGL_INC => '-I/usr/include/GL/',
        #
        # 
        # For SGI GL
        #
-       #       OPENGL_LIBS =&gt; '-lGL -lGLU -lXext -lX11',
-       #       OPENGL_INC =&gt; _,_
-       #       OPENGL_DEFINE =&gt; _,_
+       #       OPENGL_LIBS => '-lGL -lGLU -lXext -lX11',
+       #       OPENGL_INC => _,_
+       #       OPENGL_DEFINE => _,_
        #
        # Let perl try to figure it out
-       #       OPENGL_LIBS =&gt; undef,
-       #       OPENGL_INC =&gt; undef,
-       #       OPENGL_DEFINE =&gt; undef,
+       #       OPENGL_LIBS => undef,
+       #       OPENGL_INC => undef,
+       #       OPENGL_DEFINE => undef,
     
 
 ##### WITH_KARMA
 
 Whether or not to build the Karma interface module. It was my karma, so I did. 
     
-       WITH_KARMA =&gt; 1,        # Karma interface is deprecated, don't build
-       WHERE_KARMA =&gt; undef,   # you may explicitly specify directory location
+       WITH_KARMA => 1,        # Karma interface is deprecated, don't build
+       WHERE_KARMA => undef,   # you may explicitly specify directory location
     
 
 See [the directions for building Karma](http://www.atnf.csiro.au/computing/software/karma/ftp.html). To build Karma libraries, I did the following: 
@@ -296,9 +296,9 @@ interface module, as the default settings do not build
 
 . 
     
-       WITH_PLPLOT          =&gt; 1,
-       WHERE_PLPLOT_LIBS    =&gt; '/usr/local/lib/plplot-5.9.6',
-       WHERE_PLPLOT_INCLUDE =&gt; '/usr/local/include/plplot',
+       WITH_PLPLOT          => 1,
+       WHERE_PLPLOT_LIBS    => '/usr/local/lib/plplot-5.9.6',
+       WHERE_PLPLOT_INCLUDE => '/usr/local/include/plplot',
     
 
 First, I built a few dependencies. I wanted [Cairo Graphics](http://cairographics.org/). But, Cairo/Pixman can also use [Poppler](http://poppler.freedesktop.org/) to create PDF documents. I wanted that. Poppler depends on xpdf, which in turn depends on Freetype. So, I started with Freetype. 
@@ -403,8 +403,8 @@ Then Cairo
          gcov support:  no
          test surfaces: no (disabled, use --enable-test-surfaces to enable)
          ps testing:    yes
-         pdf testing:   no (requires poppler-glib &gt;= 0.9.2)
-         svg testing:   no (requires librsvg-2.0 &gt;= 2.15.0)
+         pdf testing:   no (requires poppler-glib >= 0.9.2)
+         svg testing:   no (requires librsvg-2.0 >= 2.15.0)
        
        make
        sudo make install
@@ -462,9 +462,9 @@ and
 
 , hence the settings for PLplot in perldl.conf look like so 
     
-       WITH_PLPLOT          =&gt; 1,
-       WHERE_PLPLOT_LIBS    =&gt; '/usr/local/lib/plplot-5.9.6',
-       WHERE_PLPLOT_INCLUDE =&gt; '/usr/local/include/plplot',
+       WITH_PLPLOT          => 1,
+       WHERE_PLPLOT_LIBS    => '/usr/local/lib/plplot-5.9.6',
+       WHERE_PLPLOT_INCLUDE => '/usr/local/include/plplot',
        
     
 
@@ -478,7 +478,7 @@ Whether or not to build the
 
 module 
     
-       WITH_SLATEC =&gt; 0,
+       WITH_SLATEC => 0,
        
     
 
@@ -496,8 +496,8 @@ Whether or not to build the
 
 module: 
     
-       WITH_MINUIT =&gt; 0,
-       MINUIT_LIB =&gt; undef
+       WITH_MINUIT => 0,
+       MINUIT_LIB => undef
     
 
 I set 
@@ -512,9 +512,9 @@ to
 
 ##### WITH_GSL
     
-       WITH_GSL =&gt; 0,
-       GSL_LIBS =&gt; undef, # use gsl-config
-       GSL_INC =&gt; undef, # use gsl-config
+       WITH_GSL => 0,
+       GSL_LIBS => undef, # use gsl-config
+       GSL_INC => undef, # use gsl-config
        
     
 
@@ -532,18 +532,18 @@ Whether or not to build the
 
 module 
     
-       WITH_FFTW =&gt; 0,
+       WITH_FFTW => 0,
        
        # Location to search for the FFTW libs
-       FFTW_LIBS =&gt; [ '/lib','/usr/lib','/usr/local/lib'],
+       FFTW_LIBS => [ '/lib','/usr/lib','/usr/local/lib'],
     
     
        # Location to find FFTW includes:
-       FFTW_INC =&gt; ['/usr/include/','/usr/local/include'],
+       FFTW_INC => ['/usr/include/','/usr/local/include'],
     
     
        # FFTW Numeric Precision Type to link in: (double or single precision)
-        FFTW_TYPE =&gt; 'double',
+        FFTW_TYPE => 'double',
     
 
 Iniitially I tried setting 
@@ -564,9 +564,9 @@ Whether or not to build the
 
 module: 
     
-       WITH_HDF =&gt; 0,
-       HDF_LIBS =&gt; 0,
-       HDF_INC =&gt; 0,
+       WITH_HDF => 0,
+       HDF_LIBS => 0,
+       HDF_INC => 0,
     
 
 At some point I would like to experiment with HDF, but for now, I just wanted to move on. So, I turned off 
@@ -583,9 +583,9 @@ Whether or not to build the
 
 module 
     
-       WITH_GD =&gt; undef,
-       GD_LIBS =&gt; undef,
-       GD_INC =&gt; undef,
+       WITH_GD => undef,
+       GD_LIBS => undef,
+       GD_INC => undef,
     
 
 I left the above to 
@@ -636,9 +636,9 @@ Whether or not to build the
 
 module 
     
-       WITH_PROJ =&gt; undef,
-       PROJ_LIBS =&gt; undef,
-       PROJ_INC =&gt; undef,
+       WITH_PROJ => undef,
+       PROJ_LIBS => undef,
+       PROJ_INC => undef,
     
     
 
@@ -663,7 +663,7 @@ Do we build
     
     PDL::IO::Browser
 
-&nbsp;? The 
+ ? The 
     
     perldl.conf
 
@@ -671,7 +671,7 @@ says that there is some problem building it on OS X... something to do with
     
     curses
     
-       WITH_IO_BROWSER =&gt; 0,
+       WITH_IO_BROWSER => 0,
     
 
 I left it set to 0. 
@@ -684,7 +684,7 @@ Quiet
 
 warnings for PDL build process by default: 
     
-       FITS_LEGACY =&gt; 1,
+       FITS_LEGACY => 1,
     
 
 It was set to 1, and I left it at 1. I installed 
@@ -739,13 +739,13 @@ Should we use the new
 
 perldl? 
     
-       WITH_DEVEL_REPL =&gt; 1,
+       WITH_DEVEL_REPL => 1,
            
     
 
 I wanted to try out Chris Marshall's 
     
-    pdl2&gt;
+    pdl2>
 
 shell, so I built 
     
@@ -827,7 +827,7 @@ PDL is now installed! Enjoy.
 
 PDL::IO::Pic is a very useful module that can directly read and write piddles to a variety of image formats with the help of NetPBM available at http://netpbm.sourceforge.net. I didn't know of its existence, until I decided to use it, and then I discovered that I didn't have NetPBM. 
 
-Turns out, the stable version of NetPBM (v. 10.35.x) is incompatible with the latest libpng14, which is what I had on my Mac OS X Snow Leopard machine. It either requires an older version of libpng, or, I can try a newer version of NetPBM &gt; 10.48.x. So, I downloaded the "advanced" version (rev 1280) with the following command 
+Turns out, the stable version of NetPBM (v. 10.35.x) is incompatible with the latest libpng14, which is what I had on my Mac OS X Snow Leopard machine. It either requires an older version of libpng, or, I can try a newer version of NetPBM > 10.48.x. So, I downloaded the "advanced" version (rev 1280) with the following command 
     
        ~$ cd Projects
        ~/Projects$ svn checkout http://netpbm.svn.sourceforge.net/svnroot/netpbm/advanced netpbm
@@ -865,9 +865,9 @@ Anyway, then I did the following
 
 that too asked me a few questions, but specifically, I indicated my install directory to be /usr/local. All the bits and bobs of netpbm were installed under /usr/local. I restarted my pdl shell and I was able to do the following 
     
-       pdl&gt; use PDL::IO::Pic
-       pdl&gt; $a = ones(5,4)-&gt;random
-       pdl&gt; wpic $a, 'foo.tif'
+       pdl> use PDL::IO::Pic
+       pdl> $a = ones(5,4)->random
+       pdl> wpic $a, 'foo.tif'
        
     
 
@@ -883,7 +883,7 @@ The PDL::NetCDF module provides an "interface to NetCDF portable binary gridded 
        $ sudo make install
     
 
-After that, it just a matter of building PDL::NetCDF. A simple `perl Makefile.PL` followed by `make &amp;&amp; sudo make install` did the trick. I now have a working PDL interface to NetCDF. 
+After that, it just a matter of building PDL::NetCDF. A simple `perl Makefile.PL` followed by `make && sudo make install` did the trick. I now have a working PDL interface to NetCDF. 
 
 Note, on reading a NetCDF data file, you don't get a piddle automatically. What you get is a NetCDF object. You have to query that for the appropriate variable (that is because one NetCDF file can have many attributes stored within it). That variable is returned as a piddle that you can then manipulate with the full power of PDL. 
 

@@ -3,7 +3,7 @@ Suppose you have a time series. For example, you've tracked your health really w
 If you were to tackle this problem like a C programmer, you'd probably try something like this, which works but is not the PDL way: 
     
      $time_series = when_I_get_colds();
-     $gone_without = zeroes($time_series-&gt;nelem - 1);
+     $gone_without = zeroes($time_series->nelem - 1);
     
 
 for($i = 0; $i 

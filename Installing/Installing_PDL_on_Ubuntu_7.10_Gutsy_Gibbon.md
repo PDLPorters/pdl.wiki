@@ -1,8 +1,8 @@
 These instructions apply to Ubuntu 7.10 Gutsy Gibbon, but they will most probably be useful for other Ubuntu versions. For this installation to work your computer must have access to Internet. Make sure you do have access to the internet by visiting some known web page with Firefox. 
 
-On the top bar select **Sytem** -&gt; **Administration** -&gt; **Synaptic Package Manager**
+On the top bar select **Sytem** -> **Administration** -> **Synaptic Package Manager**
 
-The synaptic package manager application will open up. Close any message windows that popup by clicking on **Close**. In the synaptic manager choose **Settings** -&gt; **Repositories**. A **Software sources** window will popup. On that window click on the **Third Party** tab and then on the **Add** button. 
+The synaptic package manager application will open up. Close any message windows that popup by clicking on **Close**. In the synaptic manager choose **Settings** -> **Repositories**. A **Software sources** window will popup. On that window click on the **Third Party** tab and then on the **Add** button. 
 
 A new window will pop up where you can insert text. Write on the **APT line**: 
     
@@ -31,9 +31,9 @@ Follow again the same procedure for the packages **libterm-readline-gnu-perl**, 
 
 Click on **Apply** and then again on **Apply** on the popup window and wait a few minutes for the packages to be installed. Close the **Changes applied** window by clicking on **Close**
 
-You can now close Synaptic. Click on **File** -&gt; **Quit**
+You can now close Synaptic. Click on **File** -> **Quit**
 
-Open a terminal by selecting on the top bar **Applications** -&gt; **Accessories** -&gt; **Terminal**
+Open a terminal by selecting on the top bar **Applications** -> **Accessories** -> **Terminal**
 
 Now we have to install the perl module that gives some of the plotting capabilities of PDL, which is called PGPLOT. We must get into CPAN shell mode, by writing on the terminal 
     

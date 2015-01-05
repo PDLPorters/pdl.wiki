@@ -146,7 +146,7 @@ Like MATLAB, PDL is an array-based numerical programming language. This section 
 **Generate linearly spaced vector**
     
       linspace(a,b,n)           MATLAB
-      zeroes(n)-&gt;xlinvals(a,b)  PDL
+      zeroes(n)->xlinvals(a,b)  PDL
     
 
 **Trig functions: sin, cos, tan, asin, acos, atan**
@@ -182,7 +182,7 @@ Like MATLAB, PDL is an array-based numerical programming language. This section 
 A standard conditional ("if-statement") in Perl behaves like the one in MATLAB, with a more C-like syntax: 
     
      % MATLAB conditional
-      if value &gt; MAX
+      if value > MAX
          disp("Value too large")
       elseif value 
     

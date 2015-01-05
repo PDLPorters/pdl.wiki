@@ -38,27 +38,27 @@ For example, here is a very poorly implemented hack (read - don't do this at hom
     my $nib_size = 3;
     
     # Create the SDL App
-    my $app = SDL::App-&gt;new(
-    	-width  =&gt; 640,
-    	-height =&gt; 480,
-    	-depth  =&gt; 16,
-    	-title  =&gt; "Hello, World!",
+    my $app = SDL::App->new(
+    	-width  => 640,
+    	-height => 480,
+    	-depth  => 16,
+    	-title  => "Hello, World!",
     );
     
     # our nib will be white
-    my $nib_color = SDL::Color-&gt;new(
-    		-r =&gt; 0xff,
-    		-g =&gt; 0xff,
-    		-b =&gt; 0xff,
+    my $nib_color = SDL::Color->new(
+    		-r => 0xff,
+    		-g => 0xff,
+    		-b => 0xff,
     	);
     
     # and our nib will be represented by a rectangle
     # (Alternatively, you could use an image, which would allow
     # for pretty anti-aliasing if you created it in GIMP with
     # antialiasing)
-    my $nib = SDL::Rect-&gt;new(
-    	-height =&gt; $nib_size,
-    	-width  =&gt; $nib_size,
+    my $nib = SDL::Rect->new(
+    	-height => $nib_size,
+    	-width  => $nib_size,
     );
     
     # now draw a sine wave (wthout covering up previously drawn rectangles)
@@ -112,16 +112,16 @@ Here's some initialization code to get started; put this below the code already 
     use SDL::Color;
     
     # Create the SDL App
-    my $app = SDL::App-&gt;new( -width  =&gt; $side_length, -height =&gt; $side_length, 
-    				-title  =&gt; "Simple Simulation!", -depth  =&gt; 16, );
+    my $app = SDL::App->new( -width  => $side_length, -height => $side_length, 
+    				-title  => "Simple Simulation!", -depth  => 16, );
     
     # white particles on a black background
-    my $particle_color = SDL::Color-&gt;new( -r =&gt; 0xff, -g =&gt; 0xff, -b =&gt; 0xff, );
-    my $bg_color = SDL::Color-&gt;new( -r =&gt; 0x00, -g =&gt; 0x00, -b =&gt; 0x00, );
+    my $particle_color = SDL::Color->new( -r => 0xff, -g => 0xff, -b => 0xff, );
+    my $bg_color = SDL::Color->new( -r => 0x00, -g => 0x00, -b => 0x00, );
     
     # rectangles for the particles and the background
-    my $particle = SDL::Rect-&gt;new( -height =&gt; 5, -width  =&gt; 5, );
-    my $bg = SDL::Rect-&gt;new( -height =&gt; $side_length, -width =&gt; $side_length, );
+    my $particle = SDL::Rect->new( -height => 5, -width  => 5, );
+    my $bg = SDL::Rect->new( -height => $side_length, -width => $side_length, );
     
 
 Hopefully this is straightforward code. We pull in our library dependencies and then create a few objects with the necessary properties. If these commands seem foreign to you, go ahead and read those tutorials I referenced at the top of this page. Finally, we get to the actual application loop: 
@@ -146,7 +146,7 @@ The root of the problem is that our computational code is rather dumb because it
     	# Find all particles that are 'outside' the box, place them back in
     	# box, and reverse their directions
     	my ($bad_pos, $bad_vel)
-    		= where($positions, $velocities, $positions &gt; $side_length);
+    		= where($positions, $velocities, $positions > $side_length);
     	$bad_vel *= -1;
     	$bad_pos .= 2 * $side_length - $bad_pos;
     }
@@ -162,7 +162,7 @@ With this change to the code, you should get particles that 'bounce' when the re
     	# Find all particles that are 'outside' the box and push them back in the
     	# opposite direction, reversing their directions, too.
     	my ($bad_pos, $bad_vel)
-    		= where($positions, $velocities, $positions &gt; $effective_length);
+    		= where($positions, $velocities, $positions > $effective_length);
     	$bad_vel *= -1;
     	$bad_pos .= 2 * $effective_length - $bad_pos;
     }
@@ -212,7 +212,7 @@ The particles no longer shrivel up, but they are still disappearing because we f
     	# Find all particles that are 'outside' the box and push them back in the
     	# opposite direction, reversing their directions, too.
     	my ($bad_pos, $bad_vel)
-    		= where($positions, $velocities, $positions &gt; $effective_length);
+    		= where($positions, $velocities, $positions > $effective_length);
     	$bad_vel *= -1;
     	$bad_pos .= 2 * $effective_length - $bad_pos;
     	
@@ -282,7 +282,7 @@ function in your own code, go ahead and remove it from the main symbol table. Yo
 
 as a method on a piddle, like 
     
-    $some_piddle-&gt;in
+    $some_piddle->in
 
 , you don't even need 
     
@@ -369,7 +369,7 @@ Before moving into getting user interaction, I first want to be sure we're worki
     	# Check boundary conditions.  Find all particles that are 'outside' the box,
     	# place them back in the box, and reverse their directions
     	my ($bad_pos, $bad_vel)
-    		= where($positions, $velocities, $positions &gt; $effective_length);
+    		= where($positions, $velocities, $positions > $effective_length);
     	$bad_vel *= -1;
     	$bad_pos .= 2 * $effective_length - $bad_pos;
     	
@@ -397,7 +397,7 @@ Finally, we need to update the application loop so that it examines and responds
     	MyCompute::compute();
     
     	# Clean the canvas
-    	$app-&gt;fill( $bg, $bg_color);
+    	$app->fill( $bg, $bg_color);
     	for(my $i = 0; $i 
 
 Now the animator will run indefinitely, until you explicitly tell it to close. (You may have noticed before that the application would not close even if you told it to close. Now we've fixed that.) 
@@ -411,24 +411,24 @@ Instead, create a dispatch table, which is nothing more than a hash whose values
     
     # event dispatch table, describing how to respond when the user presses a key
     my $keyname_dispatch_table = {
-    	'up'	=&gt; \&incr_particle_size,	# up key makes particles larger
-    	'down'	=&gt; \&decr_particle_size,	# down key makes particles smaller
-    	'space'	=&gt; sub { $d_t = -$d_t	},	# space-bar reverses time
-    	'.'	=&gt; sub { $d_t *= 1.1	},	# right-angle-bracket fast-forwards
-    	','	=&gt; sub { $d_t /= 1.1	},	# left-angle-bracket slows down
-    	'q'	=&gt; sub { exit;		},	# q exits
+    	'up'	=> \&incr_particle_size,	# up key makes particles larger
+    	'down'	=> \&decr_particle_size,	# down key makes particles smaller
+    	'space'	=> sub { $d_t = -$d_t	},	# space-bar reverses time
+    	'.'	=> sub { $d_t *= 1.1	},	# right-angle-bracket fast-forwards
+    	','	=> sub { $d_t /= 1.1	},	# left-angle-bracket slows down
+    	'q'	=> sub { exit;		},	# q exits
     };
     
     sub incr_particle_size {
     	$particle_size++;
-    	$particle-&gt;height($particle_size);
-    	$particle-&gt;width($particle_size);
+    	$particle->height($particle_size);
+    	$particle->width($particle_size);
     }
     
     sub decr_particle_size {
-    	$particle_size-- if $particle_size &gt; 1;
-    	$particle-&gt;height($particle_size);
-    	$particle-&gt;width($particle_size);
+    	$particle_size-- if $particle_size > 1;
+    	$particle->height($particle_size);
+    	$particle->width($particle_size);
     }
     
     
@@ -437,7 +437,7 @@ Instead, create a dispatch table, which is nothing more than a hash whose values
     	MyCompute::compute();
     
     	# Clean the canvas
-    	$app-&gt;fill( $bg, $bg_color);
+    	$app->fill( $bg, $bg_color);
     	for(my $i = 0; $i 
 
 Dispatch tables allow for powerful methods of abstracting your program logic. Now adding a new event handler is as easy as updating the dispatch table! And if you press an unrecognized key, the dispatch table will respond by telling you the name if the key, which can come in handy when you want to add more ways to interact with the simulation. 
@@ -482,7 +482,7 @@ Just so that you've got a complete working example, here is the final state of t
     	# Check boundary conditions.  Find all particles that are 'outside' the box,
     	# place them back in the box, and reverse their directions
     	my ($bad_pos, $bad_vel)
-    		= where($positions, $velocities, $positions &gt; $effective_length);
+    		= where($positions, $velocities, $positions > $effective_length);
     	$bad_vel *= -1;
     	$bad_pos .= 2 * $effective_length - $bad_pos;
     	

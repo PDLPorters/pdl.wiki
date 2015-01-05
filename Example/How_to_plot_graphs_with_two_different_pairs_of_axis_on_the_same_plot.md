@@ -9,24 +9,24 @@ You would need to run a program like this
     use PGPLOT;
     
     # Generate dataset
-    $x=zeroes(100)-&gt;xlinvals(-10,10);
+    $x=zeroes(100)->xlinvals(-10,10);
     $y=$x**2;
     $z=100*cos($x);
     
     # Open device
-    $w=PDL::Graphics::PGPLOT::Window-&gt;new(Device=&gt;'twoaxis.ps/cps');
+    $w=PDL::Graphics::PGPLOT::Window->new(Device=>'twoaxis.ps/cps');
     
     # Plot first graph with axis
-    $w-&gt;env(min($x),max($x),min($y),max($y),{PlotPosition=&gt;[0.15,0.85,0.15,0.85], Axis=&gt;['BNST','BNST'], XTitle=&gt;'x', YTitle=&gt;'y', Color=&gt;'blue'});
-    $w-&gt;line($x,$y,{Color=&gt;'blue'});
+    $w->env(min($x),max($x),min($y),max($y),{PlotPosition=>[0.15,0.85,0.15,0.85], Axis=>['BNST','BNST'], XTitle=>'x', YTitle=>'y', Color=>'blue'});
+    $w->line($x,$y,{Color=>'blue'});
     
     #Plot second graph with axis
-    $w-&gt;env(min($x),max($x),min($z),max($z),{PlotPosition=&gt;[0.15,0.85,0.15,0.85], Axis=&gt;['CMST','CMST'], Color=&gt;'red'});
+    $w->env(min($x),max($x),min($z),max($z),{PlotPosition=>[0.15,0.85,0.15,0.85], Axis=>['CMST','CMST'], Color=>'red'});
     
     pgsci(2);
     pgmtext('T',2.5,0.5,0.5,'x');
     pgmtext('R',2.5,0.5,0.5,'z');
-    $w-&gt;line($x,$z,{Color=&gt;'red'});
+    $w->line($x,$z,{Color=>'red'});
     
     
 

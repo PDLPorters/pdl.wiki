@@ -7,14 +7,14 @@ Sometimes you want to just view the data in piddle, but you don't have PDL::IO::
             $fmt = "%g" unless($fmt);
             my $s=" "x$lev;
             
-            if($pdl-&gt;ndims &gt; 1) {
+            if($pdl->ndims > 1) {
                    $s .= join("\n", "[", (map { bigstring($_,$fmt,$lev+1) } dog $pdl), $s."]");
             }
-            elsif ($pdl-&gt;ndims) {
-                   $s .= "[ " . join(" ",map { sprintf($fmt,$_) } $pdl-&gt;list) . " ]";
+            elsif ($pdl->ndims) {
+                   $s .= "[ " . join(" ",map { sprintf($fmt,$_) } $pdl->list) . " ]";
             }
             else {
-                   $s = sprintf($fmt,$pdl-&gt;at(0));
+                   $s = sprintf($fmt,$pdl->at(0));
             }
             
             return $s;

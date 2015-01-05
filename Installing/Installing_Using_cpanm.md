@@ -6,7 +6,7 @@ This tutorial is under construction, for the time being it targets Ubuntu Linux 
 
 In recent years the Perl community has created a severl new tools for managing your Perl installation. Some useful ones are perlbrew and local::lib. Arguably [App::cpanminus](http://search.cpan.org/perldoc?App::cpanminus) (or cpanm to its friends) has made the biggest splash. Its description gives a clue as to why: 
 
-&gt; cpanminus is a script to get, unpack, build and install modules from CPAN and does nothing else. It's dependency free (can bootstrap itself), requires zero configuration, and stands alone.
+> cpanminus is a script to get, unpack, build and install modules from CPAN and does nothing else. It's dependency free (can bootstrap itself), requires zero configuration, and stands alone.
 
 Installing is as simple as 
     

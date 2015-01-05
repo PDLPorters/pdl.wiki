@@ -1,6 +1,6 @@
 You have a FORTRAN subroutines and, possibly, also a C function that perform some numerical computation and you want to call them from within PDL. 
 
-Assume you have a FORTRAN F77 and a FORTRAN 90 subroutine like the following in a file called **producto.f**&nbsp;: 
+Assume you have a FORTRAN F77 and a FORTRAN 90 subroutine like the following in a file called **producto.f** : 
     
          subroutine producto(n,a,b,c)
          
@@ -21,7 +21,7 @@ Assume you have a FORTRAN F77 and a FORTRAN 90 subroutine like the following in 
          end
     
 
-and **prodexp.f90**&nbsp;: 
+and **prodexp.f90** : 
     
     subroutine prodexp(n, a, b, c)
     
@@ -37,15 +37,15 @@ and **prodexp.f90**&nbsp;:
     end subroutine prodexp
     
 
-You also would like to include yet another function in the C language, **suma.c**&nbsp;: 
+You also would like to include yet another function in the C language, **suma.c** : 
     
-    #include &lt;math.h&gt;
+    #include <math.h>
     
     void suma(long int n,float *a, float* b, float *c) {
     
       long int j;
     
-      for (j=0;j&lt;stdio.h&gt;
+      for (j=0;j<stdio.h>
     
     void suma(long int n,float *a, float* b, float *c);
     extern int producto(long int * n,float *a, float *b, float *c);
@@ -73,7 +73,7 @@ You also would like to include yet another function in the C language, **suma.c*
     
       printf("Results for suma\n");
       suma(n,a,b,c);
-      for (j=0;j&lt;n;j++) {
+      for (j=0;j<n;j++) {
         printf("%d : %f * sin(%f) = %f\n",j,a[j],b[j],c[j]);
       }
       
@@ -85,25 +85,25 @@ Note that at the beginning of the program we have declared the types of the C fu
 
 We can now compile and run the program to check that our assumptions on the C and FORTRAN variable correspondence are correct. We should also, in this step, be aware of the compilation switches we need for the subroutine or function naming convention. In the case of the SUN machine we would use: 
     
-    calbet@lago:~/pdlpp&gt;cc -c suma.c
-    calbet@lago:~/pdlpp&gt;f77 -c -ext_names=plain producto.f
+    calbet@lago:~/pdlpp>cc -c suma.c
+    calbet@lago:~/pdlpp>f77 -c -ext_names=plain producto.f
     NOTICE: Invoking /opt/SUNWspro/bin/f90 -f77 -ftrap=%none -c -ext_names=plain  producto.f
     producto.f:
            producto:
-    calbet@lago:~/pdlpp&gt;f90 -c -ext_names=plain prodexp.f90
+    calbet@lago:~/pdlpp>f90 -c -ext_names=plain prodexp.f90
     
 
 Note the FORTRAN compilation switch **-ext_names=plain** which tells the compiler to leave the FORTRAN subroutine name exactly as they are without adding any extra underscores to their names. In order to avoid future confusion, it is also normally preferable to always use lowercase for the subroutine names since the FORTRAN compiler usually translates them to lowercase internally (when called from C if you prefer). 
 
 Now we can compile and link the main program. On a SUN machine: 
     
-    calbet@lago:~/pdlpp&gt;cc -c mainsumprod.c
-    calbet@lago:~/pdlpp&gt;f90 -o mainsumprod mainsumprod.o suma.o producto.o prodexp.o
+    calbet@lago:~/pdlpp>cc -c mainsumprod.c
+    calbet@lago:~/pdlpp>f90 -o mainsumprod mainsumprod.o suma.o producto.o prodexp.o
     
 
 Finally we can run the program to verify that everything went smoothly 
     
-    calbet@lago:~/pdlpp&gt;./mainsumprod
+    calbet@lago:~/pdlpp>./mainsumprod
     Results for suma
     0 : cos(1.000000) + 5.000000 = 5.540302
     1 : cos(2.000000) + 6.000000 = 5.583853
@@ -123,23 +123,23 @@ Finally we can run the program to verify that everything went smoothly
 
 On a Linux PC we would compile and link like this: 
     
-    calbet@laguna:~/pdlpp&gt; gcc -c suma.c
-    calbet@laguna:~/pdlpp&gt; g77 -c -fno-underscoring producto.f
-    calbet@laguna:~/pdlpp&gt; gfortran-4.0 -c -fno-underscoring prodexp.f90
+    calbet@laguna:~/pdlpp> gcc -c suma.c
+    calbet@laguna:~/pdlpp> g77 -c -fno-underscoring producto.f
+    calbet@laguna:~/pdlpp> gfortran-4.0 -c -fno-underscoring prodexp.f90
     
 
 Note again the **-fno-underscoring** compiling switches to avoid the system naming the subroutines with additional underscores. 
 
 We can now compile and link the main program: 
     
-    calbet@laguna:~/pdlpp&gt; gcc -o mainsumprod mainsumprod.c suma.o producto.o prodexp.o -lm -lg2c
+    calbet@laguna:~/pdlpp> gcc -o mainsumprod mainsumprod.c suma.o producto.o prodexp.o -lm -lg2c
     
 
 Note the need to link with two libraries. One of them is the usual one needed to use the math C libraries (**-lm**) and the other one to link FORTRAN and C code together (**-lg2c**). 
 
 We can now run the program and we should get 
     
-    calbet@laguna:~/pdlpp&gt; ./mainsumprod
+    calbet@laguna:~/pdlpp> ./mainsumprod
     Results for suma
     0 : cos(1.000000) + 5.000000 = 5.540302
     1 : cos(2.000000) + 6.000000 = 5.583853
@@ -164,21 +164,21 @@ Now we want to make a PDL module called **Sumprod** that will allow us to access
     #-----------------------------------------------------------------------------------
     
     pp_def('suma',
-                    Pars =&gt; 'float a(n); float b(n);float [o]c(n);',
-                    GenericTypes =&gt; [F],
-                    Code =&gt; 'suma($SIZE(n),$P(a),$P(b),$P(c));'
+                    Pars => 'float a(n); float b(n);float [o]c(n);',
+                    GenericTypes => [F],
+                    Code => 'suma($SIZE(n),$P(a),$P(b),$P(c));'
             );
     
     pp_def('producto',
-                    Pars =&gt; 'float a(n); float b(n);float [o]c(n);',
-                    GenericTypes =&gt; [F],
-                    Code =&gt; 'producto(&$SIZE(n),$P(a),$P(b),$P(c));'
+                    Pars => 'float a(n); float b(n);float [o]c(n);',
+                    GenericTypes => [F],
+                    Code => 'producto(&$SIZE(n),$P(a),$P(b),$P(c));'
             );
     
     pp_def('prodexp',
-                    Pars =&gt; 'float a(n); float b(n);float [o]c(n);',
-                    GenericTypes =&gt; [F],
-                    Code =&gt; 'prodexp(&$SIZE(n),$P(a),$P(b),$P(c));'
+                    Pars => 'float a(n); float b(n);float [o]c(n);',
+                    GenericTypes => [F],
+                    Code => 'prodexp(&$SIZE(n),$P(a),$P(b),$P(c));'
             );
     
     pp_done();
@@ -218,35 +218,35 @@ Now comes the tricky part. We want to compile everything together and make PDL b
     
     # -- Try not to mess with below stuff --
     
-    my $compiler_available = ExtUtils::F77-&gt;testcompiler;
-    my $myf77    = ExtUtils::F77-&gt;compiler();
+    my $compiler_available = ExtUtils::F77->testcompiler;
+    my $myf77    = ExtUtils::F77->compiler();
     
     my $underscore = _;_
-    my $trail_ = ExtUtils::F77-&gt;trail_;  # fortran names need trailing underscore
+    my $trail_ = ExtUtils::F77->trail_;  # fortran names need trailing underscore
     if (($myf77 eq 'g77') and $trail_) { $underscore = '-fno-underscoring'; }
     if (($myf77 eq 'f77') and $trail_ and ($Config{'osname'} eq 'dec_osf')) { $underscore = '-assume nounderscore'; }
     print "Underscoring define = $underscore\n";
     # Might want to add 'no underscore' rules for other architectures below...
     
-    my $runtime = ExtUtils::F77-&gt;runtime;
+    my $runtime = ExtUtils::F77->runtime;
     
     my @obj = @src;
     map {s/\.f90/\.o/;} @obj; # swap .f90 for .o
     map {s/\.[fc]/\.o/;} @obj; # swap .f, .c for .o
     
     WriteMakefile(
-    	      'NAME'  	      =&gt; 'PDL::Sumprod',
-    	      'VERSION_FROM'  =&gt; 'Sumprod.pd',
+    	      'NAME'  	      => 'PDL::Sumprod',
+    	      'VERSION_FROM'  => 'Sumprod.pd',
     	      
     
-    	      'TYPEMAPS'      =&gt; [&PDL_TYPEMAP()], 
-    	      'OBJECT'        =&gt; 'Sumprod.o ' . join (" ", @obj),
-    	      'DEFINE'        =&gt; $define,
-    #	      'PM'	      =&gt; { 'Sumprod.pm' =&gt; '$(INST_LIBDIR)/Sumprod.pm'},
-    	      'INC'           =&gt; &PDL_INCLUDE(), # add include dirs as required by your lib
-    	      'LIBS'          =&gt; "$runtime -lm",  # add link directives as necessary
-    	      'clean'         =&gt; {'FILES'  =&gt; join (" ", @obj) },
-    	      'dist'          =&gt; { COMPRESS =&gt; 'gzip', SUFFIX =&gt; 'gz' },       	
+    	      'TYPEMAPS'      => [&PDL_TYPEMAP()], 
+    	      'OBJECT'        => 'Sumprod.o ' . join (" ", @obj),
+    	      'DEFINE'        => $define,
+    #	      'PM'	      => { 'Sumprod.pm' => '$(INST_LIBDIR)/Sumprod.pm'},
+    	      'INC'           => &PDL_INCLUDE(), # add include dirs as required by your lib
+    	      'LIBS'          => "$runtime -lm",  # add link directives as necessary
+    	      'clean'         => {'FILES'  => join (" ", @obj) },
+    	      'dist'          => { COMPRESS => 'gzip', SUFFIX => 'gz' },       	
     	      );
     
     # Add genpp rule; this will invoke PDL::PP on our PP file
@@ -255,7 +255,7 @@ Now comes the tricky part. We want to compile everything together and make PDL b
     #   arg2: basename of the xs and pm files to be generated  
     #   arg3: name of the package that is to be generated
     sub MY::postamble { 
-      $myfflags = ExtUtils::F77-&gt;cflags();
+      $myfflags = ExtUtils::F77->cflags();
       my $orig = pdlpp_postamble(["Sumprod.pd",Sumprod,PDL::Sumprod]); 
     
       my $added = _;_
@@ -291,7 +291,7 @@ You should modify this file by listing all your C files separated by spaces in t
 
 line. You should also change the name of the current module, **Sumprod**, to the name you want to give to your newly created PDL module all throughout your **Makefile.PL**. Add also any necessary linking options in, 
     
-    'LIBS'          =&gt; "$runtime -lm",  # add link directives as necessary
+    'LIBS'          => "$runtime -lm",  # add link directives as necessary
     
 
 or in the compilation line as was shown above. 
@@ -311,35 +311,35 @@ For example, for the PC Linux platform you would use the following **Makefile.PL
     
     # -- Try not to mess with below stuff --
     
-    my $compiler_available = ExtUtils::F77-&gt;testcompiler;
-    my $myf77    = ExtUtils::F77-&gt;compiler();
+    my $compiler_available = ExtUtils::F77->testcompiler;
+    my $myf77    = ExtUtils::F77->compiler();
     
     my $underscore = _;_
-    my $trail_ = ExtUtils::F77-&gt;trail_;  # fortran names need trailing underscore
+    my $trail_ = ExtUtils::F77->trail_;  # fortran names need trailing underscore
     if (($myf77 eq 'g77') and $trail_) { $underscore = '-fno-underscoring'; }
     if (($myf77 eq 'f77') and $trail_ and ($Config{'osname'} eq 'dec_osf')) { $underscore = '-assume nounderscore'; }
     print "Underscoring define = $underscore\n";
     # Might want to add 'no underscore' rules for other architectures below...
     
-    my $runtime = ExtUtils::F77-&gt;runtime;
+    my $runtime = ExtUtils::F77->runtime;
     
     my @obj = @src;
     map {s/\.f90/\.o/;} @obj; # swap .f90 for .o
     map {s/\.[fc]/\.o/;} @obj; # swap .f, .c for .o
     
     WriteMakefile(
-    	      'NAME'  	      =&gt; 'PDL::Sumprod',
-    	      'VERSION_FROM'  =&gt; 'Sumprod.pd',
+    	      'NAME'  	      => 'PDL::Sumprod',
+    	      'VERSION_FROM'  => 'Sumprod.pd',
     	      
     
-    	      'TYPEMAPS'      =&gt; [&PDL_TYPEMAP()], 
-    	      'OBJECT'        =&gt; 'Sumprod.o ' . join (" ", @obj),
-    	      'DEFINE'        =&gt; $define,
-    #	      'PM'	      =&gt; { 'Sumprod.pm' =&gt; '$(INST_LIBDIR)/Sumprod.pm'},
-    	      'INC'           =&gt; &PDL_INCLUDE(), # add include dirs as required by your lib
-    	      'LIBS'          =&gt; "$runtime -lm",  # add link directives as necessary
-    	      'clean'         =&gt; {'FILES'  =&gt; join (" ", @obj) },
-    	      'dist'          =&gt; { COMPRESS =&gt; 'gzip', SUFFIX =&gt; 'gz' },       	
+    	      'TYPEMAPS'      => [&PDL_TYPEMAP()], 
+    	      'OBJECT'        => 'Sumprod.o ' . join (" ", @obj),
+    	      'DEFINE'        => $define,
+    #	      'PM'	      => { 'Sumprod.pm' => '$(INST_LIBDIR)/Sumprod.pm'},
+    	      'INC'           => &PDL_INCLUDE(), # add include dirs as required by your lib
+    	      'LIBS'          => "$runtime -lm",  # add link directives as necessary
+    	      'clean'         => {'FILES'  => join (" ", @obj) },
+    	      'dist'          => { COMPRESS => 'gzip', SUFFIX => 'gz' },       	
     	      );
     
     # Add genpp rule; this will invoke PDL::PP on our PP file
@@ -348,7 +348,7 @@ For example, for the PC Linux platform you would use the following **Makefile.PL
     #   arg2: basename of the xs and pm files to be generated  
     #   arg3: name of the package that is to be generated
     sub MY::postamble { 
-      $myfflags = ExtUtils::F77-&gt;cflags();
+      $myfflags = ExtUtils::F77->cflags();
       my $orig = pdlpp_postamble(["Sumprod.pd",Sumprod,PDL::Sumprod]); 
     
       my $added = _;_
@@ -448,7 +448,7 @@ and
     xcalbet@laguna:~/pdlpp$ make
     cp Suma.pm blib/lib/PDL/Suma.pm
     cp Sumprod.pm blib/lib/PDL/Sumprod.pm
-    /usr/bin/perl /usr/share/perl/5.8/ExtUtils/xsubpp  -typemap  /usr/share/perl/5.8/ExtUtils/typemap -typemap  /usr/local/lib/perl/5.8.4/PDL/Core/typemap.pdl  Sumprod.xs &gt; Sumprod.xsc && mv  Sumprod.xsc Sumprod.c
+    /usr/bin/perl /usr/share/perl/5.8/ExtUtils/xsubpp  -typemap  /usr/share/perl/5.8/ExtUtils/typemap -typemap  /usr/local/lib/perl/5.8.4/PDL/Core/typemap.pdl  Sumprod.xs > Sumprod.xsc && mv  Sumprod.xsc Sumprod.c
     cc -c  -I/usr/local/lib/perl/5.8.4/PDL/Core -D_REENTRANT -D_GNU_SOURCE  -DTHREADS_HAVE_PIDS -DDEBIAN -fno-strict-aliasing -pipe -I/usr/local/include  -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -O2   -DVERSION=\"0.1\" -DXS_VERSION=\"0.1\" -fPIC "-I/usr/lib/perl/5.8/CORE"   Sumprod.c
     In file included from /usr/local/lib/perl/5.8.4/PDL/Core/pdlcore.h:10,
                      from Sumprod.xs:9:

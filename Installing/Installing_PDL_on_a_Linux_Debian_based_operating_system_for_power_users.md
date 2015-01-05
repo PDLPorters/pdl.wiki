@@ -34,7 +34,7 @@ and then
      install PGPLOT
     
 
-Take the default proposal when asked **Default Device for plot tests?** by just hitting **&lt;ENTER&gt;**. 
+Take the default proposal when asked **Default Device for plot tests?** by just hitting **<ENTER>**. 
 
 Get out of the CPAN shell window by typing 
     

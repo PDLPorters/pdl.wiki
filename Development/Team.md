@@ -36,7 +36,7 @@ Tuomas J. Lukka
     I am a solar astrophysicist at Southwest Research Institute. I use PDL for image processing, computer vision, and magnetohydrodynamic modeling. 
      **PDL work:**
 
-    Module development &amp; debugging, general hackery. 
+    Module development & debugging, general hackery. 
 
 [Tim Jenness](http://www.jach.hawaii.edu/~timj/)
 
@@ -45,7 +45,7 @@ Tuomas J. Lukka
     Software engineer and Support Astronomer at the James Clerk Maxwell Telescope 
      **PDL work:**
 
-    Author of PDL::Options, PDL::IO::NDF and miscellaneous other things. My main contribution seems to be cajoling people into doing things like the FITS reader or bad pixel masking&nbsp;:-) 
+    Author of PDL::Options, PDL::IO::NDF and miscellaneous other things. My main contribution seems to be cajoling people into doing things like the FITS reader or bad pixel masking :-) 
 
 John Cerney 
 

@@ -1,14 +1,14 @@
 You have a C function that performs some numerical computation and you want to call it from within PDL. 
 
-Assume you have a function like the following in a file called **suma.c**&nbsp;: 
+Assume you have a function like the following in a file called **suma.c** : 
     
-    #include &lt;math.h&gt;
+    #include <math.h>
      
     void suma(long int n,float *a, float* b, float *c) {
      
       long int j;
      
-      for (j=0;j&lt;stdio.h&gt;
+      for (j=0;j<stdio.h>
     
     void suma(long int n,float *a, float* b, float *c);
     
@@ -34,7 +34,7 @@ Assume you have a function like the following in a file called **suma.c**&nbsp;:
     
       suma(n,a,b,c);
     
-      for (j=0;j&lt;n;j++) {
+      for (j=0;j<n;j++) {
          printf("%d : cos(%f) + %f = %f\n",j,a[j],b[j],c[j]);
       }
     
@@ -43,12 +43,12 @@ Assume you have a function like the following in a file called **suma.c**&nbsp;:
 
 We can now compile and run the program to see the results: 
     
-    calbet@lago:~/pdlpp&gt;cc -o mainsuma mainsuma.c suma.c -lm
+    calbet@lago:~/pdlpp>cc -o mainsuma mainsuma.c suma.c -lm
     mainsuma.c:
     suma.c:
     
     
-    calbet@lago:~/pdlpp&gt;./main_suma
+    calbet@lago:~/pdlpp>./main_suma
     0 : cos(1.000000) + 5.000000 = 5.540302
     1 : cos(2.000000) + 6.000000 = 5.583853
     2 : cos(3.000000) + 7.000000 = 6.010007
@@ -62,9 +62,9 @@ Now we want to make a PDL module called **Suma** that will allow us to access th
     #-----------------------------------------------------------------------------------
     
     pp_def('suma',
-                    Pars =&gt; 'float a(n); float b(n);float [o]c(n);',
-                    GenericTypes =&gt; [F],
-                    Code =&gt; 'suma($SIZE(n),$P(a),$P(b),$P(c));'
+                    Pars => 'float a(n); float b(n);float [o]c(n);',
+                    GenericTypes => [F],
+                    Code => 'suma($SIZE(n),$P(a),$P(b),$P(c));'
             );
     
     pp_done();
@@ -106,15 +106,15 @@ Now comes the tricky part. We want to compile everything together and make PDL b
        $hash{clean}{FILES} .= " $n";
     }
     @prereq = (
-              PDL       =&gt; "2.4.0",
+              PDL       => "2.4.0",
              );
     WriteMakefile(
            %hash,
-           'NAME'  =&gt; 'PDL::Suma',
-           'VERSION'       =&gt; 0.01,
-           'PREREQ_PM'     =&gt; {@prereq}, # e.g., Module::Name =&gt; 1.1
+           'NAME'  => 'PDL::Suma',
+           'VERSION'       => 0.01,
+           'PREREQ_PM'     => {@prereq}, # e.g., Module::Name => 1.1
          ($] ge '5.005') ? (
-                            'AUTHOR' =&gt; 'My name , (mymail@mydomain.org)',
+                            'AUTHOR' => 'My name , (mymail@mydomain.org)',
                             ) : (),
            );
     
@@ -170,14 +170,14 @@ You should substitute the last few lines of code by whatever you feel appropriat
 
 We are now really ready to compile the module by typing, 
     
-    calbet@lago:~/pdlpp&gt;perl Makefile.PL
+    calbet@lago:~/pdlpp>perl Makefile.PL
     Writing Makefile for PDL::Suma
     
     
 
 and 
     
-    calbet@lago:~/pdlpp&gt;make
+    calbet@lago:~/pdlpp>make
     /opt/SUNWspro/bin/cc -c   -I/homespace/calbet/perl/lib/site_perl/5.8.6/sun4-solaris/PDL/Core  -I/usr/local/include -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -O    -DVERSION=\"0.1\" -DXS_VERSION=\"0.1\" -KPIC  "-I/homespace/calbet/perl/lib/5.8.6/sun4-solaris/CORE"   Suma.c
     "Suma.xs", line 237: warning: implicit function declaration: suma
     /opt/SUNWspro/bin/cc -c -o suma.o -g suma.c
@@ -193,7 +193,7 @@ and
 
 We are now ready to test our newly generated module!!!! 
     
-    calbet@lago:~/pdlpp&gt;make test
+    calbet@lago:~/pdlpp>make test
     PERL_DL_NONLAZY=1 /homespace/calbet/perl/bin/perl "-Iblib/lib" "-Iblib/arch"   test.pl 
     1..1
     [ 5.5403 5.58385 6.01001 7.34636]
@@ -204,7 +204,7 @@ You can verify that the output is the same as the one above.
 
 Now you are ready to install this module in your PDL installation on your computer by typing (obtaining root privileges if necessary), 
     
-    calbet@lago:~/pdlpp&gt;su
+    calbet@lago:~/pdlpp>su
     Password:
     root@lago:~/pdlpp#make install
     rm -f blib/arch/auto/PDL/Suma/Suma.so
@@ -237,7 +237,7 @@ You will now be able to access your module and function from a regular PDL progr
 
 If you run it, you get again the same results, 
     
-    calbet@lago:~/pdlpp&gt;./installtest.pl
+    calbet@lago:~/pdlpp>./installtest.pl
     [ 5.5403 5.58385 6.01001 7.34636]
     
 

@@ -14,7 +14,7 @@ If you have used PDL for a little while already, you may have been using threadi
 
 It may be useful to start up a pdl2 shell - we'll be using this for most of our examples. 
     
-    &gt; pdl2
+    > pdl2
     
 
 In these examples we'll use a simple image, i.e. a two-dimensional array of numbers: 
@@ -24,7 +24,7 @@ In these examples we'll use a simple image, i.e. a two-dimensional array of numb
 
 Okay, so let's see what that looks like: 
     
-    pdl&gt; p $a 
+    pdl> p $a 
     
     [
      [ 0  1  2  3  4  5  6  7  8  9 10]
@@ -41,13 +41,13 @@ Okay, so let's see what that looks like:
 
 A PDL variable (sometimes known as a **piddle**) consists of a set of numbers (with a default precision of 'double') that can go from a single simple number up to a multi-dimensional space. Now, let's use the dims command to see what the dimensions are: 
     
-    pdl&gt; p $a-&gt;dims                                                              
+    pdl> p $a->dims                                                              
     11 9
     
 
 ...and some more detailed information can be obtained with the function info: 
     
-    pdl&gt; p $a-&gt;info
+    pdl> p $a->info
     PDL: Double D [11,9]
     
 
@@ -65,10 +65,10 @@ a traditional language would use two nested **for** loops, one in dimension 0 an
     
     
     $line = sequence(11);
-    pdl&gt; p $line;                                                                
+    pdl> p $line;                                                                
     [0 1 2 3 4 5 6 7 8 9 10]
-    pdl&gt; $c = $a - $line;
-    pdl&gt; p $c;                                                             
+    pdl> $c = $a - $line;
+    pdl> p $c;                                                             
     
     [
      [ 0  0  0  0  0  0  0  0  0  0  0]
@@ -114,11 +114,11 @@ and
 : 
     
     
-    pdl&gt; p $a-&gt;info                                                              
+    pdl> p $a->info                                                              
     PDL: Double D [11,9]
-    pdl&gt; p $line-&gt;info                                                           
+    pdl> p $line->info                                                           
     PDL: Double D [11]
-    pdl&gt; p $c-&gt;info                                                              
+    pdl> p $c->info                                                              
     PDL: Double D [11,9]
     
 
@@ -180,9 +180,9 @@ again:
     
     $c = $b - $line;
     
-    pdl&gt; p $b-&gt;info;
+    pdl> p $b->info;
     PDL: Double D [11,3,7,2]
-    pdl&gt; p $c-&gt;info;
+    pdl> p $c->info;
     PDL: Double D [11,3,7,2]
     
 
@@ -207,7 +207,7 @@ numbers from each column in
     
     p $a - $cols;
     
-    pdl&gt; p $a - $cols                                                            
+    pdl> p $a - $cols                                                            
     PDL: PDL::Ops::minus(a,b,c): Parameter 'b'
     PDL: Mismatched implicit thread dimension 0: should be 11, is 9
         
@@ -217,9 +217,9 @@ numbers from each column in
 Uh oh, we have a problem. PDL didn't do anything, and that's right - we're not subtracting off a line, which is in the 0th dimension, we're subtracting off a column, which is in the 1st dimension: 
     
     
-    pdl&gt; p $a-&gt;info                                                              
+    pdl> p $a->info                                                              
     PDL: Double D [11,9]
-    pdl&gt; p $cols-&gt;info                                                           
+    pdl> p $cols->info                                                           
     PDL: Double D [9]
     
 
@@ -260,13 +260,13 @@ fact still sitting there and accessible as it ever was.
     
     $a = sequence(11,9,3);
     
-    $a_redone = $a-&gt;xchg(1,0);
+    $a_redone = $a->xchg(1,0);
     
-    p $a-&gt;info
+    p $a->info
     
-    pdl&gt; p $a-&gt;info                                                              
+    pdl> p $a->info                                                              
     PDL: Double D [11,9,3]
-    pdl&gt; p $a_redone-&gt;info
+    pdl> p $a_redone->info
     PDL: Double D [9,11,3]                                                       
     
     
@@ -299,7 +299,7 @@ By default, PDLs are linked together so that changes on one PDL will go back and
 Back with the earlier example: 
     
     $a = sequence(9,11,3);
-    $a_redone = $a-&gt;xchg(1,0);
+    $a_redone = $a->xchg(1,0);
     
 
 Here, 
@@ -350,7 +350,7 @@ different, _**but**_
 
 is changed as well! 
     
-    $a_redone = $a-&gt;copy-&gt;xchg(1,0);
+    $a_redone = $a->copy->xchg(1,0);
     
 
 ...generates a copy of 
@@ -396,7 +396,7 @@ Here's a classic way of writing this in Perl (although we do use PDL for address
     while (1) {
     
         $n = zeroes($nx, $ny);
-        $new_a = $a-&gt;copy;
+        $new_a = $a->copy;
         for ($x = 0; $x 
 
 If you run this, you will see a small glider crawl diagonally across the grid of zeroes. On my machine, it prints out a couple of generations per second. 
@@ -419,7 +419,7 @@ And here's the threaded version in PDL - just three lines of PDL code, and one o
     while (1) {
     
         # calculate the number of neighbours per cell
-        my $n = ($a-&gt;range(ndcoords($a)-1,3,3)-&gt;reorder(2,3,0,1)-&gt;sumover-&gt;sumover)-$a;
+        my $n = ($a->range(ndcoords($a)-1,3,3)->reorder(2,3,0,1)->sumover->sumover)-$a;
     
         # calculate the next generation
         $a = ((($n == 2) + ($n == 3))* $a) + (($n==3) * !$a);
@@ -453,7 +453,7 @@ range extracts a selected chunk from a source piddle -
     
     $a = sequence(9,11);
     
-    pdl&gt; p $a                                                                    
+    pdl> p $a                                                                    
     
     [
      [ 0  1  2  3  4  5  6  7  8]
@@ -469,7 +469,7 @@ range extracts a selected chunk from a source piddle -
      [90 91 92 93 94 95 96 97 98]
     ]
     
-    pdl&gt; p $a-&gt;range(pdl([2,3]),3)                                                    
+    pdl> p $a->range(pdl([2,3]),3)                                                    
     
     [
      [29 30 31]
@@ -477,7 +477,7 @@ range extracts a selected chunk from a source piddle -
      [47 48 49]
     ]
     
-    pdl&gt; p $a-&gt;range(pdl([2,3]),3)-&gt;info                                              
+    pdl> p $a->range(pdl([2,3]),3)->info                                              
     PDL: Double D [3,3]
     
 
@@ -500,7 +500,7 @@ is the range of
 simply subtract 1 from that piddle to start our 3x3 box with an upper left corner to the upper left of our target cell! 
     
     
-    pdl&gt; p $a-&gt;range(pdl([2,3])-1,3)                                             
+    pdl> p $a->range(pdl([2,3])-1,3)                                             
     
     [
      [19 20 21]
@@ -508,16 +508,16 @@ simply subtract 1 from that piddle to start our 3x3 box with an upper left corne
      [37 38 39]
     ]
     
-    pdl&gt; p $a-&gt;range(pdl([2,3])-1,3)-&gt;info                                       
+    pdl> p $a->range(pdl([2,3])-1,3)->info                                       
     PDL: Double D [3,3]
     
 
 In a life cell, we want the sum of all these cells to add up all the neighbours - the function we will use is sumover, which adds up all the values along the 0th dimension of a piddle: 
     
     
-    pdl&gt; p $a-&gt;range(pdl([2,3])-1,3)-&gt;sumover                                    
+    pdl> p $a->range(pdl([2,3])-1,3)->sumover                                    
     [60 87 114]
-    pdl&gt; p $a-&gt;range(pdl([2,3])-1,3)-&gt;sumover-&gt;sumover                           
+    pdl> p $a->range(pdl([2,3])-1,3)->sumover->sumover                           
     261
     
 
@@ -530,7 +530,7 @@ subtract off the original value of
 : 
     
     
-    pdl&gt; p (($a-&gt;range(pdl([2,3])-1,3)-&gt;sumover-&gt;sumover)-$a(2,3))               
+    pdl> p (($a->range(pdl([2,3])-1,3)->sumover->sumover)-$a(2,3))               
     
     [
      [232]
@@ -552,11 +552,11 @@ documentation, we find the function
 If you give it an input piddle with P dimensions, it will produce a piddle with one higher dimension, with the 0th dimension containing P elements representing the coordinates of each element in the input piddle. Once again, an example makes it clearer for me: 
     
     
-    pdl&gt; $c = zeroes(3,4)                                                        
+    pdl> $c = zeroes(3,4)                                                        
     
-    pdl&gt; p ndcoords($c)-&gt;info                                                    
+    pdl> p ndcoords($c)->info                                                    
     PDL: Double D [2,3,4]
-    pdl&gt; p ndcoords($c)                                                          
+    pdl> p ndcoords($c)                                                          
     
     [
      [
@@ -609,10 +609,10 @@ and
 : 
     
     
-    pdl&gt; $a = sequence(9,11)                                                        
-    pdl&gt; $b = $a-&gt;range(ndcoords($a)-1,3,3)                                      
+    pdl> $a = sequence(9,11)                                                        
+    pdl> $b = $a->range(ndcoords($a)-1,3,3)                                      
     
-    pdl&gt; p $b-&gt;info                                                              
+    pdl> p $b->info                                                              
     PDL: Double D [9,11,3,3]
     
 
@@ -651,9 +651,9 @@ function (
 a size of 1, and then this looks cleaner: 
     
     
-    pdl&gt; p $b(2,3,,)-&gt;info                                                       
+    pdl> p $b(2,3,,)->info                                                       
     PDL: Double D [1,1,3,3]
-    pdl&gt; p $b(2,3,,)-&gt;squeeze                                                    
+    pdl> p $b(2,3,,)->squeeze                                                    
     
     [
      [19 20 21]
@@ -661,7 +661,7 @@ a size of 1, and then this looks cleaner:
      [37 38 39]
     ]
     
-    pdl&gt; p $b(2,3,,;-)                                                           
+    pdl> p $b(2,3,,;-)                                                           
     
     [
      [19 20 21]
@@ -669,7 +669,7 @@ a size of 1, and then this looks cleaner:
      [37 38 39]
     ]
     
-    pdl&gt; p $b(2,3,,;-)-&gt;info                                                     
+    pdl> p $b(2,3,,;-)->info                                                     
     PDL: Double D [3,3]
     
 
@@ -709,14 +709,14 @@ function - if we look at the output again of
 
 : 
     
-    $b = $a-&gt;range(ndcoords($a)-1,3,3)                                      
+    $b = $a->range(ndcoords($a)-1,3,3)                                      
     
 
-pdl&gt; p $b-&gt;info PDL: Double D [9,11,3,3] 
+pdl> p $b->info PDL: Double D [9,11,3,3] 
 
 To calculate the number of neighbours, we want to add up the number of cells over the last two dimensions - dimensions 2 and 3. But, the function sumover() only sums over dimension 0! So, what do we do? We rearrange the dimension order! 
     
-    p $b-&gt;reorder(2,3,0,1)-&gt;info
+    p $b->reorder(2,3,0,1)->info
     PDL: Double D [3,3,9,11]
     
 
@@ -727,9 +727,9 @@ And now we can do two
 to get the total number of neighbours. 
     
     
-    p ($b-&gt;range(ndcoords($a)-1,3,3)-&gt;reorder(2,3,0,1)-&gt;sumover-&gt;sumover)
+    p ($b->range(ndcoords($a)-1,3,3)->reorder(2,3,0,1)->sumover->sumover)
     
-    pdl&gt; p $b-&gt;reorder(2,3,0,1)-&gt;sumover-&gt;sumover                                
+    pdl> p $b->reorder(2,3,0,1)->sumover->sumover                                
     
     [
      [324 306 315 324 333 342 351 360 342]
@@ -745,7 +745,7 @@ to get the total number of neighbours.
      [540 522 531 540 549 558 567 576 558]
     ]
     
-    pdl&gt; p $b-&gt;reorder(2,3,0,1)-&gt;sumover-&gt;sumover-&gt;info()                        
+    pdl> p $b->reorder(2,3,0,1)->sumover->sumover->info()                        
     PDL: Double D [9,11]
     
 

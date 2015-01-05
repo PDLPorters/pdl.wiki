@@ -39,11 +39,11 @@ This is a short-term list. Please add things here that need to be done before 2.
   * add GLOBALLIBS modifier to perldl.conf and PDLWriteMakefile routine to Dev.pm that will honour it. Then change WriteMakfile calls in all Makefile.PLs in the dist into PDLWriteMakefile 
   * 'sever' additional docs 
   * fix some of the inaccuracies in PDL::Internals 
-  * PDL::Doc&nbsp;: learn to cope with duplicate function names (e.g. PDL::min and PDL::GSL::RNG::min) install scanpdldocs script to make it easier to add user docs to the online docs database postamble code: standard postamble for docscanning of user modules (to be used in Makefile.PL) 
+  * PDL::Doc : learn to cope with duplicate function names (e.g. PDL::min and PDL::GSL::RNG::min) install scanpdldocs script to make it easier to add user docs to the online docs database postamble code: standard postamble for docscanning of user modules (to be used in Makefile.PL) 
   * perldl docs on builtin niceslicing 
   * nslice docs 
   * more Inline::Pdlpp docs 
-  * AutoLoader import hash =&gt; can wait 
+  * AutoLoader import hash => can wait 
   * Overarching graphics object -- would be nice to have high level functionality in PLPLOT. 
   * get rid of 'swap' parameter when calling bifuncs explicitly 
   * overhaul core interfaces, move deprecated interfaces into own module 

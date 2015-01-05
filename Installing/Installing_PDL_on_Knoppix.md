@@ -1,6 +1,6 @@
 These instructions apply to Knoppix 5.1.0, but they will most probably be useful for other Knoppix versions. For this installation to work your computer must have access to Internet. 
 
-On the bottom bar select **K** -&gt; **System** -&gt; **Synaptic Package Manager** Note: You should select the second **Synaptic Package Manager** that shows up on the list of **System** applications. This selection will start **Synaptic Package Manager** without the need to type in the root password. 
+On the bottom bar select **K** -> **System** -> **Synaptic Package Manager** Note: You should select the second **Synaptic Package Manager** that shows up on the list of **System** applications. This selection will start **Synaptic Package Manager** without the need to type in the root password. 
 
 The synaptic package manager application will open up. Close any message windows that popup by clicking on **Close**. 
 
@@ -27,9 +27,9 @@ Follow again the same procedure for the packages **libterm-readline-gnu-perl**, 
 
 Click on **Apply** and then again on **Apply** on the popup window and wait a few minutes for the packages to be installed. Close the **Changes applied** window by clicking on **Close**
 
-You can now close Synaptic. Click on **File** -&gt; **Quit**
+You can now close Synaptic. Click on **File** -> **Quit**
 
-Open a terminal by selecting on the top bar **Applications** -&gt; **Accessories** -&gt; **Terminal**
+Open a terminal by selecting on the top bar **Applications** -> **Accessories** -> **Terminal**
 
 Now we have to install the perl module that gives some of the plotting capabilities of PDL, which is called PGPLOT. We must get into CPAN shell mode, by writing on the terminal (as root) 
     
@@ -48,14 +48,14 @@ and then
      install PGPLOT
     
 
-Take the default proposal when asked **Default Device for plot tests?** by just hitting **&lt;ENTER&gt;**. 
+Take the default proposal when asked **Default Device for plot tests?** by just hitting **<ENTER>**. 
 
 Get out of the CPAN shell window by typing 
     
      exit
     
 
-Open an terminal by selecting on the top bar **K** -&gt; **System** -&gt; **Konsole Terminal Program**
+Open an terminal by selecting on the top bar **K** -> **System** -> **Konsole Terminal Program**
 
 On the terminal write 
     

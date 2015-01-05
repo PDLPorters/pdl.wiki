@@ -45,31 +45,31 @@ More generically, given a 2d array and 'n', I want each element in each array to
 (A) find an appropriate existing routine specifically for rescaling, courtesy Matthew Kenworthy 
     
        use PDL::Image2D;
-       $out = zeroes( ( pdl($in-&gt;dims) * $n )-&gt;list );
+       $out = zeroes( ( pdl($in->dims) * $n )->list );
        rescale2d($in, $out);
     
 
   
 (B) use direct indexing, courtesy Craig DeForest 
     
-       $coords = ndcoords( long, ( pdl($in-&gt;dims) * $n )-&gt;list ) / $n;
-       $out = $in-&gt;range($coords);
+       $coords = ndcoords( long, ( pdl($in->dims) * $n )->list ) / $n;
+       $out = $in->range($coords);
     
 
 (C) use the threading engine and dummy dimensions to do the job. 
 
 Matthew Kenworthy's solution with dummy dims: 
     
-       $ou = PDL-&gt;new_from_specification( $in-&gt;dims, $n, $n );
+       $ou = PDL->new_from_specification( $in->dims, $n, $n );
        $ou .= $in;
-       $out = $ou-&gt;reorder(2,0,3,1)-&gt;reshape( $in-&gt;dim(0)*$n, $in-&gt;dim(1)*$n );
+       $out = $ou->reorder(2,0,3,1)->reshape( $in->dim(0)*$n, $in->dim(1)*$n );
     
     
 
 Chris Marshall's solution with clump: 
     
        use PDL::NiceSlice;
-       $out = $in(*$n,:,*$n,:)-&gt;clump(0,1)-&gt;clump(1,2);
+       $out = $in(*$n,:,*$n,:)->clump(0,1)->clump(1,2);
     
 
 A simple Benchmark test with an input piddle of 5000 x 3000 with n = 10 yielded the following results 

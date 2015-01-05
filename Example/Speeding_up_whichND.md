@@ -1,9 +1,9 @@
 If you have code like this: 
     
     $im = rfits('some_image.fits')
-    for $val ($im-&gt;uniq-&gt;list){
+    for $val ($im->uniq->list){
         next unless $val;
-        $coord = whichND($im==$val)-&gt;qsortvec;
+        $coord = whichND($im==$val)->qsortvec;
     ##do something with $coord and $val and $im
     }
     
@@ -18,15 +18,15 @@ where $im is a large image (1024 x 1024, for example) that is mostly zeroes, but
     ]
     
 
-then you may notice that that code is very slow, because the entire image $im must be searched for matches $im-&gt;uniq-&gt;nelem-1 times. In one example where there were ~2500 unique values, the above code fragment took about 30 seconds to run, and that doesn't even include doing anything interesting! 
+then you may notice that that code is very slow, because the entire image $im must be searched for matches $im->uniq->nelem-1 times. In one example where there were ~2500 unique values, the above code fragment took about 30 seconds to run, and that doesn't even include doing anything interesting! 
 
 An alternate method of getting the $coord piddles is below: 
     
     use PDL::Math; #not included in PDL::LiteF, needed for floor() 
-    my $vind = $im-&gt;flat-&gt;qsorti;  #because of the qsort, similarly-labeled pixels of interest don't even have to be contiguous
-    my $vals = $im-&gt;flat-&gt;index($vind)-&gt;sever; #we can avoid two qsort calls
+    my $vind = $im->flat->qsorti;  #because of the qsort, similarly-labeled pixels of interest don't even have to be contiguous
+    my $vals = $im->flat->index($vind)->sever; #we can avoid two qsort calls
     
-    my ($x,$y) = $im-&gt;one2nd($vind);
+    my ($x,$y) = $im->one2nd($vind);
     
     my ($v_r_a,$v_r_b)=rle($vals);  #run-length-encode the $vals
     #rle says only the elements up to the first 0 in $v_r_a should be considered, so we pare those down
@@ -35,13 +35,13 @@ An alternate method of getting the $coord piddles is below:
     my $vra_cumsum = cumusumover($v_r_a);
     
     my ($val,$coord);
-    for my $i(0..$v_r_b-&gt;nelem-1){
-      $val = $v_r_b-&gt;(($i));
+    for my $i(0..$v_r_b->nelem-1){
+      $val = $v_r_b->(($i));
       next unless $val;
       my ($start,$end);
       $end = $vra_cumsum(($i))-1;
       $start = $i ? $vra_cumsum(($i-1)) : 0;  #trinary op needed for the first element because of how rle() does counting.
-      $coord = $x($start:$end)-&gt;glue(1,$y($start:$end))-&gt;transpose-&gt;qsortvec;
+      $coord = $x($start:$end)->glue(1,$y($start:$end))->transpose->qsortvec;
     }
     
 

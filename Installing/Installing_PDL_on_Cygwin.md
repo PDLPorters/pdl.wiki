@@ -22,9 +22,9 @@ _NOTE: you will be asked to answer some configuration questions the first time y
 Just start up an xterm and run `cpan` from the bash prompt: 
     
      bash$ cpan
-     cpan&gt; install ExtUtils::F77
-     cpan&gt; install OpenGL
-     cpan&gt; install PDL
+     cpan> install ExtUtils::F77
+     cpan> install OpenGL
+     cpan> install PDL
     
 
 This installs the Perl OpenGL (a.k.a POGL) module, ExtUtils::F77, and should pull in installs for the following dependencies: 
@@ -207,13 +207,13 @@ You may see no error but only 1 test run or even a message saying that the test 
     
      0. Generate a list of additional DLLs to check:
         
-        find /usr/lib/perl5 /usr/bin /usr/local /pdl_build_dir/blib -iname '*.dll' &gt; /bin/fixit.list
+        find /usr/lib/perl5 /usr/bin /usr/local /pdl_build_dir/blib -iname '*.dll' > /bin/fixit.list
     
     
      1. Exit all cygwin processes, windows, shells, X server,...
     
     
-     2. Start up a windows CMD shell window (Start-&gt;Run cmd)
+     2. Start up a windows CMD shell window (Start->Run cmd)
     
     
      3. cd to the cygwin /bin directory (cd c:\cygwin\bin by default)

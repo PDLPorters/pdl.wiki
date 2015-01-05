@@ -6,7 +6,7 @@ If you would like to interface your PDL code with routines written in C then you
 
 The PP stands for 'pre-processor' because PDL::PP will take your specifications and generate XS code from it. What is XS? XS is basically the way you interface C-code with Perl. So cutting out the middle part, since it doesn't really enter into our workflow much, PDL::PP is a way to interface PDL with C-code. 
 
-For more on XS, see &lt;http://perldoc.perl.org/perlxs.html&gt;. For more about the guts of PDL::PP, read on, or check out the docs page here: [http://pdl.sourceforge.net/PDLdocs/PP.html...](http://pdl.sourceforge.net/PDLdocs/PP.html). 
+For more on XS, see <http://perldoc.perl.org/perlxs.html>. For more about the guts of PDL::PP, read on, or check out the docs page here: [http://pdl.sourceforge.net/PDLdocs/PP.html...](http://pdl.sourceforge.net/PDLdocs/PP.html). 
 
 ## Using Inline::Pdlpp
 
@@ -25,15 +25,15 @@ Enter Inline, and Inline::Pdlpp. You can read more about both of those on the we
     # For numerical programming, we show you how to write an incrementer.  :)
     my $seq = sequence(5,2);
     print "Original sequence: ", $seq, "\n";
-    print "Incremented: ", $seq-&gt;increment, "\n";
+    print "Incremented: ", $seq->increment, "\n";
     
     __DATA__
     
     __Pdlpp__
     
     pp_def('increment',
-        Pars =&gt; 'in(); [o] out();',
-        Code =&gt;
+        Pars => 'in(); [o] out();',
+        Code =>
             '
                 $out() = $in() + 1;
             ',
@@ -44,22 +44,22 @@ An almost useless example, yes, but it demonstrates many things for us.
 
   1. To declare a Pdlpp function, you have to call 
         
-        pp_def(&lt;func-name&gt;, &lt;options&gt;)
+        pp_def(<func-name>, <options>)
 
 The first argument is the name of the function and the remaining arguments are key/value pairs of a hash, the most important of which are Pars and Code. 
   2. The function parameters, i.e. the variables that would normally go into the function declaration, are designated in the Pars hash entry, whose corresponding value is a string. The string contains semicolon-separated variable specifications as 
         
-        (&lt;dimension&gt;); &lt;var-name&gt;(&lt;dimension&gt;); ...
+        (<dimension>); <var-name>(<dimension>); ...
 
-I've not used the dimension spec here; we'll get to that shortly. Output variables are preceded by [o], as in &lt;pre&gt;[o] &lt;output-var-name&gt;(&lt;dimension&gt;); ... and do not necessarily have to come at the end of the parameter specification. 
-  3. In order to access function parameters in the code itself, we use the syntax &lt;pre&gt;$&lt;var&gt;() The parentheses at this point may seem unnecessary, but they clarify the code under certain circumstances (se PDL::PP for details). 
+I've not used the dimension spec here; we'll get to that shortly. Output variables are preceded by [o], as in <pre>[o] <output-var-name>(<dimension>); ... and do not necessarily have to come at the end of the parameter specification. 
+  3. In order to access function parameters in the code itself, we use the syntax <pre>$<var>() The parentheses at this point may seem unnecessary, but they clarify the code under certain circumstances (se PDL::PP for details). 
   4. We only told PDL::PP what to do with a single input, but we were able to call the function on an array and it Does What I Mean. This is threading in action and helps to vastly simplify our code. 
 
 ### A Less Trivial Example
 
 Now we'll look at something almost as trivial: an accumulator that operates on two piddles and returns two results: 
 
-&lt;pre&gt;
+<pre>
 
   1. !/usr/bin/perl 
 
@@ -69,13 +69,13 @@ my $seq1 = sequence(4) + 1; my $seq2 = 2 + 3 * sequence(4); print "Original sequ
 
   1. Here's a little bit of syntactic sugar to make calling the function a bit 
   2. more natural; otherwise we'd have to call the accumulator as 
-  3. $seq1-&gt;accum($seq2) 
+  3. $seq1->accum($seq2) 
   4. which seems awkward. 
 
 sub accum { 
     
     my $piddle = shift;
-    $piddle-&gt;accum(@_);
+    $piddle->accum(@_);
     
 
 } 
@@ -86,8 +86,8 @@ __Pdlpp__
 
 pp_def('accum', 
     
-       Pars =&gt; 'a(n); b(n); [o] sum(); [o] mult();',
-       Code =&gt;
+       Pars => 'a(n); b(n); [o] sum(); [o] mult();',
+       Code =>
            '
                $sum() = 0;
                $mult() = 1;
@@ -105,6 +105,6 @@ What's changed between this code and the last? Note the following:
   1. We have multiple inputs, a and b. If we wanted to include even more, we would tac them onto the list. 
   2. We have multiple outputs. They are returned in a Perl array, just as multiple outputs in standard Perl are returned in a Perl array. 
   3. The inputs must be at least one-dimensional, and their dimension place-holder is specified in the parentheses in the Pars section. Notice that a and b have the same size for their dimension, so the place-holder (n) is the same. 
-  4. To create a loop over a dimension, we use the loop construction:&lt;pre&gt;loop(&lt;dimension&gt;) %{ &lt;looped code&gt; %} Notice we don't have to reference the placeholder when accessing that element of a or b when working within the loop construction. 
+  4. To create a loop over a dimension, we use the loop construction:<pre>loop(<dimension>) %{ <looped code> %} Notice we don't have to reference the placeholder when accessing that element of a or b when working within the loop construction. 
 
 Both Inline::Pdlpp and PDL::PP have many more capabilities that I have not touched upon here. Hopefully now you have enough of a foot-hold to read through the PDL::PP documentation, and enough of a working template to experiment as you go along. Good luck and have fun! 

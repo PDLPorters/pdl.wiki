@@ -6,27 +6,27 @@ PDL stands for Perl Data Language. It is a numerical calculation language based 
 
 **Create and manipulate data**. PDL has many built in powerful functions which create and manipulate data. It has many more of these type of functions than any other language of its type. They are also easy to use with a clear Perl syntax. 
     
-     perldl&gt; $x=zeroes(3,2)-&gt;xlinvals(-2,2)
-     perldl&gt; print $x
+     perldl> $x=zeroes(3,2)->xlinvals(-2,2)
+     perldl> print $x
      [
       [-2  0  2]
       [-2  0  2]
      ]
     
     
-     perldl&gt; $y=pdl( [ [0,1], [2,3] ] )
-     perldl&gt; print $y
+     perldl> $y=pdl( [ [0,1], [2,3] ] )
+     perldl> print $y
      [
       [0 1]
       [2 3]
      ]
-     perldl&gt; $inverse=inv($y)
-     perldl&gt; print $inverse
+     perldl> $inverse=inv($y)
+     perldl> print $inverse
      [
       [-1.5  0.5]
       [   1    0]
      ]
-     perldl&gt; print $y x $inverse
+     perldl> print $y x $inverse
      [
       [1 0]
       [0 1]
@@ -59,11 +59,11 @@ PDL stands for Perl Data Language. It is a numerical calculation language based 
     use PDL;
     use PDL::Graphics::PGPLOT::Window;
     use PDL::GSLSF::BESSEL;
-    $w=pgwin('Bessel-plot.gif/gif',{Size=&gt;3.5});
-    $x=zeroes(1000)-&gt;xlinvals(0,20);
+    $w=pgwin('Bessel-plot.gif/gif',{Size=>3.5});
+    $x=zeroes(1000)->xlinvals(0,20);
     $y=bessj0($x);
-    $w-&gt;line($x,$y,{Title=&gt;'Bessel',XTitle=&gt;'x',YTitle=&gt;'y'});
-    $w-&gt;close;
+    $w->line($x,$y,{Title=>'Bessel',XTitle=>'x',YTitle=>'y'});
+    $w->close;
     
 
 **Scientific functions**. PDL has many scientific functions from Slatec, GSL, Bessel functions, etc... 

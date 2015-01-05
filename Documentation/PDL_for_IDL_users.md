@@ -10,9 +10,9 @@ PDL's documentation is available on-line at http://pdl.perl.org/PDLdocs
 
 You can also access PDL's documentation from the interactive shell: 
     
-     perldl&gt; help help         # How to use the help system.
-     perldl&gt; help &lt;subject&gt;    # Reference material on &lt;subject&gt;
-     perldl&gt; apropos &lt;subject&gt; # Search for keywords or functions.
+     perldl> help help         # How to use the help system.
+     perldl> help <subject>    # Reference material on <subject>
+     perldl> apropos <subject> # Search for keywords or functions.
     
 
   
@@ -31,44 +31,44 @@ Run the **perldl** command to start the PDL shell.
 In Perl, variables always start with the '$' sign, and to create a PDL object (matrix / array) you use the "pdl" constructor. 
     
      ; IDL
-     IDL&gt; A = [1,2,3,4]
-     IDL&gt; print, A
+     IDL> A = [1,2,3,4]
+     IDL> print, A
     
     
      # PDL
-     perldl&gt; $A = pdl [1,2,3,4]
-     perldl&gt; print $A
+     perldl> $A = pdl [1,2,3,4]
+     perldl> print $A
     
 
 ## Multi-line commands
 
-In IDL you can use '&amp;' to separate multiple statements in the same line. A single statement can go over over multiple lines if you put it inside a ".run" block. 
+In IDL you can use '&' to separate multiple statements in the same line. A single statement can go over over multiple lines if you put it inside a ".run" block. 
     
      ; Multiple commands in one line.
-     IDL&gt; a = 3 & b = 4 & c = sqrt(a^2 + b^2)
-     IDL&gt; print, c
+     IDL> a = 3 & b = 4 & c = sqrt(a^2 + b^2)
+     IDL> print, c
      
      ; One command over multiple lines.
-     IDL&gt; a = 3 & b = 4
-     IDL&gt; .run 
+     IDL> a = 3 & b = 4
+     IDL> .run 
      - c = sqrt( 
      -    a^2 + b^2 
      - )
-     IDL&gt; print, c
+     IDL> print, c
     
 
 The PDL shell uses ';' to separate multiple statements in the same line. PDL automatically detects when a single command spans multiple lines. 
     
      # Multiple commands in one line.
-     perldl&gt; $a = 3; $b = 4; $c = sqrt($a**2 + $b**2)
-     perldl&gt; print $c
+     perldl> $a = 3; $b = 4; $c = sqrt($a**2 + $b**2)
+     perldl> print $c
      
      # One command over multiple lines.
-     perldl&gt; $a = 3; $b = 4
-     perldl&gt; $c = sqrt(
-     ..(    &gt;     $a**2 + $b**2
-     ..(    &gt; )
-     perldl&gt; print $c
+     perldl> $a = 3; $b = 4
+     perldl> $c = sqrt(
+     ..(    >     $a**2 + $b**2
+     ..(    > )
+     perldl> print $c
     
 
 But when writing a stand-alone program, you have to terminate all statements with ';'. Line breaks don't matter at all. 
@@ -105,33 +105,33 @@ A standard conditional ("if-statement") in Perl behaves like the one in IDL, wit
      endelse
      
      # Perl conditional
-     if ($value &gt; $MAX) {
+     if ($value > $MAX) {
          print "Value too large\n";
-     } elsif ($value &lt;do stuff&gt; }
+     } elsif ($value <do stuff> }
     
 
 which will assign the values 1 through 10 to $i, in sequence, and execute the commands in the block each time. There are several variants of for. In particular, you can replace the iteration expression with any old list of values: 
     
-    for $i(@list) { &lt;do stuff&gt; }
+    for $i(@list) { <do stuff> }
     
 
 iterates over all the elements of @list, in order, rather than over a numerical range. You can even specify the list explicitly: 
     
-    for $i('foo','bar','baz',17,1) { &lt;do stuff&gt; }
+    for $i('foo','bar','baz',17,1) { <do stuff> }
     
 
 will execute your code with $i set to each of those comma-delimited values, in order. Because this is similar to the behavior of the UNIX csh's foreach construct, you can also use “foreach” instead of “for” -- they're synonyms.. 
 
 Don't be confused if you encounter a loop with no explicit iterator at all! It's quite legal to say 
     
-    for(1..10) { &lt;do stuff&gt; }
+    for(1..10) { <do stuff> }
     
 
 That will use perl's default operand $_ as an iterator. Remember, $_ works in most cases like a regular variable except that you can sometimes omit its name for brevity. 
 
 There's also a three-element version of for that follows the C language rather than FORTRAN: 
     
-    for($i=0; $i &lt;do stuff&gt; }
+    for($i=0; $i <do stuff> }
     
 
 This three-argument form of for has an initializer, a test, and an incrementer. The initializer sets up the loop, the test (which can be any Boolean expression) is evaluated at the top of the loop, and the incrementer is executed at the end of the loop. 
@@ -140,7 +140,7 @@ This three-argument form of for has an initializer, a test, and an incrementer. 
 
 The while construct looks a lot like the IDL while: 
     
-    while( &lt;boolean&gt; ) { &lt;do stuff&gt; }
+    while( <boolean> ) { <do stuff> }
     
 
 ### until loops
@@ -156,10 +156,10 @@ will print “0123456789” (provided that $i is undefined to start with).
 
 To get a loop that always executes at least once, you can use do (which is similar to IDL's do): 
     
-    do {&lt;stuff&gt;} while(test);
-    do {&lt;stuff&gt;} until(test);
-    do {&lt;stuff&gt;} if(test);     # alternative form of if
-    do {&lt;stuff&gt;} unless(test); # alternative form of unless
+    do {<stuff>} while(test);
+    do {<stuff>} until(test);
+    do {<stuff>} if(test);     # alternative form of if
+    do {<stuff>} unless(test); # alternative form of unless
     
 
 ## Loop exits: next and last
@@ -195,7 +195,7 @@ In perl/PDL, the analogous commands are:
     $a = 5;      # assign 5 to the perl scalar A 
     @b = (0..4); # assign the list (0,1,2,3,4) to B 
     $c = xvals(1e6); # Assign the sequence 0..999999 to C.
-    %d = (a=&gt;1,b=&gt;2,c=&gt;3); # Set %d to be a perl hash.
+    %d = (a=>1,b=>2,c=>3); # Set %d to be a perl hash.
     
 
 The sigils help sort out what's what, and also divide up the namespace -- so you can simultaneously have a scalar variable $a, a list @a, a hash %a, and a subroutine called a. The syntax keeps them straight. That can seem confusing if you're used to the idea of “one identifier, one thing” in IDL -- but putting sigils in front of the identifier expands the name space and prevents collisions like the infamous array--subroutine ambiguity in IDL. In general, scalar values are denoted by '$', lists are denoted by '@', and hashes are denoted by '%'. 
@@ -266,10 +266,10 @@ In general, you make a ref to something by naming the something, and putting a b
     $bref = \@b;      # bref is a ref to the list @b.
     @B = @$bref;      # @B gets a copy of @b.
     $B = ${$bref}[2]; # $B gets the element #2 of @b
-    $B = $bref-&gt;[2]; #  $B gets the element #2 of @b
+    $B = $bref->[2]; #  $B gets the element #2 of @b
     
 
-The last form is common for both array elements and (with curly braces, as in '$hashref-&gt;{"KEY"}') hash values. 
+The last form is common for both array elements and (with curly braces, as in '$hashref->{"KEY"}') hash values. 
 
 Perl keeps a reference count for everything living in its memory, so garbage collection is easy and automatic. You also never have to worry about dangling refs, because nothing is ever deallocated until its reference count reaches 0. In practical terms, data hang around until you have eliminated all access paths to them; then the data evaporate silently. 
 
@@ -279,7 +279,7 @@ PDL arrays are implemented “under the hood” as refs to opaque objects with a
 
 # Expressions
 
-Perl expressions are far more powerful than IDL expressions, largely because of the branching constructs that are borrowed from C. In particular, the 'and' and 'or' operators (and their higher-precedence versions '&amp;&amp;' and '||') are lazy (they only evaluate the second argument if it will affect the truth of the result), so you can use them as branching constructs; and (where appropriate) they return their first true argument, so you can very tersely say: 
+Perl expressions are far more powerful than IDL expressions, largely because of the branching constructs that are borrowed from C. In particular, the 'and' and 'or' operators (and their higher-precedence versions '&&' and '||') are lazy (they only evaluate the second argument if it will affect the truth of the result), so you can use them as branching constructs; and (where appropriate) they return their first true argument, so you can very tersely say: 
     
     $val = $passed || $loaded || $default;
     
@@ -298,8 +298,8 @@ The IDL code is complicated by the need to explicitly check the validity of each
 
 Like C, perl includes a ternary operator that allows you to insert explicit conditionals into your expression. Used in moderation, the ternary operator can make many sorts of assignments clearer. Here, the first line returns the arcsine of $s or (if $s is out of range) the arcsine of 1/$s. The second line returns an axis label string depending on whether the variable $var contains a FITS header. 
     
-    $arcsin = (abs($s) &gt; 1) ? asin(1/$s) : asin($s);
-    $title = (defined $var-&gt;hdr-&gt;{NAXIS}) ? $var-&gt;hdr-&gt;{CTYPE1} : '(Arbitrary)');
+    $arcsin = (abs($s) > 1) ? asin(1/$s) : asin($s);
+    $title = (defined $var->hdr->{NAXIS}) ? $var->hdr->{CTYPE1} : '(Arbitrary)');
     
 
 The presence of side effects can be surprising at first but is very helpful: 
@@ -322,7 +322,7 @@ Of course, you can do it that way if you want:
 
 ## Typing and context
 
-Since perl does behind-your-back typing for normal perl variables, each expression has a context in which it is evaluated. The context tells the expression what type is should be. For example, the left-hand argument of &amp;&amp; is evaluated in Boolean context, so whatever arithmetic or string value comes from the expression, it gets coerced into a Boolean value. Contexts are void, scalar and list. Void is the context for values that are going to be ignored (e.g. function calls that don't actually do anything with their value -- where, in IDL, you'd use a procedure call). The scalar context comes in several flavors: Boolean, arithmetic, string, and ref. The basic idea behind contexts is that most of the time they allow you to pretend that your perl variable or expression is whatever type is appropriate, and let the language take care of the casting and conversion details. 
+Since perl does behind-your-back typing for normal perl variables, each expression has a context in which it is evaluated. The context tells the expression what type is should be. For example, the left-hand argument of && is evaluated in Boolean context, so whatever arithmetic or string value comes from the expression, it gets coerced into a Boolean value. Contexts are void, scalar and list. Void is the context for values that are going to be ignored (e.g. function calls that don't actually do anything with their value -- where, in IDL, you'd use a procedure call). The scalar context comes in several flavors: Boolean, arithmetic, string, and ref. The basic idea behind contexts is that most of the time they allow you to pretend that your perl variable or expression is whatever type is appropriate, and let the language take care of the casting and conversion details. 
 
 The largest context difference is between list and scalar context. Perl lists act differently depending on whether you are seeking a scalar or list value. For example, if you assign a list value to a scalar variable, the scalar gets the number of elements in the list: 
     
@@ -332,12 +332,12 @@ The largest context difference is between list and scalar context. Perl lists ac
 
 That conversion is useful when you want to switch on the size of an array. For example, you can say 
     
-    if($count == @a) { &lt;do some stuff&gt; }
+    if($count == @a) { <do some stuff> }
     
 
 to do some stuff if @a has exactly $count elements, or 
     
-    if(@a) { &lt;other stuff&gt; }
+    if(@a) { <other stuff> }
     
 
 to do other stuff if @a has any elements at all. (here, if is expecting a boolean value, so @a is evaluated in scalar context, yielding the number of elements. If the number is nonzero, it counts as true.) 
@@ -361,7 +361,7 @@ Grouping and function evaluation
 Identical to perl scalars
 
 2
--&gt;
+->
 Left
 Dereference a ref or a method
 Dereference a method or slice a PDL
@@ -403,7 +403,7 @@ Numeric no-op / numeric negation
 Elementwise
 
 6
-=~,&nbsp;!~
+=~, !~
 Left
 String operation binding
 Acts on stringified PDL
@@ -433,7 +433,7 @@ String concatenation
 Acts on stringified PDL
 
 9
-&amp;lt;&amp;lt;, &amp;gt;&amp;gt;
+<<, >>
 Left
 Bit-shift operator
 Elementwise (LHS is coerced to long int)
@@ -445,7 +445,7 @@ Named operators - various
 Act on stringified PDL (see note)
 
 11
-&amp;lt;, &amp;gt;, &amp;lt;=, &amp;gt;=
+<, >, <=, >=
 NA
 Arithmetic comparison
 Elementwise (see note)
@@ -457,7 +457,7 @@ String (lexical) comparisons
 Forbidden
 
 12
-==,&nbsp;!=, &amp;lt;=&amp;gt;
+==, !=, <=>
 NA
 Arithmetic equivalence
 Elementwise (see note)
@@ -469,7 +469,7 @@ String equivalence
 Elementwise (see note)
 
 13
-&amp;
+&
 Left
 Bitwise AND
 Elementwise bitwise AND (see note)
@@ -481,7 +481,7 @@ Bitwise OR and XOR
 Elementwise bitwise logical OR and XOR
 
 14
-&amp;&amp;
+&&
 Left
 Lazy Boolean logical AND
 Scalar (rejects multi-element PDLs)
@@ -517,31 +517,31 @@ In-place arithmetic modifiers
 Elementwise
 
 20
-,, =&gt;
+,, =>
 Left
 List separators
 Identical to Perl scalars
 
 ### Descriptions of operators
 
-Dereference operator ('-&gt;'): This is borrowed (and extended) from C's dereference-a-pointer-to-a-struct operator; it is a generic operator to dereference a method call or act on the object pointed to by a ref. Examples: 
+Dereference operator ('->'): This is borrowed (and extended) from C's dereference-a-pointer-to-a-struct operator; it is a generic operator to dereference a method call or act on the object pointed to by a ref. Examples: 
     
-    $v1 = $hash-&gt;{VAR1};            # Get item from a hash ref
-    $v2 = $array-&gt;[5];              # Get item from an array ref
-    $pdl-&gt;wfits("foo.fits");        # method call
-    $rad = $xy-&gt;pow(2)-&gt;sum-&gt;sqrt;  # Pipeline syntax
+    $v1 = $hash->{VAR1};            # Get item from a hash ref
+    $v2 = $array->[5];              # Get item from an array ref
+    $pdl->wfits("foo.fits");        # method call
+    $rad = $xy->pow(2)->sum->sqrt;  # Pipeline syntax
     
 
 PDL also uses the single arrow operator to generate rectangular slices of large arrays: 
     
-    $subfield = $bigarray-&gt;(2,3:5); # items 3-5 from col. 2
+    $subfield = $bigarray->(2,3:5); # items 3-5 from col. 2
     
 
 Don't confuse the single-arrow with the double-arrow operator that's used to identify hash fields! (below) 
 
 Grouping and function evaluation ( '(' and ')' ): These act exactly like IDL parenthesis for expression grouping and function evaluation. They can also be used for extracting subsets of individual PDLs ('slicing'). 
 
-Dereferencing ('-&gt;'): this is used to follow a reference and index an element -- for example '$a-&gt;[5]' will give the 6th element of a Perl list pointed to by a list ref called '$a'. 
+Dereferencing ('->'): this is used to follow a reference and index an element -- for example '$a->[5]' will give the 6th element of a Perl list pointed to by a list ref called '$a'. 
 
 Autoincrement and autodecrement ('++', '--'): These act like the C language autoincrement and autodecrement operators: they return their argument and (as a side effect) either increment or decrement it. Depending on placement, the side-effect happens before or after the value is grabbed (when operating on normal Perl scalars): 
     
@@ -559,7 +559,7 @@ Exponentiation ('**'): works just as one might expect. The left-hand argument is
 
 Logical negation ('!'): works like the C operator, NOT the IDL "not" operator: nonzero elements get changed to 0, and zero elements get changed to 1. 
 
-Bitwise negation ('~'): works like the IDL "not operator" - inverts the bits of its argument, which is coerced into a long int first. Hence, "$a=pdl(5); print&nbsp;!$a" gives "0", while "$a=pdl(5); print ~$a" gives "-6". 
+Bitwise negation ('~'): works like the IDL "not operator" - inverts the bits of its argument, which is coerced into a long int first. Hence, "$a=pdl(5); print !$a" gives "0", while "$a=pdl(5); print ~$a" gives "-6". 
 
 Referencing ('\'): generates a ref (a Perl pointer) to its argument, which can be a PDL, a Perl scalar, a Perl list or hash, or even a subroutine. 
 
@@ -587,16 +587,16 @@ will print a full line of 79 dashes -- but PDL co-opts it as matrix multiplicati
     $a  = pdl(1,2);          # row vector
     $m  = pdl([1,2],[3,4]);  # 2x2 matrix
     $am = $a x $m;           # row times matrix: OK (yields a scalar)
-    $ma = $m x $a-&gt;(*1);     # matrix times column OK (yields a scalar).
+    $ma = $m x $a->(*1);     # matrix times column OK (yields a scalar).
     
 
-In the last line, the "-&gt;(*1)" inserts a dummy dimension: $a is a 2-PDL, and $a-&gt;(*1) is a 1x2-PDL. 
+In the last line, the "->(*1)" inserts a dummy dimension: $a is a 2-PDL, and $a->(*1) is a 1x2-PDL. 
 
 Addition and subtraction ('+', '-'): these work exactly as you expect. 
 
 String concatenation ('.'): this is used for concatenating two strings together. Its arguments get converted to strings first. 
 
-Bit-shift ('&amp;lt;&amp;lt;', '&amp;gt;&amp;gt;'): these are the C language bit-shift operators. The arguments are coerced into integer form. They work elementwise on PDLs, so (e.g.) "print pdl(1,2,3)&lt;FILE&gt;” operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O. 
+Bit-shift ('<<', '>>'): these are the C language bit-shift operators. The arguments are coerced into integer form. They work elementwise on PDLs, so (e.g.) "print pdl(1,2,3)<FILE>” operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O. 
 
 ## Images and collections of images
 
@@ -604,21 +604,21 @@ Image I/O, including FITS files, is via rpic and wpic, generalized image read/wr
 
 $a = rpic("filename.fits"); # Works for other file formats too 
 
-$a-&gt;wpic("another-filename.fits"); # method syntax 
+$a->wpic("another-filename.fits"); # method syntax 
 
 wpic($a,"another-filename.fits"); # function syntax 
 
 You can read in a long list of FITS files with: 
 
-@files = &lt;directory/*.fits&gt;; # Example of UNIX-style globbing 
+@files = <directory/*.fits>; # Example of UNIX-style globbing 
 
 @imgs = mrfits(@files); # @files is a list of file names. 
 
-$cube = rcube( \&amp;rpic, @files ); 
+$cube = rcube( \&rpic, @files ); 
 
 The output of mrfits is a perl list, each element of which is the corresponding FITS file loaded into a PDL variable. The output of rcube is a single data cube loaded with all of the images stacked in the highest dimension, so it is more useful for a collcetion of uniformly sized files. 
 
-Unlike IDL, PDL can keep a metadata header attached to each variable, so there is no need to keep track of an additional header variable for each image you load. To access fields in $a's FITS header in the example above, use (e.g.) “$a-&gt;hdr-&gt;{TELESCOP}”. 
+Unlike IDL, PDL can keep a metadata header attached to each variable, so there is no need to keep track of an additional header variable for each image you load. To access fields in $a's FITS header in the example above, use (e.g.) “$a->hdr->{TELESCOP}”. 
 
 ## Raw binary data
 
@@ -630,4 +630,4 @@ There are at least two simple ways to dump a collection of PDL variables to disk
 
 ## IDL save files
 
-PDL can read most IDL .sav files that do not include compiled code. You need to use the PDL::IO::IDL module, which contains a single function, ridl(). ridl(&lt;filename&gt;) will return a Perl hash ref containing all the variables in the IDL save file. IDL numeric arrays are converted to PDLs; IDL string arrays are converted to Perl lists; and IDL structures are converted to Perl hashes. 
+PDL can read most IDL .sav files that do not include compiled code. You need to use the PDL::IO::IDL module, which contains a single function, ridl(). ridl(<filename>) will return a Perl hash ref containing all the variables in the IDL save file. IDL numeric arrays are converted to PDLs; IDL string arrays are converted to Perl lists; and IDL structures are converted to Perl hashes. 

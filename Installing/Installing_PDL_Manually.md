@@ -40,7 +40,7 @@ Each dependency is discussed below, but here's a single command (or set of comma
 If you use the X window system on an OS that primarily distributes precompiled libraries, you will likely need to install the X development libraries in order to get OpenGL to work. (This is arguably the most annoying part of the process for me.) 
     
     Ubuntu:
-    #&gt; sudo apt-get install libxi-dev libxmu-dev
+    #> sudo apt-get install libxi-dev libxmu-dev
     
 
 ### OpenGL, FreeGLUT
@@ -48,7 +48,7 @@ If you use the X window system on an OS that primarily distributes precompiled l
 PDL can perform 3D visualization with the TriD package, which requires OpenGL. Technically, PDL doesn't explicitly require OpenGL, but it does depend on POGL (Perl's OpenGL), which _does_ depend on OpenGL. 
     
     Ubuntu:
-    #&gt; sudo apt-get install freeglut3-dev
+    #> sudo apt-get install freeglut3-dev
     
 
 ### GSL
@@ -56,7 +56,7 @@ PDL can perform 3D visualization with the TriD package, which requires OpenGL. T
 GSL provides a complete scientific numerical library. PDL does not currently implement wrappers for all of GSL's functionality, but it's a goal of ours, and the stuff that is implemented is handy and highly recommended. Here's how to install GSL for various operating systems. 
     
     Ubuntu:
-    #&gt; sudo apt-get install libgsl0-dev
+    #> sudo apt-get install libgsl0-dev
     
 
 ### Netpbm
@@ -64,7 +64,7 @@ GSL provides a complete scientific numerical library. PDL does not currently imp
 Netpbm is useful for converting between image formats. If you can't find installation instructions for you OS here, you can hopefully find them at their Sourceforge project page: http://netpbm.sourceforge.net/ 
     
     Ubuntu:
-    #&gt; sudo apt-get install libnetpbm10-dev
+    #> sudo apt-get install libnetpbm10-dev
     
 
 ### PLplot
@@ -72,7 +72,7 @@ Netpbm is useful for converting between image formats. If you can't find install
 PDL has two (three if you include OpenGL, four if you consider SDL, five if you count Karma) different libraries for visualizing your data. PLplot is a well written and currently supported library written in C. 
     
     Ubuntu:
-    #&gt; sudo apt-get install libplplot-dev
+    #> sudo apt-get install libplplot-dev
     
 
 ### PGPLOT
@@ -80,7 +80,7 @@ PDL has two (three if you include OpenGL, four if you consider SDL, five if you 
 PGPLOT is a fortran-based plotting library that has gotten a lot of use with PDL. It has a well-developed interface for PDL, so if you have a fortran compiler or can get your hands on a pre-compiled copy, it is a great way to graph your data. 
     
     Ubuntu
-    #&gt; sudo apt-get install pgplot5
+    #> sudo apt-get install pgplot5
     
 
 ### Slatec
@@ -88,7 +88,7 @@ PGPLOT is a fortran-based plotting library that has gotten a lot of use with PDL
 Slatec is an ancient (circa '95) fortran library for matrix operations and general math. However, it is well tested and fast. 
     
     Ubuntu Dapper
-    #&gt; sudo apt-get install slatec-dev
+    #> sudo apt-get install slatec-dev
     
 
 ### Term-Readline
@@ -96,10 +96,10 @@ Slatec is an ancient (circa '95) fortran library for matrix operations and gener
 You'll want this for a nice perldl command-line. It will also enable the command-line history of the cpan shell, if that's not working for you. 
     
     Ubuntu
-    #&gt; sudo apt-get install libterm-readline-perl-perl
+    #> sudo apt-get install libterm-readline-perl-perl
     
     Arch Linux
-    #&gt; sudo pacman -S perl-term-readline
+    #> sudo pacman -S perl-term-readline
     
 
 ## Installing Necessary Perl Dependencies
@@ -110,8 +110,8 @@ PDL has a few Perl dependencies. If you plan on installing PDL straight from Sou
 
 Begin by firing up the CPAN shell. You'll want to do this with root/administrative privileges because it will eventually install files into some of your system folders. To start CPAN, issue a command like one of these: 
     
-    $&gt; cpan       # as root/administrator
-    $&gt; sudo cpan  # if your systems uses sudo, like with Ubuntu
+    $> cpan       # as root/administrator
+    $> sudo cpan  # if your systems uses sudo, like with Ubuntu
     
 
 ### Side Note: Starting CPAN for the first time
@@ -135,7 +135,7 @@ If you have never used CPAN before, it will begin with a rather verbose message,
 
 Just hit ENTER (which makes the default selection of **yes**). Don't say **no** unless you actually know what you're doing (in which case you wouldn't need to read this section anyway). If you go for automatic configuration - which we highly recommend - volumes of text will pass by on the screen and you will hopefully be presented with the following prompt: 
     
-    cpan[1]&gt; 
+    cpan[1]> 
     
 
 Now we are ready to issue our installation commands. 
@@ -144,7 +144,7 @@ Now we are ready to issue our installation commands.
 
 Inline is a Perl family of modules that allows you to include code from other languages into your Perl scripts. You may never use it, but if you ever mess around with PDL::PP, you will probably start by playing around with Inline::Pdlpp. To install Inline, say: 
     
-    cpan&gt; install Inline
+    cpan> install Inline
     
 
 If this is the first download you've issued since starting CPAN, you will see a few lines of text, ending with this question: 
@@ -165,8 +165,8 @@ Now that Inline is installed, if you saw a message like this:
 
 go ahead and install the new CPAN. It says you'll want to issue two commands, but I find that the first one spits out so much text that I can't find the second command because it's pushed out of my screen's buffer. So I'll list them both for you here: 
     
-    cpan&gt; install CPAN    # tons of text will follow this command
-    cpan&gt; reload cpan     # Notice the difference in capitalization!
+    cpan> install CPAN    # tons of text will follow this command
+    cpan> reload cpan     # Notice the difference in capitalization!
     
 
 And now you should be running the latest CPAN module. 
@@ -175,19 +175,19 @@ And now you should be running the latest CPAN module.
 
 Obviously, FITS is a file format used by astronomers. It's probably not necessary for your work unless you are an astronomer. It may seem like a strange requirement, but it is helpful for at least some of our users and points back to PDL's roots in astronomy. 
     
-    cpan&gt; install Astro::FITS::Header
+    cpan> install Astro::FITS::Header
     
 
 ### Installing POGL
 
 POGL stands for Perl's OpenGL module. For many modules, it is sufficient to tell CPAN to **install** the module, but OpenGL can run into some tricky snags and it'll be easier to take it one step at a time. So issue this command at the cpan prompt: 
     
-    cpan&gt; get OpenGL
+    cpan> get OpenGL
     
 
 After getting the source code for POGL, we'll want to run the **make** command by issuing this: 
     
-    cpan&gt; make OpenGL
+    cpan> make OpenGL
     
 
 You will know that everything is working if you see text that looks like this: 
@@ -210,7 +210,7 @@ However, if you get errors (and you get your cpan prompt back in a matter of sec
 
 You've compiled POGL, but you haven't tested or installed it (yet). To test POGL, issue this command: 
     
-    cpan&gt; test OpenGL
+    cpan> test OpenGL
     
 
 At some point, if all goes well, you'll have a graphic of a floating tea-pot. You'll be able to play around with the graphic using your keyboard, using these commands: 
@@ -225,7 +225,7 @@ At some point, if all goes well, you'll have a graphic of a floating tea-pot. Yo
 
 Be sure to type **q** when you're done. Finally, you should install OpenGL: 
     
-    cpan&gt; install OpenGL
+    cpan> install OpenGL
     
 
 Again, if you have any trouble with this, [ send an email to the PDL mailing list](#Send_an_Email_to_the_PDL_Mailing_List_). 
@@ -242,7 +242,7 @@ Start CPAN as discussed in [[#Firing_up_CPAN]]. Your next step depends on how mu
 
 You can ask CPAN to simply install PDL. If you have all of the dependencies as discussed above, this should run smoothly: 
     
-    cpan&gt; install PDL
+    cpan> install PDL
     
 
 This should take many minutes (about 10 minutes for a 1.9 GHz, 1 GB RAM) and a huge volume of text will pass by. If you watch closely, you'll see various warnings during the compilation phase. While warnings mean that our code could be cleaned up, they are OK from the standpoint of installation. You will know that everything went well if the tail of the text looks something like this (possibly without the YAML warning): 
@@ -253,7 +253,7 @@ This should take many minutes (about 10 minutes for a 1.9 GHz, 1 GB RAM) and a h
       /usr/bin/make install  -- OK
     Warning (usually harmless): 'YAML' not installed, will not store persistent state
     
-    cpan[##]&gt; 
+    cpan[##]> 
     
 
 If you see this then you're good to go! If you simply want to install PDL then you're done. However, if you want more details, you run into trouble, or you want to tweak your PDL install, continue reading. 
@@ -269,12 +269,12 @@ CPAN's install command will try to do these four steps:
 
 If it gets stuck at any point, it will not perform any of the other steps unless you explicitly force it to do so. I sometimes run into trouble with the simple **install** command. If you run into trouble, you can always start over by issuing the **clean** command: 
     
-    cpan&gt; clean PDL
+    cpan> clean PDL
     
 
 If PDL does not install because one or two tests did not pass, chances are pretty good that PDL will still work for most of your purposes. As such, you can force PDL to be installed if you think it will be OK by issuing this command: 
     
-    cpan&gt; force install PDL
+    cpan> force install PDL
     
 
 If the **install PDL** command above does not work and you don't want to force the installation, jump into the current state of the installation (as discussed in the next section) and continue below in the section, [[#Finishing_a_source-code_installation]] 
@@ -285,7 +285,7 @@ CPAN's **look** command is very helpful. When you call it, you will be put into 
 
 The command you want is this: 
     
-    cpan&gt; look PDL
+    cpan> look PDL
     
 
 Upon issuing that command, your screen will give you output that looks similar to this: 
@@ -303,16 +303,16 @@ The particular folder (in this case PDL-2.4.5-8UIzOx) may be different for you, 
 
 If you intend to tweak your PDL installation, issue these commands 
     
-    cpan&gt; get PDL
-    cpan&gt; look PDL      # this will put you in a shell, at which point you should tweak perldl.conf
-    cpan&gt; install PDL
+    cpan> get PDL
+    cpan> look PDL      # this will put you in a shell, at which point you should tweak perldl.conf
+    cpan> install PDL
     
 
 For instructions on tweaking the configuration file, see [[#Tweaking_the_perldl.conf_file]] below. 
 
 ### Sourceforge
 
-You can find the latest official releases on sourceforge at &lt;http://sourceforge.net/projects/pdl/&gt;. The files are distributed as a gzipped tarball. To extract them, use your archive manager software, or (if you've got a Unix-like system) at the prompt type go to the directory where you saved the downloaded archive and issue this command: 
+You can find the latest official releases on sourceforge at <http://sourceforge.net/projects/pdl/>. The files are distributed as a gzipped tarball. To extract them, use your archive manager software, or (if you've got a Unix-like system) at the prompt type go to the directory where you saved the downloaded archive and issue this command: 
     
     tar -xzf PDL-2.4.5.tar.gz
     
