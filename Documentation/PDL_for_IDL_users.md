@@ -47,17 +47,19 @@ perldl> print $A
 
 In IDL you can use '&' to separate multiple statements in the same line. A single statement can go over over multiple lines if you put it inside a ".run" block. 
     
-     ; Multiple commands in one line.
-     IDL> a = 3 & b = 4 & c = sqrt(a^2 + b^2)
-     IDL> print, c
-     
-     ; One command over multiple lines.
-     IDL> a = 3 & b = 4
-     IDL> .run 
-     - c = sqrt( 
-     -    a^2 + b^2 
-     - )
-     IDL> print, c
+```idl
+; Multiple commands in one line.
+IDL> a = 3 & b = 4 & c = sqrt(a^2 + b^2)
+IDL> print, c
+
+; One command over multiple lines.
+IDL> a = 3 & b = 4
+IDL> .run 
+- c = sqrt( 
+-    a^2 + b^2 
+- )
+IDL> print, c
+```
     
 
 The PDL shell uses ';' to separate multiple statements in the same line. PDL automatically detects when a single command spans multiple lines. 
