@@ -2,81 +2,84 @@ This page contains some information about the PDL team. Current team members are
 
 ## Contributor Biographies
 
-[Karl Glazebrook](http://astronomy.swin.edu.au/karl/)
+### [Karl Glazebrook](http://astronomy.swin.edu.au/karl/)
 
-     **Day job:**
+#### Day job
 
-    Professor at the Centre for Astrophysics and Supercomputing, Swinburne University of Technology, Melbourne, Australia. I use PDL for day to day analysis of astrophysical data, images and spectra. 
-     **PDL work:**
+Professor at the Centre for Astrophysics and Supercomputing, Swinburne
+University of Technology, Melbourne, Australia. I use PDL for day to day
+analysis of astrophysical data, images and spectra. 
 
-    Initial creator of PDL 
+#### PDL work:
 
-Christian Soeller 
+Initial creator of PDL 
 
-     **Day job:**
+### Christian Soeller 
+
+#### Day job
 
     Member of staff in the Dept. of Physiology, Univ. of Auckland - main interests biophysics and biomedical imaging (confocal/multiphoton) 
      **PDL work:**
 
     Various bits of PDL; occasional Core and PP hacking 
 
-Tuomas J. Lukka 
+### Tuomas J. Lukka 
 
-     **Day job:**
+#### Day job
 
     Computer Science Researcher, University of Jyväskylä 
      **PDL work:**
 
     PP, TriD, etc. Much of the slightly strange but useful stuff in 2.0. Known for missing self-imposed deadlines on releases. 
 
-[Craig DeForest](http://www.boulder.swri.edu/~deforest)
+### [Craig DeForest](http://www.boulder.swri.edu/~deforest)
 
-     **Day job:**
+#### Day job
 
     I am a solar astrophysicist at Southwest Research Institute. I use PDL for image processing, computer vision, and magnetohydrodynamic modeling. 
      **PDL work:**
 
     Module development & debugging, general hackery. 
 
-[Tim Jenness](http://www.jach.hawaii.edu/~timj/)
+### [Tim Jenness](http://www.jach.hawaii.edu/~timj/)
 
-     **Day job:**
+#### Day job
 
     Software engineer and Support Astronomer at the James Clerk Maxwell Telescope 
      **PDL work:**
 
     Author of PDL::Options, PDL::IO::NDF and miscellaneous other things. My main contribution seems to be cajoling people into doing things like the FITS reader or bad pixel masking :-) 
 
-John Cerney 
+### John Cerney 
 
-     **Day job:**
+#### Day job
 
     I develop data-analysis and visualization tools for RF/Microwave test data. 
      **PDL work:**
 
     PDL Pumpking (Incorporation of patches, generating official releases, etc) since 1998. 
 
-[Doug Hunt](http://www.cosmic.ucar.edu/)
+### [Doug Hunt](http://www.cosmic.ucar.edu/)
 
-     **Day job:**
+#### Day job
 
     Software engineer for the COSMIC project (using GPS receivers in low earth orbit for weather and climate measurement). Use perl whenever permitted by law. 
      **PDL work:**
 
     Author of PDL::NetCDF and PDL::Char. Helping with PP optimization of late. 
 
-[Robert Schwebel](http://www.schwebel.de/)
+### [Robert Schwebel](http://www.schwebel.de/)
 
-     **Day job:**
+#### Day job
 
     I'm a hard- and software engineer working for Zeutec Optoelektronik, a small german company making spectroscopy components for chemical applications. In private I'm an active amateur astronomer, mainly interested in observation of planets. For more information about what I'm doing please have a look at my private homepage. 
      **PDL work:**
 
     I'm no longer maintaining the web pages for PDL, but respond to email questions. As I'm more a PDL user than a hardcore developer;-) my team activities consist mostly of writing bug reports and enjoying the quick response time of the real developers. 
 
-Daniel Carrera 
+### Daniel Carrera 
 
-     **Day job:**
+#### Day job
 
     I am a web developer for a a company in the education sector. Starting September 2010 I will start a masters in astrophysics at Lund University. 
      **PDL work:**
