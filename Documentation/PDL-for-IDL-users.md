@@ -352,11 +352,19 @@ print $a[10]; # prints nothing (element is undefined)
 print $a[-1]; # prints '9'.
 ```
 
-Notice that the elements have the '$' sigil rather than the '@' sigil. That's because we're asking for a scalar value. 
+Notice that the elements have the `$` sigil rather than the `@` sigil. That's
+because we're asking for a scalar value. 
 
 ## PDLs vs. IDL arrays
 
-PDLs are very similar in concept to IDL arrays: they have fixed sizes and types. But unlike IDL arrays, PDLs can contain out-of-band BAD values. You can fake this in IDL by sticking 'nan' into floating-point arrays; but the integer types have no bad-value flag. The bad value just marks a particular element as unusable for whatever reason; further calculations that use the bad value just silently return the bad value themselves, so that you can propagate missing values in your data. You can also index and modify PDLs with rather more facility than IDL arrays; that's described in Chapter [chap:Slicing] 
+PDLs are very similar in concept to IDL arrays: they have fixed sizes and
+types. But unlike IDL arrays, PDLs can contain out-of-band BAD values. You can
+fake this in IDL by sticking `nan` into floating-point arrays; but the integer
+types have no bad-value flag. The bad value just marks a particular element as
+unusable for whatever reason; further calculations that use the bad value just
+silently return the bad value themselves, so that you can propagate missing
+values in your data. You can also index and modify PDLs with rather more
+facility than IDL arrays; that's described in Chapter [chap:Slicing] 
 
 ## Hashes vs. IDL structures
 
