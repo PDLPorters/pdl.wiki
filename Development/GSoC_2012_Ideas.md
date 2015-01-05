@@ -2,7 +2,7 @@ This page documents ideas for the 2012 Google Summer of Code for the PDL data la
 
 * * *
 
-[TOC]
+[[_TOC_]]
 
 ## Expand and enhance PDL's help database API
 

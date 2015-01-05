@@ -1,6 +1,6 @@
 The survey was begun in early November of 2009. As of November 9, 49 people had responded. It was initiated by David Mertens, who also came up with most of the questions. If you think any of the questions were silly, you know who to blame! Each question is given below as well as the possible responses and how they broke down. Every question required an answer except the second one. 
 
-[TOC]
+[[_TOC_]]
 
 ## Which of these best describes your use of PDL?
 

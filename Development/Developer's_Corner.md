@@ -1,6 +1,6 @@
 This page contains documentation and links related to the maintenance and development of the Perl Data Language. 
 
-[TOC]
+[[_TOC_]]
 
 ## [Development Ideas](PDL_way_forward_draft)
 

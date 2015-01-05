@@ -20,7 +20,7 @@ Finally, if you need help, you can ask at the PDL mailing list:
 
 http://mailman.jach.hawaii.edu/mailman/listinfo/perldl 
 
-[TOC]
+[[_TOC_]]
 
 # Language Syntax
 

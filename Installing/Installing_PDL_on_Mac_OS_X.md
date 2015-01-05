@@ -1,6 +1,6 @@
 There are two ways of installing PDL on Mac OS X. One, get a pre-built PDL package, or two, custom install PDL. 
 
-[TOC]
+[[_TOC_]]
 
 ## Pre-Built PDL Package
 

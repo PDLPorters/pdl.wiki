@@ -4,7 +4,7 @@ Note that throughout this documentation, I will refer to SDL_Perl simply using S
 
 If you want to grab a complete working example that you can play with, see Section 6.4. But please read through this document because there's a lot of ground I cover that isn't necessarily obvious from the example code. 
 
-[TOC]
+[[_TOC_]]
 
 ## Old SDL_Perl interface
 

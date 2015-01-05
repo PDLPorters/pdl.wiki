@@ -1,17 +1,25 @@
-_Welcome to the PDL wiki. The wiki uses a couple of different approaches and covers a fair amount of information, but should not be your only source for information about PDL. If you are new to PDL, the best places to start reading would probably be one of the PDFs linked in the External Resources section on this page. If you have PDL installed, you may also find some of the demos to be helpful at getting you started._
+Welcome to the PDL wiki. The wiki uses a couple of different approaches and
+covers a fair amount of information, but should not be your only source for
+information about PDL. If you are new to PDL, the best places to start reading
+would probably be one of the PDFs linked in the External Resources section on
+this page. If you have PDL installed, you may also find some of the demos to be
+helpful at getting you started.
 
-_If you are looking for the proper syntax for a particular function and you have PDL installed, you can type '? func-name' at the perldl prompt and a one to two page summary should pop up. You can find more technical documentation of most everything in the pod docs that come with PDL, which you can access using perldoc._
+If you are looking for the proper syntax for a particular function and you have
+PDL installed, you can type '? func-name' at the perldl prompt and a one to two
+page summary should pop up. You can find more technical documentation of most
+everything in the pod docs that come with PDL, which you can access using
+`perldoc`.
 
-  
 
 
-[TOC]
+[[_TOC_]]
 
 ## PDL Ideas for Google Summer of Code 2012
 
-Please add your suggestions, feedback, and updates to our list at [_GSoC_2012_Ideas_]. 
+Please add your suggestions, feedback, and updates to our list at [GSoC_2012_Ideas]. 
 
-  
+
 
 
 * * *
@@ -36,7 +44,7 @@ If you want to get started with the PDL documentation on this wiki, start here:
 
 PDL can be difficult to install. Fortunately, many operating systems including Mac, Windows, and major flavors of Linux, have pre-compiled binaries that you can install. Check the [ easy installation page](Installing_PDL_the_quick_and_easy_way_) and look for your operating system. 
 
-Alternatively, you can [ install PDL from source or via CPAN](Installing_PDL_Manually_). The instructions are not the greatest, but hopefully they will be enough to get you going. 
+Alternatively, you can [install PDL from source or via CPAN](Installing_PDL_Manually). The instructions are not the greatest, but hopefully they will be enough to get you going. 
 
 For a more modern installation tutorial see [Installing_Using_cpanm]. App::cpanminus (cpanm to its friends) is a new CPAN client which makes installing Perl modules easier in most cases. Even though it is fairly new, it is stable and extremely popular. 
 
