@@ -36,10 +36,11 @@ IDL> A = [1,2,3,4]
 IDL> print, A
 ```
     
-    
-     # PDL
-     perldl> $A = pdl [1,2,3,4]
-     perldl> print $A
+```perl
+# PDL
+perldl> $A = pdl [1,2,3,4]
+perldl> print $A
+```
     
 
 ## Multi-line commands
