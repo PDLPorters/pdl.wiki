@@ -58,28 +58,35 @@ an account. Test Skype: Click on the Skype Test Call.
 
 [[/image/Skype-test.png]] 
 
-    **Text Chat**
+**Text Chat**
 
-    Click on the blue voice bubble. A text chat box appears. Type something and hit return. If the Skype Test Call repeats what you sent, it is working. 
+Click on the blue voice bubble. A text chat box appears. Type something and hit
+return. If the Skype Test Call repeats what you sent, it is working. 
 
-    **Audio**
+**Audio**
 
-     Click on the green phone button. If you hear rings as well as the "Hello. Welcome to Skype" message, you are set. You can hang up. If you intend to use your microphone for the chat, you can also record a message and the service will play it back to you. 
+ Click on the green phone button. If you hear rings as well as the "Hello.
+Welcome to Skype" message, you are set. You can hang up. If you intend to use
+your microphone for the chat, you can also record a message and the service
+will play it back to you. 
 
 #### Add contact
 
-You need to add **pdl-host** as a contact in Skype. You only need to do this once. 
+You need to add **pdl-host** as a contact in Skype. You only need to do this
+once. 
 
-    1\. Type **pdl-host** in the top text-box of the Skype window. 
-    [[img src=pdl-host-00.png]] [[img src=pdl-host-01.png]] 
+1. Type **pdl-host** in the top text-box of the Skype window. 
+   [[image/Pdl-host-00.png]] [[image/Pdl-host-01.png]] 
 
-    2\. Click on **Search Directory**. 
-    [[img src=pdl-host-02.png]] 
+2. Click on **Search Directory**. 
 
-    3\. Select the **pdl-host** user and click on **Add Contact**. 
-    [[img src=pdl-host-03.png]] 
+   [[image/Pdl-host-02.png]] 
 
-    4\. Enter a message and type **OK**. 
+3. Select the **pdl-host** user and click on **Add Contact**. 
+
+   [[image/Pdl-host-03.png]] 
+
+4. Enter a message and type **OK**. 
 
 ### How to Participate
 
