@@ -76,15 +76,15 @@ You need to add **pdl-host** as a contact in Skype. You only need to do this
 once. 
 
 1. Type **pdl-host** in the top text-box of the Skype window. 
-   [[image/Pdl-host-00.png]] [[image/Pdl-host-01.png]] 
+   [[/image/Pdl-host-00.png]] [[/image/Pdl-host-01.png]] 
 
 2. Click on **Search Directory**. 
 
-   [[image/Pdl-host-02.png]] 
+   [[/image/Pdl-host-02.png]] 
 
 3. Select the **pdl-host** user and click on **Add Contact**. 
 
-   [[image/Pdl-host-03.png]] 
+   [[/image/Pdl-host-03.png]] 
 
 4. Enter a message and type **OK**. 
 
