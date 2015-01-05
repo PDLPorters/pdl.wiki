@@ -56,7 +56,7 @@ text chat (otherwise it is too difficult to understand each other).
 Download [Skype](http://www.skype.com) if you don't have it already and create
 an account. Test Skype: Click on the Skype Test Call. 
 
-[[Skype-test.png]] 
+[[/image/Skype-test.png]] 
 
     **Text Chat**
 
