@@ -317,7 +317,7 @@ You can find the latest official releases on sourceforge at <http://sourceforge.
     tar -xzf PDL-2.4.5.tar.gz
     
 
-This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[#tweaking-the-perldl.conf-file]] if you care to do that, or [#Finishing_a_source-code_installation]. 
+This will create a folder called PDL-2.4.5 in your current directory. Change into the directory and continue below with [[#tweaking-the-perldl.conf-file]] if you care to do that, or [#finishing-a-source-code-installation]. 
 
 ### GIT
 

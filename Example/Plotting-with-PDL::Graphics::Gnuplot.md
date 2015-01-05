@@ -260,7 +260,7 @@ lines and linespoints:These are basic connect-the-dots styles with and without g
     
     
 
-[[img src=lines.png]] [[img src=lines2.png]] 
+[[/image/Lines.png]] [[/image/Lines2.png]] 
 
 steps, fsteps, and histeps: The "steps" styles are useful for displaying data domain bins directly. The 
     
@@ -288,7 +288,7 @@ style places the range segment *before* the corresponding domain element.
      );
     
 
-[[img src=steps.png]] 
+[[/image/Steps.png]] 
 
 filledcurves: There are several variants You can use filledcurves to draw a filled shape. If you feed in two columns of data, that is the default style: 
     
@@ -301,7 +301,7 @@ filledcurves: There are several variants You can use filledcurves to draw a fill
       );
     
 
-[[img src=star.png]] 
+[[/image/Star.png]] 
 
 Other two-column variants include distance to an axis or line, and distance from a point: 
     
@@ -319,7 +319,7 @@ Other two-column variants include distance to an axis or line, and distance from
        );
     
 
-[[img src=filled.png]] [[img src=filled2.png]] 
+[[/image/Filled.png]] [[/image/Filled2.png]] 
 
 You can also fill the distance between two different curves, by feeding a third column into the tuple: 
     
@@ -332,7 +332,7 @@ You can also fill the distance between two different curves, by feeding a third 
         with=>"filledcurves", legend=>"filledcurves (3-tuple)", $x, $ylo, $yhi );
     
 
-[[img src=filled3.png]] 
+[[/image/Filled3.png]] 
 
   
 
@@ -354,7 +354,7 @@ styles?
      );
     
 
-[[img src= points.png]] 
+[[/image/Points.png]] 
 
   
 
@@ -368,7 +368,7 @@ dots: tiny points at (x,y) locations - useful for scatterplots. On pixelated dev
           with=>'dots', $a->flat, $b->flat);
     
 
-[[img src= dots.png]] 
+[[/image/Dots.png]] 
 
 circles: useful for filled circles, outlined circles, or both. 
     
@@ -381,7 +381,7 @@ circles: useful for filled circles, outlined circles, or both.
            with=>"circles fillcolor palette", $x, $y, $r, $color);
     
 
-[[img src= circles.png]] 
+[[/image/Circles.png]] 
 
 ellipses:accepts x, y, major_diameter, minor_diameter, angle. If you omit the angle the major diameter is horizontal. If you omit the minor diameter, the ellipses are circles. 
 
@@ -396,7 +396,7 @@ Notice that the major diameter as delivered doesn't have to be the actual major 
        with=>"ellipses",$x,$y,$rmaj, $rmin);
     
 
-[[img src= ellipses.png]] 
+[[/image/Ellipses.png]] 
 
 labels:Places text labels at (x,y) locations on your plot. You can also vary the size and color of the labels by feeding in additional columns. 
 The example text here shows both how to place generic labels around the field, and also how to modify their size. It's a little awkward - you have to use the enhanced text mode to do so. That requires using a "{/=<fontsize> foo}" string for each "foo" you want plotted. We generate it on the fly with Perl's 
@@ -419,7 +419,7 @@ construct.
     
 
   
-[[img src= labels.png]] 
+[[/image/Labels.png]] 
 
 vectors:You can plot vector fields using little arrows. See the gnuplot documentation for how to modify the arrows' style -- you can. 
     
@@ -431,7 +431,7 @@ vectors:You can plot vector fields using little arrows. See the gnuplot document
     $w->plot( {title=>"A simple vector field plot",j=>1}, with=>'vectors', $xy((0)), $xy((1)), $vec((0))/10, $vec((1))/10 );
     
 
-[[img src= vectors.png]] 
+[[/image/Vectors.png]] 
 
 ### Error bars
 
@@ -462,7 +462,7 @@ yerrorbars, xerrorbars, xyerrorbars: these are the basic bread-and-butter point 
     $w->end_multi;
     
 
-[[img src=xyerrorbars.png]] 
+[[/image/Xyerrorbars.png]] 
 
 yerrorlines, xerrorlines, xyerrorlines: These work just like the errorbars plots above, but connect the actual data points with line segments. 
 
@@ -482,7 +482,7 @@ candlesticks and financebars: Candlestick style and stem-and-leaf style dual-err
     $w->plot({title=>"3D line plot (x^y)",view=>$view,trid=>1,xlabel=>"X", ylabel=>"y (power)",zlabel=>"x^y"},{legend=>$leg,with=>'lines linewidth 3'},$x,$yp,$z);
     
 
-[[img src=3Dlines.png]] 
+[[/image/3Dlines.png]] 
 
 ### Wireframe surface plots
 
@@ -495,7 +495,7 @@ You can plot surfaces as a wireframe by feeding 2-D data into the "lines" comman
     
 
   
-[[img src=3dgrid.png]] 
+[[/image/3dgrid.png]] 
 
 ### True surface plots
 
@@ -508,7 +508,7 @@ To plot a real surface, use "with pm3d" . In its simplest form you just feed in 
     $w->plot3d({title=>"'with pm3d' with one 2-D PDL gives autoshading'"},with=>'pm3d',$z);
     
 
-[[img src= pm3d-simple.png]] 
+[[/image/Pm3d-simple.png]] 
 
 You can distort the image by feeding in an XY coordinate for every point. 
     
@@ -521,7 +521,7 @@ You can distort the image by feeding in an XY coordinate for every point.
     $w->plot3d({title=>"'with pm3d' with sqrt scaling in x and y^{2} scaling in y"},with=>'pm3d',$x,$y,$z);
     
 
-[[img src= pm3d-distorted.png]] 
+[[/image/Pm3d-distorted.png]] 
 
 ## Contour plots
 
@@ -564,7 +564,7 @@ Here's an example involving plotting a vector field on top of an image.
     $w->end_multi;
     
 
-[[img src= axes.png]] 
+[[/image/Axes.png]] 
 
 ## Rendering the Solar System
 
@@ -657,4 +657,4 @@ This code uses inline modifiers to the "with" specifier, which (as of PDL::Graph
     $w->close;
     
 
-[[img src= solar-system.png]] 
+[[/image/Solar-system.png]] 

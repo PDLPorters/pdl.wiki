@@ -17,7 +17,7 @@ There are some cases where you will not need the '--sudo' switch, but for now le
 
 ## Install External Dependencies
 
-On Ubuntu Linux (circa 11.04) we can use apt to install the necessary dependencies. See [[Installing_PDL_Manually]] for a full discussion on each individual dependency. 
+On Ubuntu Linux (circa 11.04) we can use apt to install the necessary dependencies. See [[Installing PDL Manually]] for a full discussion on each individual dependency. 
     
     sudo apt-get install libxi-dev libxmu-dev freeglut3-dev libgsl0-dev \
     libnetpbm10-dev libplplot-dev pgplot5 build-essential gfortran

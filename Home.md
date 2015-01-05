@@ -24,38 +24,38 @@ Please add your suggestions, feedback, and updates to our list at [[GSoC-2012-Id
 
 If you want to get started with the PDL documentation on this wiki, start here: 
 
-[[Getting-Started-with-PDL]] - (Meant to be) an introduction to all of the
+[[Getting Started with PDL]] - (Meant to be) an introduction to all of the
 major features of PDL. 
 
-[[PDL-Cookbook]] - Short and quick recipes to perform common tasks in PDL. (If
+[[PDL Cookbook]] - Short and quick recipes to perform common tasks in PDL. (If
 you need a recipe or have suggestions for recipes, try sending a message to the
 [mailing list](http://pdl.perl.org/?page=mailing-lists) or sign onto the #pdl
 irc channel at irc.perl.org.) 
 
-[[PDL-for-Matlab-users]] - a quick reference and migration guide for Matlab
+[[PDL for Matlab users]] - a quick reference and migration guide for Matlab
 people. 
 
-[[PDL-for-IDL-users]] - a quick reference and migration guide for people who
+[[PDL for IDL users]] - a quick reference and migration guide for people who
 are used to IDL 
 
-[[A-Map-of-PDL-Users-Worldwide]] - a quick view of PDL users, where they are
+[[A Map of PDL Users Worldwide]] - a quick view of PDL users, where they are
 and how they use PDL 
 
-[[Plotting-with-PDL::Graphics::Gnuplot]] - a tutorial and reference guide for
+[[Plotting with PDL::Graphics::Gnuplot]] - a tutorial and reference guide for
 making publication-quality plots and images 
 
 ## Installation Information
 
 PDL can be difficult to install. Fortunately, many operating systems including
 Mac, Windows, and major flavors of Linux, have pre-compiled binaries that you
-can install. Check the [[easy installation page|Installing-PDL-the-quick-and-easy-way]] and look for your operating
+can install. Check the [[easy installation page|Installing PDL the quick and easy way]] and look for your operating
 system. 
 
-Alternatively, you can [install PDL from source or via
-CPAN](Installing-PDL-Manually). The instructions are not the greatest, but
+Alternatively, you can [[install PDL from source or via CPAN|Installing PDL Manually]].
+The instructions are not the greatest, but
 hopefully they will be enough to get you going. 
 
-For a more modern installation tutorial see [[Installing-Using-cpanm]].
+For a more modern installation tutorial see [[Installing Using cpanm]].
 `App::cpanminus` (`cpanm` to its friends) is a new CPAN client which makes
 installing Perl modules easier in most cases. Even though it is fairly new, it
 is stable and extremely popular. 
@@ -142,8 +142,8 @@ wiki. If you are interested in helping out with the wiki, check out the
 PDL may not be right for everybody. Fortunately, Perl has many other good math
 libraries which are worth checking out. 
 
-  * [Inline::Octave](http://search.cpan.org/search?mode=module&query=Inline%3A%3AOctave)
-  * [Math::MatrixReal](http://search.cpan.org/search?mode=module&query=Math%3A%3AMatrixReal)
-  * [Math::LP](http://search.cpan.org/search?mode=module&query=Math%3A%3ALP) Linear Programming 
-  * [Math::Pari](http://search.cpan.org/search?mode=module&query=Math%3A%3APari) Number theory for cryptography 
+  * [Inline::Octave](http://p3rl.org/Inline::Octave)
+  * [Math::MatrixReal](http://p3rl.org/Math::MatrixReal)
+  * [Math::LP](http://p3rl.org/Math::LP) Linear Programming 
+  * [Math::Pari](http://p3rl.org/Math::Pari) Number theory for cryptography 
   * See also: [Perl Monks Math Quick Reference](http://www.perlmonks.org/?node_id=284324). 
