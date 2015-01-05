@@ -1,32 +1,20 @@
-The survey was begun in early November of 2009. As of November 9, 49 people had responded. It was initiated by David Mertens, who also came up with most of the questions. If you think any of the questions were silly, you know who to blame! Each question is given below as well as the possible responses and how they broke down. Every question required an answer except the second one. 
+The survey was begun in early November of 2009. As of November 9, 49 people had
+responded. It was initiated by David Mertens, who also came up with most of the
+questions. If you think any of the questions were silly, you know who to blame!
+Each question is given below as well as the possible responses and how they
+broke down. Every question required an answer except the second one. 
 
 [[_TOC_]]
 
 ## Which of these best describes your use of PDL?
 
-Answer  Respondents  Percent 
-
-I write code that directly uses PDL on a regular basis. 
-24 
-49% 
-
-I make regular use of PDL through a script I wrote a while back, but I don't directly use PDL much. 
-10 
-20.4% 
-
-I used to use PDL, but now I primarily use some other software for numeric programming. 
-5 
-10.2% 
-
-I could never get PDL to install. 
-4 
-8.2% 
-
-I think it might be useful but I could never figure out how to use it for my needs. 
-6 
-12.2% 
-
-  
+| Answer  | Respondents |  Percent |
+====================================
+| I write code that directly uses PDL on a regular basis.  | 24 | 49%  |
+| I make regular use of PDL through a script I wrote a while back, but I don't directly use PDL much. | 10 | 20.4% |
+| I used to use PDL, but now I primarily use some other software for numeric programming. | 5 | 10.2% |
+| I could never get PDL to install. | 4 | 8.2% |
+| I think it might be useful but I could never figure out how to use it for my needs. | 6 | 12.2% |
 
 
 ## Which of these would you rather PDL be? An answer to this question is not required.
