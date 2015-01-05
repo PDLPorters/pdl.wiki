@@ -20,14 +20,14 @@ The list is long but there are some major thoughts and key ideas that stick
 out:
 
   1. [[General Thoughts|PDL way forward draft#general-thoughts]]
-  2. [[Modularize PDL|PDL-way-forward-draft#modularize-pdl]]
-  3. [[Better Handling of External Dependencies|PDL-way-forward-draft#better-handling-of-external-dependencies]]
-  4. [[Provide a Baseline Default 2D and 3D Graphics Capability|PDL-way-forward-draft#provide-a-baseline-default-2d-and-3d-graphics-capability]]
-  5. [[Documentation and Usability Fixes|PDL-way-forward-draft#documentation-and-usability-fixes]]
-  6. [[Build Process Fixes|PDL-way-forward-draft#build-process-fixes]]
-  7. [[Computational Improvements|PDL-way-forward-draft#computational-improvements]]
-  8. [[Padre Development for Strawberry Perl Pro Release|PDL-way-forward-draft#padre-development-for-strawberry-perl-pro-release]]
-  9. [[Coordinate PDL Plans with Perl6|PDL-way-forward-draft#coordinate-pdl-plans-with-perl6]]
+  2. [[Modularize PDL|PDL way forward draft#modularize-pdl]]
+  3. [[Better Handling of External Dependencies|PDL way forward draft#better-handling-of-external-dependencies]]
+  4. [[Provide a Baseline Default 2D and 3D Graphics Capability|PDL way forward draft#provide-a-baseline-default-2d-and-3d-graphics-capability]]
+  5. [[Documentation and Usability Fixes|PDL way forward draft#documentation-and-usability-fixes]]
+  6. [[Build Process Fixes|PDL way forward draft#build-process-fixes]]
+  7. [[Computational Improvements|PDL way forward draft#computational-improvements]]
+  8. [[Padre Development for Strawberry Perl Pro Release|PDL way forward draft#padre-development-for-strawberry-perl-pro-release]]
+  9. [[Coordinate PDL Plans with Perl6|PDL way forward draft#coordinate-pdl-plans-with-perl6]]
 
 ## Accessing the latest from Git
 
@@ -171,7 +171,7 @@ complete as possible.
 
 ## Survey Results
 
-Read the [[Results-from-the-Fall-2009-Usage-and-Installation-Survey]].
+Read the [[Results from the Fall 2009 Usage and Installation Survey]].
 
 ## Building SciPDL for Release
 

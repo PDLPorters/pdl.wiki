@@ -132,9 +132,9 @@ This is all just an idea. Please write to the list and discuss.
 
 These are resources that are separate from the POD documentation, but could form the basis of new chapters in the PDL book: 
 
-  * [[Getting-Started-with-PDL]] 
-  * [[PDL-Cookbook]] 
-  * [[PDL-for-IDL-users]] 
-  * [[easy installation page|Installing-PDL-the-quick-and-easy-way]] 
-  * [[install PDL from source or via CPAN|Installing-PDL-Manually]] 
+  * [[Getting Started with PDL]] 
+  * [[PDL Cookbook]] 
+  * [[PDL for IDL users]] 
+  * [[easy installation page|Installing PDL the quick and easy way]] 
+  * [[install PDL from source or via CPAN|Installing PDL Manually]] 
   * [Scientific Programming with PDL](http://pdl.cvs.sourceforge.net/viewvc/*checkout*/pdl/PDL-Book/PDL-Book-latest.pdf)

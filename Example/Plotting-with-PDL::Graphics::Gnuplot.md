@@ -122,7 +122,7 @@ Once you've defined an object, you can plot with it.
 
 should yield the following: 
 
-[[img src=PGG-points.png]] 
+[[/image/PGG-points.png]] 
 
 ## Interactive plotting
 

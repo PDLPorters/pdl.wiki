@@ -404,7 +404,7 @@ or
 
 . These are not errors: you should be able to get PDL to build and install despite these warnings. 
 
-If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [ dependencies](#Installing_Necessary_and_Recommended_External_Dependencies_) section (above). If everything looks right but you're still having trouble, [[#send-an-email-to-the-pdl-mailing-list]]. 
+If you do run into an error, or if you get a warning about a module that you want, then your problem is almost surely a dependency problem, or there's a bug in the makefile. Check the [[dependencies|#installing-necessary-and-recommended-external-dependencies]] section (above). If everything looks right but you're still having trouble, [[#send-an-email-to-the-pdl-mailing-list]]. 
 
 ### Problems with make
 
