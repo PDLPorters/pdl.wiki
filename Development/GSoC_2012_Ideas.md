@@ -1,4 +1,6 @@
-This page documents ideas for the 2012 Google Summer of Code for the PDL data language project. The ideas proposed can be organized here and any thoughts about scope, implementation, or other details can be collected.
+This page documents ideas for the 2012 Google Summer of Code for the PDL data
+language project. The ideas proposed can be organized here and any thoughts
+about scope, implementation, or other details can be collected.
 
 * * *
 
@@ -43,11 +45,12 @@ and Perl)
 Allow PDL objects to have more than 2**32 elements by changing nvals from an
 int type to a 64bit type. (PDL core hacking)
 
-  * Need to detect whether 64bit ints are supported from Config.pm
+  * Need to detect whether 64bit ints are supported from `Config.pm`
   * Add tests to the test suite to verify correct operation
-  * Change nvals data type
+  * Change `nvals` data type
   * Trace impacts of new nvals type on the perl/PDL API
-  * Is there a way to give diagnostic errors to help 3rd party PDL module developers?
+  * Is there a way to give diagnostic errors to help 3rd party PDL module
+    developers?
 
 ## Make PDL thread-safe
 
@@ -55,7 +58,9 @@ int type to a 64bit type. (PDL core hacking)
 
 ## Update FFTW to FFTW3
 
-This could include not only FFTW3 support but also unifying the existing PDL ::FFT* functionality and provide improved support for complex data. (PDL::PP and XS)
+This could include not only FFTW3 support but also unifying the existing
+PDL ::FFT* functionality and provide improved support for complex data.
+(PDL::PP and XS)
 
   * Implement low-level FFTW3 bindings
   * Use FFTW3 multiple FFT calculation to implement threaded computations
@@ -70,7 +75,8 @@ This could include not only FFTW3 support but also unifying the existing PDL ::
 
 ## Memory Mapping support for Windows
 
-This involves implementing a basic mmap function for PDL using win32 routines. (PDL core hacking, working with PDL magic)
+This involves implementing a basic mmap function for PDL using win32 routines.
+(PDL core hacking, working with PDL magic)
 
   * See comments in the code for implementations to start with
   * Ideally we would like to support out-of-core pdls
@@ -78,7 +84,9 @@ This involves implementing a basic mmap function for PDL using win32 routines. (
 
 ## Python/Numpy + Perl/PDL
 
-This could start by updating pyperl and include the ability to map from PDL to NumPy objects transparently. (Requires Perl/XS, PDL::PP, and corresponding python skills)
+This could start by updating pyperl and include the ability to map from PDL to
+NumPy objects transparently. (Requires Perl/XS, PDL::PP, and corresponding
+python skills)
 
   * The current pyperl has not been supported
   * Allowing PDL to call python/numpy code would allow us to use matplotlib
@@ -88,22 +96,43 @@ This could start by updating pyperl and include the ability to map from PDL to N
   * ERDAS Imagine
   * GeoTiff
   * Arc GRID
-    * The above could be done by leveraging [GDAL](http://www.gdal.org) which already has translators for dozens of raster datasets. This is what projects such as [MapServer](http://www.mapserver.org) and [PostGIS](http://www.postgis.org) do.
-    * Another option, or capability would be by leveraging [Bio-Formats](http://loci.wisc.edu/software/bio-formats), a Java library that can read and write many, many raster datasets
+    * The above could be done by leveraging [GDAL](http://www.gdal.org) which
+      already has translators for dozens of raster datasets. This is what
+      projects such as [MapServer](http://www.mapserver.org) and
+      [PostGIS](http://www.postgis.org) do.
+    * Another option, or capability would be by leveraging
+     [Bio-Formats](http://loci.wisc.edu/software/bio-formats), a Java library
+     that can read and write many, many raster datasets
 
 ## Resolve existing issues with PDL's GD module
 
-_NOTE: There are currently no reported issues with the PDL GD module._ The existing PDL GD module works well in regular mode, but is very limited. It has much more capabilities exposed in the OO mode, but last I tried, it was seg faulting on Mac OS X. I tried troubleshooting it, and the module author, Judd Taylor, very kindly and patiently helped me in the process, but we never resolved it. Besides making the module rock-solid, its documentation also needs to be improved.
+_NOTE: There are currently no reported issues with the PDL GD module._
+
+The existing PDL GD module works well in regular mode, but is very limited. It
+has much more capabilities exposed in the OO mode, but last I tried, it was
+segfaulting on Mac OS X. I tried troubleshooting it, and the module author,
+Judd Taylor, very kindly and patiently helped me in the process, but we never
+resolved it. Besides making the module rock-solid, its documentation also needs
+to be improved.
 
 ## Improve PDL's graphics output capabilities
 
-_NOTE: PDL-2.4.11 is planned to include new graphics output options._ Perhaps by perhaps leveraging a library such as [Cairo](http://cairographics.org/) instead of, or, along with, libgd.
+_NOTE: PDL-2.4.11 is planned to include new graphics output options._
+
+Perhaps by perhaps leveraging a library such as
+[Cairo](http://cairographics.org/) instead of, or, along with, libgd.
 
 ## Create PDL Bindings to the OpenCV library
 
-  * There is an existing perlXS bindings to OpenCV http://search.cpan.org/~yuta/Cv-0.12/, but it will be nice to leverage PDL's threading and general number crunching capabilities with OpenCV.
+  * There is an existing perlXS bindings to OpenCV <http://p3rl.org/Cv>,
+    but it will be nice to leverage PDL's threading and general number
+    crunching capabilities with OpenCV.
   * There is some initial work interfacing PDL with OpenCV from Dima Kogan
-    * https://github.com/dkogan/PDL-OpenCV
-    * "These are autogenerated from the opencv headers, so only those opencv routines that use their custom matrices are supported. This covers a fair number of OpenCV routines, but not all of them. I use these bindings all the time, and they work well for my purposes :)"
-  * There is work in progress from Joel Berger for managing external dependency for PDL with the Alien module framework.
-    * https://github.com/jberger/Alien-Base
+    * <https://github.com/dkogan/PDL-OpenCV>
+    * "These are autogenerated from the opencv headers, so only those opencv
+      routines that use their custom matrices are supported. This covers a fair
+      number of OpenCV routines, but not all of them. I use these bindings all the
+      time, and they work well for my purposes :)"
+  * There is work in progress from Joel Berger for managing external dependency
+    for PDL with the Alien module framework.
+    * <https://github.com/jberger/Alien-Base>
