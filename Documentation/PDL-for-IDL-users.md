@@ -1,21 +1,26 @@
-If you are used to using IDL, this document is for you. This page explains the key differences between PDL and IDL to help you get going as quickly as possible. 
+If you are used to using IDL, this document is for you. This page explains the
+key differences between PDL and IDL to help you get going as quickly as
+possible. 
 
-PDL is a numerical analysis module, built on top of the Perl language. Perl is a powerful general purpose language, giving PDL programs access to a huge number of features not usually found in numerical analysis software. 
+PDL is a numerical analysis module, built on top of the Perl language. Perl is
+a powerful general purpose language, giving PDL programs access to a huge
+number of features not usually found in numerical analysis software. 
 
-In the end, **it is Perl itself that makes PDL stand out from other numerical analysis solutions** such as IDL. 
+In the end, **it is Perl itself that makes PDL stand out from other numerical
+analysis solutions** such as IDL. 
 
-Perl's documentation is available on-line at http://perldoc.perl.org 
+Perl's documentation is available on-line at <http://perldoc.perl.org> 
 
-PDL's documentation is available on-line at http://pdl.perl.org/PDLdocs 
+PDL's documentation is available on-line at <http://pdl.perl.org/PDLdocs> 
 
 You can also access PDL's documentation from the interactive shell: 
     
-     perldl> help help         # How to use the help system.
-     perldl> help <subject>    # Reference material on <subject>
-     perldl> apropos <subject> # Search for keywords or functions.
-    
+```perl
+perldl> help help         # How to use the help system.
+perldl> help <subject>    # Reference material on <subject>
+perldl> apropos <subject> # Search for keywords or functions.
+```
 
-  
 Finally, if you need help, you can ask at the PDL mailing list: 
 
 http://mailman.jach.hawaii.edu/mailman/listinfo/perldl 
@@ -43,7 +48,6 @@ perldl> $A = pdl [1,2,3,4]
 perldl> print $A
 ```
     
-
 ## Multi-line commands
 
 In IDL you can use `&` to separate multiple statements in the same line. A
@@ -131,20 +135,33 @@ if ($value > $MAX) {
 }
 ```
 
+## Loop constructs: for, foreach, while, until, do
+
+Perl has the usual collection of looping constructs. There are quite a few, so
+you can pick the one that's most convenient for you.
+
+### for loops
+
+The loop construct that is most similar to IDL's for loop is:
+
+```perl
+for $i (1..10) { <do stuff> }
+```
+
 which will assign the values 1 through 10 to `$i`, in sequence, and execute the
 commands in the block each time. There are several variants of for. In
 particular, you can replace the iteration expression with any old list of
 values: 
-    
+```perl
     for $i(@list) { <do stuff> }
-    
-
+```
 iterates over all the elements of @list, in order, rather than over a numerical range. You can even specify the list explicitly: 
-    
+```perl    
     for $i('foo','bar','baz',17,1) { <do stuff> }
-    
-
-will execute your code with $i set to each of those comma-delimited values, in order. Because this is similar to the behavior of the UNIX csh's foreach construct, you can also use “foreach” instead of “for” -- they're synonyms.. 
+``` 
+will execute your code with $i set to each of those comma-delimited values, in
+order. Because this is similar to the behavior of the UNIX csh's foreach
+construct, you can also use “foreach” instead of “for” -- they're synonyms.. 
 
 Don't be confused if you encounter a loop with no explicit iterator at all! It's quite legal to say 
     

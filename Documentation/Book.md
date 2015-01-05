@@ -1,1 +1,1 @@
-  1. REDIRECT [PDL_Book] 
+  1. REDIRECT [[PDL Book]] 
