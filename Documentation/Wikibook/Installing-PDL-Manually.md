@@ -20,7 +20,7 @@ PDL can be very tricky to install, and the primary reason it gives such trouble 
 
 You can find the full list of dependencies in the DEPENDENCIES file in the root of the PDL tarball. To see this file without downloading and unwrapping that tarball, take a look at the DEPENDENCIES file in [PDL's GIT repository](http://pdl.git.sourceforge.net/git/gitweb.cgi?p=pdl/pdl;a=tree). 
 
-At the moment, only OpenGL is required, but many are recommended. In what follows, we try to give instructions for installing the necessary libraries on your OS. If yours is not listed, we would love to add it. Please [ send a list of installation instructions to the PDL mailing list](#Send_an_Email_to_the_PDL_Mailing_List_). Thanks! 
+At the moment, only OpenGL is required, but many are recommended. In what follows, we try to give instructions for installing the necessary libraries on your OS. If yours is not listed, we would love to add it. Please [[send a list of installation instructions to the PDL mailing list|#send-an-email-to-the-pdl-mailing-list]]. Thanks! 
 
 ### All Dependencies
 
