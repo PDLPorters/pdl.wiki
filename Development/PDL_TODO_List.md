@@ -44,13 +44,12 @@ This is a short-term list. Please add things here that need to be done before
   * It would be great if, post 2.4.3, we could move from using
     ExtUtils::MakeMaker to Module::Build
   * At the very least we could do with an overhaul of the build processr:
-
-    1) there are a number of optional modules that have slightly-different
+    1. there are a number of optional modules that have slightly-different
        ways of determining whether to be built or not.
-    2) there`s too much screen output during the `perl Makefile.PL' phase.
+    2. there`s too much screen output during the `perl Makefile.PL' phase.
        This info is useful for testing/debugging/developing but:
-       a) should be made optional
-       b) could be output at the end of the run rather than during it,
+       a. should be made optional
+       b. could be output at the end of the run rather than during it,
           to make it easier to track down what has/has not been decided
 
 
