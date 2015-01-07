@@ -13,7 +13,6 @@ everything in the POD docs that come with PDL, which you can access using
 
 [[TOC]]
 
-
 ## PDL Ideas for Google Summer of Code 2012
 
 Please add your suggestions, feedback, and updates to our list at [[GSoC-2012-Ideas]]. 
