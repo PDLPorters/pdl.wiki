@@ -825,7 +825,7 @@ You can read in a long list of FITS files with:
 @imgs = mrfits(@files); # @files is a list of file names. 
 
 $cube = rcube( \&rpic, @files ); 
-```perl
+```
 
 The output of mrfits is a perl list, each element of which is the corresponding FITS file loaded into a PDL variable. The output of rcube is a single data cube loaded with all of the images stacked in the highest dimension, so it is more useful for a collcetion of uniformly sized files. 
 
