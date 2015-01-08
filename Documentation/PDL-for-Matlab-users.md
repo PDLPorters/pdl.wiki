@@ -181,6 +181,7 @@ Like MATLAB, PDL is an array-based numerical programming language. This section 
 
 A standard conditional ("if-statement") in Perl behaves like the one in MATLAB, with a more C-like syntax: 
     
+```matlab
  % MATLAB conditional
   if value > MAX
      disp("Value too large")
@@ -189,7 +190,9 @@ A standard conditional ("if-statement") in Perl behaves like the one in MATLAB, 
   else
      disp("Value is perfect\n")
   end
+```
  
+```perl
  # Perl conditional
  if ($value > $MAX) {
      print "Value too large\n";
@@ -198,10 +201,11 @@ A standard conditional ("if-statement") in Perl behaves like the one in MATLAB, 
  } else {
      print "Value is perfect\n";
  }
-
+```
 
 But unlike MATLAB, Perl has other conditionals that can make the code read more natural. For example, the "unless" statement behaves as the complement to "if":
 
+```perl
  if ( ! error() ) {
      ... keep working ...
  }
@@ -209,74 +213,92 @@ But unlike MATLAB, Perl has other conditionals that can make the code read more 
  unless ( error() ) {
      ... keep working ...
  }
+```
 
 
 The second block reads more natural ("Unless there is an error, keep working"). Another way to make code more readable is to use Perl's post-fix notation for "if" and "unless":
 
+```perl
   print "Warning: Value too large" if ( $value > $MAX );
 
   keep_working() unless ( invalid($value) );
-
+```
 
 Again, this can read very natural ("Keep working unless there is a problem"). Postfix notation is often used to highlight an error condition (as in the first example) or to express (in the code) that you expect a particular statement to get executed most of the time (as in the second example).
 
 There is another conditional which will be familiar to C programmers:
 
+```perl
  $result = ( valid($value) ? "ok" : "error" );
-
+```
 
 This is equivalent to the more verbose:
 
+```perl
  if ( valid($value) ) {
      $result = "ok";
  } else {
      $result = "error";
  }
+```
 
-List of Matlab functions grouped
+# List of Matlab functions grouped
 
 Names of the functions can be looked up in the list of Matlab's functions. You might also consider checking out Matlab's online documentation.
-Desktop Tools and Development Environment
-Feature 	Matlab 	Perl/PDL
-Startup and Shutdown
-Command to terminate interactive session 	exit 	exit, quit, x, q
-Script file to run when closing 	finish 	Not available (?)
-Startup config file 	matlabrc 	.perldlrc
-Command Window and History
-		
-Data Import and Export
-Feature 	Matlab 	Perl/PDL
-Low-Level File I/O
-Close a file 	fclose 	close
-File attributes and path handling
-Break a filename into path-and-name components 	fileparts 	File::Basename
-Check that a file exists 	 ??? error-free open? 	-e operator
-Search a directory tree 	 ??? 	File::Find
-Mathematics
-Feature 	Matlab 	Perl/PDL
-create a matrix of zeros 	zeros 	zeros, zeroes
-create a matrix of [0,1] random numbers 	rand 	random
-transpose 	transpose, ' 	transpose
-find average 	mean 	avg, average - for first dimension
-find maximum 	max 	max, maximum - for first dimension
-find minimum 	min 	min, minimum - for first dimension
-inner product 	a * b' 	inner
-outer product 	a' * b 	outer
-sum of elements 	sum - along columns 	sumover - along 1st dimension (rows)
-generate linearly spaced vector 	linspace(a,b,n) 	zeroes(n)->xlinvals(a,b);
-Finding dimensions
-dimension sizes 	size 	shape or dims
-number of dimensions 	ndims 	ndims
-number of elements 	numel 	nelem
-		
-Data Analysis
-Programming and Data Types
-Object-Oriented Programming
-Graphics
-3-D Visualization
-GUI Development
-External Interfaces
-in ABC order
+
+## Desktop Tools and Development Environment
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
+| Startup and Shutdown          |
+| Command to terminate interactive session  | exit  | exit, quit, x, q |
+| Script file to run when closing  | finish  | Not available (?) |
+| Startup config file  | matlabrc  | .perldlrc |
+| Command Window and History |
+|         |           |      |
+
+## Data Import and Export
+
+| Feature  | Matlab  | Perl/PDL
+| Low-Level File I/O
+| Close a file  | fclose  | close
+| File attributes and path handling
+| Break a filename into path-and-name components  | fileparts  | File::Basename
+| Check that a file exists  |  ??? error-free open?  | -e operator
+| Search a directory tree  |  ???  | File::Find
+
+## Mathematics
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
+| create a matrix of zeros  | zeros  | zeros, zeroes |
+| create a matrix of [0,1] random numbers  | rand  | random |
+| transpose  | transpose, '  | transpose |
+| find average  | mean  | avg, average - for first dimension |
+| find maximum  | max  | max, maximum - for first dimension |
+| find minimum  | min  | min, minimum - for first dimension |
+| inner product  | a * b'  | inner |
+| outer product  | a' * b  | outer |
+| sum of elements  | sum - along columns  | sumover - along 1st dimension (rows) |
+| generate linearly spaced vector  | linspace(a,b,n)  | zeroes(n)->xlinvals(a,b); |
+| Finding dimensions |
+| dimension sizes  | size  | shape or dims |
+| number of dimensions  | ndims  | ndims |
+| number of elements  | numel  | nelem |
+
+## Data Analysis
+
+## Programming and Data Types
+
+## Object-Oriented Programming
+
+## Graphics
+
+## 3-D Visualization
+
+## GUI Development
+
+## External Interfaces
+
+## in ABC order
 
     abs - Core perl abs works on PDLs as well
     cat - see pdl(), cat(), and append() for PDL routines
@@ -297,18 +319,18 @@ in ABC order
     unix - Core perl qx{} or backtick
     zeros - see PDL zeros() 
 
-Other terms
+# Other terms
 
     M-files - Modules in Perl with .pm extentsion and the package keyword at the beginning and/or *.pdl files (see PDL::AutoLoader)
     Creating a matrix: $matrix = pdl( [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14 ,1] ] );
     sum($matrix) will return 136
     A' - transpose($matrix) from PDL::Basic 
 
-Toolbox
+# Toolbox
 
 In this section we will list all the toolboxes that can be added to Matlab and see how they map to solutions using Perl and PDL.
 
 
-Database Connectivity and Reporting
+## Database Connectivity and Reporting
 
 Perl (and thus PDL) can use DBI and the database drivers in the DBD::* namespace on CPAN 
