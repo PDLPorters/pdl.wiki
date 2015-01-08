@@ -653,9 +653,9 @@ Here's a table of operators in descending order of precedence, together with wha
 | 12 | ==, !=, <=> | NA | Arithmetic equivalence | Elementwise (see note) | 
 | 12 | eq, ne, cmp | NA | String equivalence | Elementwise (see note) | 
 | 13 | & | Left | Bitwise AND | Elementwise bitwise AND (see note) | 
-| 13 | |, ^ | Left | Bitwise OR and XOR | Elementwise bitwise logical OR and XOR | 
+| 13 | `|`, ^ | Left | Bitwise OR and XOR | Elementwise bitwise logical OR and XOR | 
 | 14 | && | Left | Lazy Boolean logical AND | Scalar (rejects multi-element PDLs) | 
-| 15 | || | Left | Lazy Boolean logical OR | Scalar (rejects multi-element PDLs) | 
+| 15 | `||` | Left | Lazy Boolean logical OR | Scalar (rejects multi-element PDLs) | 
 | 16 | .., ...  | (none) | Range list operators | Acts on stringified PDL | 
 | 17 | ?: | Right (Ternary) | Ternary conditional operator | LHS: Scalar (rejects multi-element PDLs); MHD, RHS: identical to perl scalars | 
 | 18 | = | Right | Assignment | Assignment-by-reference (does not copy) | 
