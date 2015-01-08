@@ -128,12 +128,53 @@ endelse
 # Perl conditional
 if ($value > $MAX) {
     print "Value too large\n";
-} elsif ($value < $MIN ) {
+} elsif ($value < $MIN) {
     print "Value too small\n";
 } else {
     print "Value is perfect\n";
 }
 ```
+
+But unlike IDL, Perl has other conditionals that can make the code read more natural. For example, the "unless" statement behaves as the complement to "if":
+
+```perl
+ if ( ! error() ) {
+     ... keep working ...
+ }
+
+ unless ( error() ) {
+     ... keep working ...
+ }
+```
+
+
+The second block reads more natural ("Unless there is an error, keep working"). Another way to make code more readable is to use Perl's post-fix notation for "if" and "unless":
+
+```perl
+  print "Warning: Value too large" if ( $value > $MAX );
+
+  keep_working() unless ( invalid($value) );
+```
+
+Again, this can read very natural ("Keep working unless there is a problem"). Postfix notation is often used to highlight an error condition (as in the first example) or to express (in the code) that you expect a particular statement to get executed most of the time (as in the second example).
+
+There is another conditional which will be familiar to C programmers:
+
+```perl
+ $result = ( valid($value) ? "ok" : "error" );
+```
+
+
+This is equivalent to the more verbose:
+
+```perl
+ if ( valid($value) ) {
+     $result = "ok";
+ } else {
+     $result = "error";
+ }
+```
+
 
 ## Loop constructs: for, foreach, while, until, do
 
@@ -175,7 +216,7 @@ name for brevity.
 There's also a three-element version of `for` that follows the C language rather
 than FORTRAN: 
 ```perl
-for($i=0; $i <do stuff> }
+for($i=0; $i < 50; $i++) { <do stuff> }
 ```
 
 This three-argument form of `for` has an initializer, a test, and an
@@ -473,204 +514,180 @@ Because perl has no other way of knowing if a perl scalar is meant as a number o
 
 Using IDL-like comparisons can be a trap for new users: eq evaluates its arguments in string context, and compares the strings lexically. This normally works OK, since the string representation of two equal numbers should themselves be equal. But it's very inefficient compared to == if you are trying to do arithmetic comparison. The related gt and lt operators don't work properly on numbers, because lexicographic (string) order is different than numeric order. 
 
-In general, use the 
+In general, use the <, ==, >, and <=> operators for numbers, and the related lt, eq, gt, and cmp operators for strings.
 
-**Prec.**
-**Op.**
-**Associativity**
-**Action on perl scalars**
-**Action on PDLs**
+## PDL variables and context
 
-1
-()
-NA
-Grouping and function evaluation
-Identical to perl scalars
+PDLs are strongly typed: when you create a PDL, it gets a particular representation and stays that way. The basic types are similar to the IDL types: byte, short, ushort, long, ulong, float, and double. (Complex numbers are supported as a subclass of PDL; see the appropriate section.) This fixed-type behavior is confusing to many perl users but should be familiar to you from your IDL experience.
 
-2
-->
-Left
-Dereference a ref or a method
-Dereference a method or slice a PDL
+Perl has three main contexts that affect the behavior of PDLs: arithmetic, boolean, and string.
 
-3
-++, --
-Either (Unary)
-Pre- or post- autoincrement/autodecrement
-Elementwise (but see note)
+- **Arithmetic context**:
+    is what you get if you use PDLs in the usual way -- adding, subtracting, and such. In numeric context, PDLs act “just like” IDL arrays: normal math operations act elementwise, and each array preserves its storage class (char/byte, short-int, long-int, float, double, etc.). 
+- **Boolean context**:
+    is what you get if you use a PDL in a branch statement like if or while or even the && and || operators. Multi-element PDLs are not allowed in this context; that is similar to IDL. Single-element PDLs are treated as TRUE if they are nonzero and FALSE if they are zero. This is different from IDL, which uses only the LSB of the number's binary representation to hold the boolean value. 
+- **String context**:
+    is what you get if you use a PDL with a perl operator that normally expects a string argument (like pattern matching or the eq operator or, most commonly, the print statement). When you use a PDL in string context, it's converted to a human-readable string suitable for printing. The string is, in general, not convertible back into a PDL without some effort. Because string conversion is intended for use with print, PDLs that are moderately large (more than elements) don't get converted -- the string that you get back is “TOO LONG TO PRINT”. String context is easy to remember as “just” a way to give you direct access to the output of print: use a PDL as if it were a string, and you get the string that would be printed. 
 
-4
-**
-Right
-Exponentiation
-Elementwise
+## Assignments and Dataflow
 
-5
-!
-Right (Unary)
-Logical negation
-Elementwise
+PDL maintains a notion of “data flow”, in which changes in the contents of one PDL automagically flow back to related PDLs. Dataflow is a natural generalization of concepts that exist in IDL, such as lvalue subfields. For example, in IDL, you can say
 
-5
-~
-Right (Unary)
-Bitwise negation
-Elementwise (operand is coerced to long int)
+```perl
+A(3:5) = [ 3, 4, 5 ]
+```
 
-5
-\
-Right (Unary)
-Return a ref to next scalar
-Identical to perl scalars
+to assign to a few elements of an array A; this represents a specialized form of dataflow, because the subfield operation returns a three-element array whose value flows into the original A. In PDL, the analogous construct works, but can also be split into parts:
 
-5
-+, -
-Right (Unary)
-Numeric no-op / numeric negation
-Elementwise
+```perl
+$b = $a->(3:5);
+$b .= pdl( 3, 4, 5 );
+```
 
-6
-=~, !~
-Left
-String operation binding
-Acts on stringified PDL
+There are two forms of assignment: expression assignment and elementwise assignment. The elementwise assignment (“.=”) copies elements individually into the lvalue. The expression assignment merely creates a new reference to the original data. Because dataflow is general, any routine that returns a locus in $a can be used in this way. For example,
 
-7
-*, /, %
-Left
-Multiply, divide, and modulus
-Elementwise (see note)
+```perl
+$a = zeroes(3,3);
+$a->diagonal(0,1) .= pdl(1,2,3);
+print $a;
+```
 
-7
-x
-Left
-Repetition operator
-Matrix multiplication 
+prints a diagonal (scaling) matrix:
 
-8
-+, -
-Left
-Addition and subtraction
-Elementwise
+```
+[
+ [1 0 0]
+ [0 2 0] 
+ [0 0 3]
+]
+```
 
-8
-.
-Left
-String concatenation
-Acts on stringified PDL
+If you want an actual copy of a PDL, you can explicitly ask for one:
 
-9
-<<, >>
-Left
-Bit-shift operator
-Elementwise (LHS is coerced to long int)
+```perl
+$a = $b->copy;
+```
 
-10
-Named
-Right (list operator)
-Named operators - various
-Act on stringified PDL (see note)
+## Headers and ancillary information
 
-11
-<, >, <=, >=
-NA
-Arithmetic comparison
-Elementwise (see note)
+### Variable Headers
 
-11
-lt, gt, le, ge
-NA
-String (lexical) comparisons
-Forbidden
+PDL variables contain more information than IDL variables. Each PDL has a “header” attached to it, for use in storing metadata about the PDL itself. The header is a hash ref (that is to say, a pointer to an array that's indexed by keyword). The header is not allocated until you use it for the first time. You can access the header with the gethdr, sethdr, hdr, and fhdr methods:
 
-12
-==, !=, <=>
-NA
-Arithmetic equivalence
-Elementwise (see note)
+```perl
+$a->sethdr(\%hdr);          # Set the header to an existing hash
+$hdr_ref = $a->gethdr       # Get a ref to the header.
+$hdr2 = $a->hdr_copy;       # Copy the header.
+$a->hdr->{CTYPE1} = "Lon";  # Set a header value (safely)
+$a->fhdr->{CtYpE2} = "Lat"; # Set FITS keyword (case insensitive)
+```
 
-12
-eq, ne, cmp
-NA
-String equivalence
-Elementwise (see note)
+hdr and fhdr automatically generate a header if there isn't one present: you just use it as if it exists already. If no header exists, then gethdr will return the undefined value. The only difference between hdr and fhdr is that fhdr creates a “tied hash” that acts syntactically like a hash but behaves like a FITS header -- in particular, it automatically includes SIMPLE and END cards, and the keywords are case-insensitive (normal hashes are case sensitive).
 
-13
-&
-Left
-Bitwise AND
-Elementwise bitwise AND (see note)
+### In-place flag
 
-13
-|, ^
-Left
-Bitwise OR and XOR
-Elementwise bitwise logical OR and XOR
+In addition to header information, there's a flag (the “inplace” flag) that you can set and clear in the PDL using the inplace method. The inplace flag is used to prevent unnecessary memory usage: if you say
 
-14
-&&
-Left
-Lazy Boolean logical AND
-Scalar (rejects multi-element PDLs)
+```perl
+$a = cos($b);          # normal usage
+```
 
-15
-||
-Left
-Lazy Boolean logical OR
-Scalar (rejects multi-element PDLs)
+then $a gets new memory allocated. Alternatively, you can say
 
-16
-.., ...
-(none)
-Range list operators
-Acts on stringified PDL
+```perl
+$a = cos($b->inplace); # in-place usage saves memory
+```
 
-17
-?:
-Right (Ternary)
-Ternary conditional operator
-LHS: Scalar (rejects multi-element PDLs); MHD, RHS: identical to perl scalars
+and $b will be modified in-place in memory. Rather than assign a new variable, you can even say just
 
-18
-=
-Right
-Assignment
-Assignment-by-reference (does not copy)
+```perl
+$b->inplace->cos;
+```
 
-19
-+=, etc.
-Right
-In-place arithmetic modifiers
-Elementwise
+and $b will be modified in place. You use inplace anywhere that, in IDL, you'd use temporary -- the difference is that temporary undefines its argument, while inplace keeps it around.
 
-20
-,, =>
-Left
-List separators
-Identical to Perl scalars
+If you want to make your own functions inplace-aware, you can either check the inplace flag explicitly or else use the new_or_inplace method to allocate your output variable:
+
+```perl
+$out = $in->new_or_inplace;
+... # (fill up $out here)
+return $out;
+```
+
+## Variable scoping
+
+In IDL subroutines, all variables are local: there's no way (short of using a common block) to get access to global variables. In perl, all variables are global by default -- if you want to hide them, you have to declare them local using the my modifier (as in “my $pi = 3;”). This is something of a trap for IDL users: it's easy to forget to localize your variables, and then scrozzle them somewhere else. On the other hand, this is a real boon for writing one-off routines. If you want an explicit reminder then you can say “use strict;” at the top of your subroutine or script -- see the perl documentation for details.
+
+You can fine-tune your variable scoping. The local modifier does run-time dynamic scoping, which comes in handy in special circumstances (and is described in the perlfunc man page); and the our modifier makes a variable local and static so that its value is preserved across calls to the same block of code.
+
+## Perl/PDL expressions and operators
+
+Perl has more operators than IDL does, and each operator's behavior has more nuances than those of IDL. Here is a brief catalog most of the perl operators. (See the 'perlop' man page for more). They're listed in descending order of precedence.
+
+Since the operators act slightly differently on PDLs and on perl scalars, they are listed separately. Most operators do more or less what you'd expect: they act elementwise where possible, and by stringifying the PDL where that makes the most sense. There are two notable exceptions: 'x', the repetition operator, is actually matrix multiplication when applied to PDLs; and '.=', the string concatenation operator, has been pre-empted for an elementwise assignment (see below).
+
+### Table of operators
+
+Here's a table of operators in descending order of precedence, together with what they do to normal Perl variables and to PDLs.
+
+
+| Prec.  | Op. | Associativity | Action on perl scalars | Action on PDLs | 
+|--------|-----|---------------|------------------------|----------------|
+| 1 | () | NA | Grouping and function evaluation | Identical to perl scalars
+| 2 | -> | Left | Dereference a ref or a method | Dereference a method or slice a PDL | 
+| 3 | ++, -- | Either (Unary) | Pre- or post- autoincrement/autodecrement | Elementwise (but see note) | 
+| 4 | ** | Right | Exponentiation | Elementwise | 
+| 5 | !  | Right (Unary) | Logical negation | Elementwise | 
+| 5 | ~ | Right (Unary) | Bitwise negation | Elementwise (operand is coerced to long int) | 
+| 5 | \ | Right (Unary) | Return a ref to next scalar | Identical to perl scalars | 
+| 5 | +, - | Right (Unary) | Numeric no-op / numeric negation | Elementwise | 
+| 6 | =~, !~ | Left | String operation binding | Acts on stringified PDL | 
+| 7 | *, /, % | Left | Multiply, divide, and modulus | Elementwise (see note) | 
+| 7 | x | Left | Repetition operator | Matrix multiplication | 
+| 8 | +, - | Left | Addition and subtraction | Elementwise | 
+| 8 | .  | Left | String concatenation | Acts on stringified PDL | 
+| 9 | <<, >> | Left | Bit-shift operator | Elementwise (LHS is coerced to long int) | 
+| 10 | Named | Right (list operator) | Named operators - various | Act on stringified PDL (see note) | 
+| 11 | <, >, <=, >= | NA | Arithmetic comparison | Elementwise (see note) | 
+| 11 | lt, gt, le, ge | NA | String (lexical) comparisons | Forbidden | 
+| 12 | ==, !=, <=> | NA | Arithmetic equivalence | Elementwise (see note) | 
+| 12 | eq, ne, cmp | NA | String equivalence | Elementwise (see note) | 
+| 13 | & | Left | Bitwise AND | Elementwise bitwise AND (see note) | 
+| 13 | |, ^ | Left | Bitwise OR and XOR | Elementwise bitwise logical OR and XOR | 
+| 14 | && | Left | Lazy Boolean logical AND | Scalar (rejects multi-element PDLs) | 
+| 15 | || | Left | Lazy Boolean logical OR | Scalar (rejects multi-element PDLs) | 
+| 16 | .., ...  | (none) | Range list operators | Acts on stringified PDL | 
+| 17 | ?: | Right (Ternary) | Ternary conditional operator | LHS: Scalar (rejects multi-element PDLs); MHD, RHS: identical to perl scalars | 
+| 18 | = | Right | Assignment | Assignment-by-reference (does not copy) | 
+| 19 | +=, etc.  | Right | In-place arithmetic modifiers | Elementwise | 
+| 20 | ,, => | Left | List separators | Identical to Perl scalars |
 
 ### Descriptions of operators
 
 Dereference operator ('->'): This is borrowed (and extended) from C's dereference-a-pointer-to-a-struct operator; it is a generic operator to dereference a method call or act on the object pointed to by a ref. Examples: 
     
+```perl
     $v1 = $hash->{VAR1};            # Get item from a hash ref
     $v2 = $array->[5];              # Get item from an array ref
     $pdl->wfits("foo.fits");        # method call
     $rad = $xy->pow(2)->sum->sqrt;  # Pipeline syntax
+```
     
 
 PDL also uses the single arrow operator to generate rectangular slices of large arrays: 
     
+```perl
     $subfield = $bigarray->(2,3:5); # items 3-5 from col. 2
+```
     
 
 Don't confuse the single-arrow with the double-arrow operator that's used to identify hash fields! (below) 
 
-Grouping and function evaluation ( '(' and ')' ): These act exactly like IDL parenthesis for expression grouping and function evaluation. They can also be used for extracting subsets of individual PDLs ('slicing'). 
+**Grouping and function evaluation ( '(' and ')' )**: These act exactly like IDL parenthesis for expression grouping and function evaluation. They can also be used for extracting subsets of individual PDLs ('slicing'). 
 
-Dereferencing ('->'): this is used to follow a reference and index an element -- for example '$a->[5]' will give the 6th element of a Perl list pointed to by a list ref called '$a'. 
+**Dereferencing ('->')**: this is used to follow a reference and index an element -- for example '$a->[5]' will give the 6th element of a Perl list pointed to by a list ref called '$a'. 
 
-Autoincrement and autodecrement ('++', '--'): These act like the C language autoincrement and autodecrement operators: they return their argument and (as a side effect) either increment or decrement it. Depending on placement, the side-effect happens before or after the value is grabbed (when operating on normal Perl scalars): 
+**Autoincrement and autodecrement ('++', '--')**: These act like the C language autoincrement and autodecrement operators: they return their argument and (as a side effect) either increment or decrement it. Depending on placement, the side-effect happens before or after the value is grabbed (when operating on normal Perl scalars): 
     
     $a = 5; 
     print ++$a, ", ";
@@ -682,19 +699,19 @@ will print “6, 6, 7”.
 
 WARNING: Because of a wart in the way that PDL functionality is grafted onto Perl, there is no difference between pre- and post-increment when you use a PDL. The reason is that PDLs are not handled as normal Perl scalars but as references to internal objects. Both pre- and post-increment operators return refs to the underlying PDL. Evaluating the term "$a++" has the same effect as "{ my $b = $a; $a+= 1; $b}", which defines a temporary variable (called "$b") and returns it (after incrementing $a). If $a is a PDL (rather than a Perl scalar), then both $a and $b get incremented by the "$a+=1", because $b is only a reference to the underlying data. Hence "$a++" and "++$a" yield the same result if $a is a PDL. 
 
-Exponentiation ('**'): works just as one might expect. The left-hand argument is the number being exponentiated, and it must be non-negative. The right-hand argument is the exponential, and can be integer or floating. 
+**Exponentiation (`**`)**: works just as one might expect. The left-hand argument is the number being exponentiated, and it must be non-negative. The right-hand argument is the exponential, and can be integer or floating. 
 
-Logical negation ('!'): works like the C operator, NOT the IDL "not" operator: nonzero elements get changed to 0, and zero elements get changed to 1. 
+**Logical negation ('!')**: works like the C operator, NOT the IDL "not" operator: nonzero elements get changed to 0, and zero elements get changed to 1. 
 
-Bitwise negation ('~'): works like the IDL "not operator" - inverts the bits of its argument, which is coerced into a long int first. Hence, "$a=pdl(5); print !$a" gives "0", while "$a=pdl(5); print ~$a" gives "-6". 
+**Bitwise negation ('~')**: works like the IDL "not operator" - inverts the bits of its argument, which is coerced into a long int first. Hence, "$a=pdl(5); print !$a" gives "0", while "$a=pdl(5); print ~$a" gives "-6". 
 
-Referencing ('\'): generates a ref (a Perl pointer) to its argument, which can be a PDL, a Perl scalar, a Perl list or hash, or even a subroutine. 
+**Referencing ('\')**: generates a ref (a Perl pointer) to its argument, which can be a PDL, a Perl scalar, a Perl list or hash, or even a subroutine. 
 
-Unary-plus and unary-minus ('+', '-'): IDL lets you specify unary-minus to change the sign of a constant or variable, but not unary-plus, which does nothing to its argument. In Perl, unary-plus is actually useful, because it forces numeric context - if you apply it to a string, the string will be converted to numeric format. 
+**Unary-plus and unary-minus ('+', '-')**: IDL lets you specify unary-minus to change the sign of a constant or variable, but not unary-plus, which does nothing to its argument. In Perl, unary-plus is actually useful, because it forces numeric context - if you apply it to a string, the string will be converted to numeric format. 
 
-String operation binding ('=~', '!~'): these are used to bind arguments to the string match and substitute operators. Perl has special syntax (called "regexp") syntax built right into the language (IDL implements regular expression mapping through function calls); these operators are used to bind a regular expression to an argument. They can be applied to PDLs, but the PDL gets stringified before the regexp operation. 
+**String operation binding ('=~', '!~')**: these are used to bind arguments to the string match and substitute operators. Perl has special syntax (called "regexp") syntax built right into the language (IDL implements regular expression mapping through function calls); these operators are used to bind a regular expression to an argument. They can be applied to PDLs, but the PDL gets stringified before the regexp operation. 
 
-Arithmetic multiply, divide, and mod ('*','/','%'): The mod (%) operator is a true mathematical modulus rather than the more common sign-inverting variety: $a % $b. is always on the interval [0,$b) provided that $b is positive, and on the interval ($b,0] provided that $b is negative. PDL generalizes mod a little further even than perl does: perl % always coerces its arguments to integers, while PDL % allows floating point operands. Hence, this little wrinkle: 
+**Arithmetic multiply, divide, and mod ('*','/','%')**: The mod (%) operator is a true mathematical modulus rather than the more common sign-inverting variety: $a % $b. is always on the interval [0,$b) provided that $b is positive, and on the interval ($b,0] provided that $b is negative. PDL generalizes mod a little further even than perl does: perl % always coerces its arguments to integers, while PDL % allows floating point operands. Hence, this little wrinkle: 
     
     print 3.3 % 2.7, ", ";
     print pdl(3.3) % pdl(2.7),"\n";
@@ -702,7 +719,7 @@ Arithmetic multiply, divide, and mod ('*','/','%'): The mod (%) operator is a tr
 
 prints “1, 0.6”. In general, if you use PDLs you get the more general behavior; but if you rely on it you must be careful always to use at least one PDL argument to %. 
 
-Repetition and matrix multiplication ('x'): When both arguments are ordinary perl scalars, 'x' is a useful repetition operator -- e.g. 
+**Repetition and matrix multiplication ('x')**: When both arguments are ordinary perl scalars, 'x' is a useful repetition operator -- e.g. 
     
     print "-" x 79;
     
@@ -719,11 +736,74 @@ will print a full line of 79 dashes -- but PDL co-opts it as matrix multiplicati
 
 In the last line, the "->(*1)" inserts a dummy dimension: $a is a 2-PDL, and $a->(*1) is a 1x2-PDL. 
 
-Addition and subtraction ('+', '-'): these work exactly as you expect. 
+**Addition and subtraction ('+', '-')**: these work exactly as you expect. 
 
-String concatenation ('.'): this is used for concatenating two strings together. Its arguments get converted to strings first. 
+**String concatenation ('.')**: this is used for concatenating two strings together. Its arguments get converted to strings first. 
 
-Bit-shift ('<<', '>>'): these are the C language bit-shift operators. The arguments are coerced into integer form. They work elementwise on PDLs, so (e.g.) "print pdl(1,2,3)<FILE>” operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O. 
+**Bit-shift ('<<', '>>')**: these are the C language bit-shift operators. The arguments are coerced into integer form. They work elementwise on PDLs, so (e.g.) "print pdl(1,2,3)<<1" will print "2,4,6".
+
+**Named perl operators**: Perl has a large number of built-ins that can be called as either functions (using “name(arg1,arg2,...)” syntax) or operators (using “name arg1,arg2,...” syntax). When you use those functions as operators, they get this precedence and associate on the right -- so “print splice @a,2” does the splice first and then the printing, just like you'd probably hope. In general, the built-ins are string operators so applying them to PDLs simply stringifies the PDL. Named operator syntax is in general deprecated because it is more confusing to read than function-call syntax. 
+
+**Arithmetic comparison and equality ('==', '!=', '<','>','<=','>=','<=>')**: These operators act elementwise, so you get out an array of values. For the normal comparison operators, all the elements are either 0 or 1, indicating the truth of the corresponding comparison. The spaceship operator ('<=>') deserves special mention. It returns -1, 0, or 1, depending on whether the first argument is smaller then, equal to, or greater than the second argument. You can use these operators with multi-element PDL variables to do threaded comparisons, just not in a Boolean context (which needs exactly one scalar value). 
+
+**String comparison and equality ('eq', 'ne', 'lt', 'gt', 'le', 'ge', 'cmp')**: These operators do not apply directly to PDLs, but they deserve special mention because they resemble the numeric comparison operators in FORTRAN and IDL. The string comparisons operate on perl scalars, and use lexical ordering rather than numerical ordering. That's great if you're (e.g.) sorting file names, but horrible if you're actually trying to do numeric comparisons. Don't be confused. 
+
+**bitwise logic ('&', '|', '^')**: these operators handle *bitwise* operations on integers, and are therefore very similar to the IDL logical operators ".and.", and ".or.". They are used for elementwise logical operations on PDLs. The bitwise nature of the operators can lead to confusion for people used to the more C-like short circuiting operators - for example, "5 && 2" returns true, but "5 & 2" returns false. 
+
+**Short-circuiting logic ('&&' and '||')**: these operators work almost exactly like their C counterparts - '&&' evaluates its left-hand side first, and if it is false then it returns the left-hand side and does not evaluate its right-hand side. This is different from the IDL ".and." and ".or." operators, which evaluate both arguments (complete with any side-effects) all the time. They are slightly more general than the C operators, in that the whole operator returns the short-circuiting argument (so that "$a || $b" will return whatever value is in $a, provided that value is true -- or whatever value is in $b otherwise). That way they are useful for contingent value selection - you don't have to set up a whole if/then/else construct if you want to supply a default value for something. The short-circuit operators are only useful for scalar values (normal Perl variables or PDLs that happen to have only one element), because they affect control flow. 
+
+**Range list operators ('..', '...')**: these generate Perl lists of numbers conveniently - hence you can say "for $i(1..5){ do_some_stuff($i); }" compactly. 
+
+**Ternary conditional ('? :')**: this is the C ternary conditional operator. you invoke it like this: "$a ? $b : $c". It will evaluate $a. If $a is true, it returns $b, otherwise $c. The ternary operator only works on scalar values, just like the short-circuit operators above. 
+
+**Assignment by reference ('=')**: This is the normal assignment operator for perl, and when you apply it to a PDL it will assign the whole PDL at once, as a reference, without copying any actual data. 
+
+**In-place arithmetic modifiers ('+=', etc.)**: these take the place of the IDL construct "I = I + 1" and similar. They modify the variable in place, and do not require any extra copying of data. 
+
+**List separators (',', '=>')**: The double-arrow ('=>') is a synonym for the normal list term separator ','. It is syntactic sugar to make Perl hash manipulation (analogous to IDL structure manipulation) easier to read. The '=>' is normally used to separate keywords and values in hash expressions. 
+
+# Loading your programs: .pdl files & .pm files
+
+PDL offers two main ways to access code. There's an autoloader that acts similar to the IDL !path mechanism (but streamlined), and of course the usual perl module syntax. Although the autoloader has some advantages over the IDL autoloader, it is mainly used for one-off code and project-specific development. General purpose, polished code tends to get collected into perl modules that are explicitly loaded at compile time. Both styles are discussed here.
+
+## Autoloader (.pdl) files
+
+The PDL autoloader acts similarly to the IDL autoloader and is a part of the perldl shell: if you are in perldl and run a subroutine (say foo) that isn't defined, then the autoloader searches your path for a file called foo.pdl and executes it in an attempt to load the subroutine. Note that, as in IDL, it's legal to have side-effects as the subroutine compiles!
+
+PDL's autoloader differs from IDL's in three ways:
+
+  - First, every file that you load gets watched and reloaded as necessary, so you don't have to say “.run foo” a lot if you're doing development, as you do in IDL. The files are checked just before the command prompt gets printed. Since the checking involves reading directories only, it's fast enough not to affect operations in normal use -- though you can switch off this behavior by setting a variable. 
+  - Second, the search path allows metacharacters that shorten the path string considerably. If you want to include a directory and all its subdirectories in the search path, you can say ”+dir” in the path. 
+  - Third, PDL separates the language and shell functionalities (something IDL does not do). The autoloader is part of the shell, and not normally part of the language itself. You can use PDL from simple perl scripts just by saying 
+
+```perl
+#!/usr/bin/perl
+use PDL;
+```
+
+at the top of the shell script. Then you can run the script from the command line (on UNIX-like systems) or by double-clicking it (on GUI systems). Such scripts do not have access to the autoloader by default. You can make them use the autoloader by saying
+```perl
+use PDL::AutoLoader;
+```
+near the top of the script. Such scripts have less control over which module is being run, but they have the advantage that they can use the same ad-hoc autoload tree that you might put together for interactive work.
+
+## Perl module (.pm) files
+
+When your quick-and-dirty code stabilizes and you consider publishing it, you will probably want to package it into a perl module. Perl modules must be explicitly loaded with the perl use statement, but they make it easy to collect related routines into one place, along with their documentation. They also afford a degree of version control that is not possible with an autoloader design.
+
+Object-oriented efforts are most naturally organized as modules; see the perltoot man page for details..
+
+There are standardized forms for documentation and version tracking within modules, and provisions for avoiding namespace pollution: the perl name space is hierarchical, so your module can hide its routines within its own part of the namespace, and not collide with other projects.
+
+# File I/O
+
+I/O from PDL is extremely flexible. The basic I/O routines built into perl are designed to make your life easy for ASCII I/O -- but there are several specific routines that help you read and write binary data, FITS files, and most standard image formats.
+
+## Basic perl I/O
+
+In IDL, you use FORTRAN file numbers to describe files on disk. In perl, you use filehandles -- ASCII identifiers that are associated with the file. Filehandles have no sigil, unlike variable names. They are case-sensitive. By convention, they are written in all-caps, to distinguish them from reserved words and such. When you start your perl program you have three filehandles open: STDOUT, STDERR, and STDIN. UNIX users will recognize those as the names of the three standard UNIX streams.
+
+The perl built-in file handling functions are described in detail in the perl documentation. The basic function calls are open and close for file handling, print and printf for unformatted and C-style formatted ASCII output, the “<FILE>” operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O.
 
 ## Images and collections of images
 
