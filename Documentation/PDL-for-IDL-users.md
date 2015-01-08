@@ -803,25 +803,29 @@ I/O from PDL is extremely flexible. The basic I/O routines built into perl are d
 
 In IDL, you use FORTRAN file numbers to describe files on disk. In perl, you use filehandles -- ASCII identifiers that are associated with the file. Filehandles have no sigil, unlike variable names. They are case-sensitive. By convention, they are written in all-caps, to distinguish them from reserved words and such. When you start your perl program you have three filehandles open: STDOUT, STDERR, and STDIN. UNIX users will recognize those as the names of the three standard UNIX streams.
 
-The perl built-in file handling functions are described in detail in the perl documentation. The basic function calls are open and close for file handling, print and printf for unformatted and C-style formatted ASCII output, the “<FILE>” operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O.
+The perl built-in file handling functions are described in detail in the perl documentation. The basic function calls are open and close for file handling, print and printf for unformatted and C-style formatted ASCII output, the `<FILE>` operator for unformatted ASCII input, write and read for fixed length (ala FORTRAN) ASCII I/O, and syswrite and sysread for unformatted binary I/O.
 
 ## Images and collections of images
 
 Image I/O, including FITS files, is via rpic and wpic, generalized image read/write routines that handle most standard formats including PNG, JPEG, GIF, PPM, FITS, Encapsulated PostScript, and others. Some simple ways to read and write FITS files are: 
 
+```perl
 $a = rpic("filename.fits"); # Works for other file formats too 
 
 $a->wpic("another-filename.fits"); # method syntax 
 
 wpic($a,"another-filename.fits"); # function syntax 
+```
 
 You can read in a long list of FITS files with: 
 
+```perl
 @files = <directory/*.fits>; # Example of UNIX-style globbing 
 
 @imgs = mrfits(@files); # @files is a list of file names. 
 
 $cube = rcube( \&rpic, @files ); 
+```perl
 
 The output of mrfits is a perl list, each element of which is the corresponding FITS file loaded into a PDL variable. The output of rcube is a single data cube loaded with all of the images stacked in the highest dimension, so it is more useful for a collcetion of uniformly sized files. 
 
