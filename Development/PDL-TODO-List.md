@@ -46,7 +46,7 @@ This is a short-term list. Please add things here that need to be done before
   * At the very least we could do with an overhaul of the build processr:
     1. there are a number of optional modules that have slightly-different
        ways of determining whether to be built or not.
-    2. there`s too much screen output during the `perl Makefile.PL' phase. This info is useful for testing/debugging/developing but:
+    2. there's too much screen output during the `perl Makefile.PL` phase. This info is useful for testing/debugging/developing but:
          1. should be made optional
          2. could be output at the end of the run rather than during it,
             to make it easier to track down what has/has not been decided
@@ -90,3 +90,38 @@ This is a short-term list. Please add things here that need to be done before
   * tests for new features of at, set, getdim
   * tests for PDL::Matrix
   * implement the new NiceSlice ideas (trailing modifiers, '/' diag, '
+  * implement the new NiceSlice ideas (trailing modifiers, '/' diag, `<-> xchg`, etc) 
+  * PDL::PP::Inline !!! 
+  * foo(zeroes(float,3))) and foo is defined only for byte doesn't work. ??? Doesn't it? 
+  * Dependencies on pdl.h everywhere 
+  * Reorganize Demos/TriD. 
+  * Transcendential functions should always return at least floats 
+  * [xvyz]rvals now act like zeroes - but they now act like constructors so $derived->xvals does not give you what you expect. Need to think about this some more. 
+  * PDL::IO::Pic should barf when converter not available 
+  * **** Quick: SV * must be allowed for OtherPars. 
+  * clean Dev.pm (perl is clever enough to know if it's in the build tree or outside) 
+  * PThread: if multithreading is turned on on a pdl after it has been incorporated into a transformation, there will probably be trouble worth of a coredump at some point. Watch out. 
+  * PP: fix phys pointers!! 
+  * PP: OtherTypes 
+  * PP: Input pars => dims (generalize "where") 
+  * clean .pd -> .c files 
+  * `->setdims` followed by ->set_datatype crashes 
+  * PDL::Trans objects, getting parents, etc. 
+  * Perl-level threading, use subs with indices etc. 
+  * document ->thread & no null. Document limitations and undefined things about the trans system. 
+  * Make PDL::PP and other documentation up to date. 
+  * DProf doesn't work with pdl for some reason.. check. 
+  * Remove the 'pdl' prefix from PDL/Core/*.c 
+  * local `$epsilon` used for 
+  * Dataflow + persistence 
+  * Improved COMPLEX NUMBER support 
+  * Improve pdl_whichdatatype and PDL::PP so we don't need to do stupid interconversions. 
+  * Clean up pdl_converttype and SvPDLV: we could do with a lot less pdl_mallocs. 
+  * DSA writer/header handling 
+  * sort ($x,$y,$z...) - 1D only -along some dimensions, by some rules. 
+  * Grow list -> (N+1) Dim 
+  * Matrix inverse (via following:) 
+  * linear system solver 
+  * Interpolation - 2D and 3D 
+  * Improve 3D 
+  * N-D plots 
