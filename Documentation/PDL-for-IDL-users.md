@@ -734,7 +734,7 @@ will print a full line of 79 dashes -- but PDL co-opts it as matrix multiplicati
     $ma = $m x $a->(*1);     # matrix times column OK (yields a scalar).
     
 
-In the last line, the "->(*1)" inserts a dummy dimension: $a is a 2-PDL, and $a->(*1) is a 1x2-PDL. 
+In the last line, the `->(*1)` inserts a dummy dimension: `$a` is a 2-PDL, and `$a->(*1)` is a 1x2-PDL. 
 
 **Addition and subtraction ('+', '-')**: these work exactly as you expect. 
 
