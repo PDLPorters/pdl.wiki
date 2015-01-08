@@ -89,7 +89,6 @@ This is a short-term list. Please add things here that need to be done before
   * make more routines 'bad value' aware
   * tests for new features of at, set, getdim
   * tests for PDL::Matrix
-  * implement the new NiceSlice ideas (trailing modifiers, '/' diag, '
   * implement the new NiceSlice ideas (trailing modifiers, '/' diag, `<-> xchg`, etc) 
   * PDL::PP::Inline !!! 
   * foo(zeroes(float,3))) and foo is defined only for byte doesn't work. ??? Doesn't it? 
