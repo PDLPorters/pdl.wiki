@@ -184,11 +184,11 @@ A standard conditional ("if-statement") in Perl behaves like the one in MATLAB, 
 ```matlab
  % MATLAB conditional
   if value > MAX
-     disp("Value too large")
+     disp('Value too large')
   elseif value < MIN
-     disp("Value too small")
+     disp('Value too small')
   else
-     disp("Value is perfect\n")
+     disp('Value is perfect\n')
   end
 ```
  
@@ -244,29 +244,44 @@ This is equivalent to the more verbose:
 
 # List of Matlab functions grouped
 
-Names of the functions can be looked up in the list of Matlab's functions. You might also consider checking out Matlab's online documentation.
+Names of the functions can be looked up in the [list of Matlab's
+functions](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/f16-6011.html).
+You might also consider checking out [Matlab's online documentation](http://www.mathworks.com/access/helpdesk/help/techdoc/index.html?/access/helpdesk/help/techdoc/).
 
 ## Desktop Tools and Development Environment
+
+### Startup and Shutdown
+
 | Feature  | Matlab  | Perl/PDL |
 |----------|---------|----------|
-| Startup and Shutdown          |
-| Command to terminate interactive session  | exit  | exit, quit, x, q |
-| Script file to run when closing  | finish  | Not available (?) |
-| Startup config file  | matlabrc  | .perldlrc |
-| Command Window and History |
-|         |           |      |
+| Command to terminate interactive session  | [exit](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/exit.html)  | [exit, quit, x, q](http://pdl.sourceforge.net/PDLdocs/perldl.html#terminating_perldl) |
+| Script file to run when closing  | [finish](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/finish.html)  | Not available (?) |
+| Startup config file  | [matlabrc](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/matlabrc.html)  | [.perldlrc](http://pdl.sourceforge.net/PDLdocs/perldl.html#the_startup_file____perldlrc) |
+
+### Command Window and History 
+
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
+|          |         |          |
 
 ## Data Import and Export
 
-| Feature  | Matlab  | Perl/PDL
-| Low-Level File I/O
-| Close a file  | fclose  | close
-| File attributes and path handling
-| Break a filename into path-and-name components  | fileparts  | File::Basename
-| Check that a file exists  |  ??? error-free open?  | -e operator
-| Search a directory tree  |  ???  | File::Find
+### Low-Level File I/O
+
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
+| Close a file  | [fclose](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/fclose.html)  | [close](http://perldoc.perl.org/functions/close.html) |
+
+### File attributes and path handling |
+
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
+| Break a filename into path-and-name components  | [fileparts](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/fileparts.html)  | [File::Basename](http://perldoc.perl.org/File/Basename.html) |
+| Check that a file exists  |  ??? error-free open?  | [-e operator](http://perldoc.perl.org/functions/-X.html) |
+| Search a directory tree  |  ???  | [File::Find](http://perldoc.perl.org/File/Find.html) |
 
 ## Mathematics
+
 | Feature  | Matlab  | Perl/PDL |
 |----------|---------|----------|
 | create a matrix of zeros  | zeros  | zeros, zeroes |
@@ -279,7 +294,11 @@ Names of the functions can be looked up in the list of Matlab's functions. You m
 | outer product  | a' * b  | outer |
 | sum of elements  | sum - along columns  | sumover - along 1st dimension (rows) |
 | generate linearly spaced vector  | linspace(a,b,n)  | zeroes(n)->xlinvals(a,b); |
-| Finding dimensions |
+
+### Finding dimensions
+
+| Feature  | Matlab  | Perl/PDL |
+|----------|---------|----------|
 | dimension sizes  | size  | shape or dims |
 | number of dimensions  | ndims  | ndims |
 | number of elements  | numel  | nelem |
@@ -300,15 +319,15 @@ Names of the functions can be looked up in the list of Matlab's functions. You m
 
 ## in ABC order
 
-    abs - Core perl abs works on PDLs as well
+    abs - [Core perl abs](http://perldoc.perl.org/functions/abs.html) works on PDLs as well
     cat - see pdl(), cat(), and append() for PDL routines
-    double - in PDL::Core
+    double - in [PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL)
     end - in Perl complex expressions are wrapped by curly braces { }, no end keyword is used
-    exit - Core perl exit, the finish.m probably maps to the END blocks in Perl
-    function - Core perl sub,
-    if - See the if statement in perldoc
-    length - no easy "get the size of the longest dimension" here, calculate as pdl($pdl->dims)->max, see dims in PDL::Core
-    magic - see http://search.cpan.org/dist/Math-MagicSquare-Generator or http://search.cpan.org/dist/Math-MagicSquare
+    exit - [Core perl exit](http://perldoc.perl.org/functions/exit.html), the finish.m probably maps to the END blocks in Perl
+    function - [Core perl sub](http://perldoc.perl.org/functions/sub.html),
+    if - See the *if* statement in perldoc
+    length - no easy "get the size of the longest dimension" here, calculate as pdl($pdl->dims)->max, see [dims in PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL#dims)
+    magic - see <http://search.cpan.org/dist/Math-MagicSquare-Generator> or <http://search.cpan.org/dist/Math-MagicSquare>
     max - see List::Util for lists
     repmat - see PDL dummy() and clump() methods
     size(A) - see PDL shape() method, also dims() which returns perl list and not PDL vector of values
@@ -316,7 +335,7 @@ Names of the functions can be looked up in the list of Matlab's functions. You m
     um2str
     unique - see PDL uniq() method for values and uniqvec() for unique(A,'rows')
     uniq_pairs
-    unix - Core perl qx{} or backtick
+    unix - [Core perl qx{} or backtick](http://perldoc.perl.org/perlop.html)
     zeros - see PDL zeros() 
 
 # Other terms
