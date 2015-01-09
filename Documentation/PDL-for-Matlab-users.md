@@ -352,5 +352,5 @@ In this section we will list all the [toolboxes](http://www.mathworks.com/produc
 
 ## Database Connectivity and Reporting
 
-Perl (and thus PDL) can use [DBI](http://dbi.perl.org/) and the database drivers in the [DBD::* namespace on CPAN](http://web.archive.org/web/20131123025018/http://search.cpan.org/search?query=dbd%3A%3A&mode=all).
+Perl (and thus PDL) can use [DBI](http://dbi.perl.org/) and the database drivers in the [DBD::* namespace on CPAN](http://search.cpan.org/search?query=dbd%3A%3A&mode=all).
 
