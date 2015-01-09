@@ -272,7 +272,7 @@ You might also consider checking out [Matlab's online documentation](http://www.
 |----------|---------|----------|
 | Close a file  | [fclose](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/fclose.html)  | [close](http://perldoc.perl.org/functions/close.html) |
 
-### File attributes and path handling |
+### File attributes and path handling
 
 | Feature  | Matlab  | Perl/PDL |
 |----------|---------|----------|
