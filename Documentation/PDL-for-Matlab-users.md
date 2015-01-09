@@ -6,7 +6,7 @@ If you are a MATLAB user, this page is for you. It explains the key differences 
 
 # Perl
 
-The key difference between MATLAB and PDL is **PERL**. 
+The key difference between MATLAB and PDL is **Perl**. 
 
 Perl is a general purpose programming language with thousands of modules freely available on the web. PDL is an extension of Perl. This gives PDL programs access to more features than most numerical tools can dream of. 
 
@@ -246,7 +246,7 @@ This is equivalent to the more verbose:
 
 Names of the functions can be looked up in the [list of Matlab's
 functions](http://www.mathworks.com/access/helpdesk/help/techdoc/ref/f16-6011.html).
-You might also consider checking out [Matlab's online documentation](http://www.mathworks.com/access/helpdesk/help/techdoc/index.html?/access/helpdesk/help/techdoc/).
+You might also consider checking out [Matlab's online documentation](http://www.mathworks.com/help/matlab/).
 
 ## Desktop Tools and Development Environment
 
