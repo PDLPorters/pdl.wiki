@@ -26,6 +26,7 @@ At the moment, only OpenGL is required, but many are recommended. In what follow
 
 Each dependency is discussed below, but here's a single command (or set of commands) to get them all installed: 
     
+```
     Ubuntu:
     sudo apt-get install libxi-dev libxmu-dev freeglut3-dev libgsl0-dev libnetpbm10-dev libplplot-dev \
           pgplot5 libterm-readline-perl-perl
@@ -33,73 +34,91 @@ Each dependency is discussed below, but here's a single command (or set of comma
     Ubuntu Dapper:
     sudo apt-get install libxi-dev libxmu-dev freeglut3-dev libgsl0-dev libnetpbm10-dev libplplot-dev \
           pgplot5 slatec-dev libterm-readline-perl-perl
-    
+```
 
 ### X Development Files
 
 If you use the X window system on an OS that primarily distributes precompiled libraries, you will likely need to install the X development libraries in order to get OpenGL to work. (This is arguably the most annoying part of the process for me.) 
     
-    Ubuntu:
-    #> sudo apt-get install libxi-dev libxmu-dev
+```shell
+    # Ubuntu:
+    > sudo apt-get install libxi-dev libxmu-dev
+```
     
 
 ### OpenGL, FreeGLUT
 
 PDL can perform 3D visualization with the TriD package, which requires OpenGL. Technically, PDL doesn't explicitly require OpenGL, but it does depend on POGL (Perl's OpenGL), which _does_ depend on OpenGL. 
     
-    Ubuntu:
-    #> sudo apt-get install freeglut3-dev
+```shell
+    # Ubuntu:
+    > sudo apt-get install freeglut3-dev
+```
     
 
 ### GSL
 
 GSL provides a complete scientific numerical library. PDL does not currently implement wrappers for all of GSL's functionality, but it's a goal of ours, and the stuff that is implemented is handy and highly recommended. Here's how to install GSL for various operating systems. 
     
-    Ubuntu:
-    #> sudo apt-get install libgsl0-dev
+```shell
+    # Ubuntu:
+    > sudo apt-get install libgsl0-dev
+```
     
 
 ### Netpbm
 
 Netpbm is useful for converting between image formats. If you can't find installation instructions for you OS here, you can hopefully find them at their Sourceforge project page: http://netpbm.sourceforge.net/ 
     
-    Ubuntu:
-    #> sudo apt-get install libnetpbm10-dev
+```shell
+    # Ubuntu:
+    > sudo apt-get install libnetpbm10-dev
+```
     
 
 ### PLplot
 
 PDL has two (three if you include OpenGL, four if you consider SDL, five if you count Karma) different libraries for visualizing your data. PLplot is a well written and currently supported library written in C. 
     
-    Ubuntu:
-    #> sudo apt-get install libplplot-dev
+```shell
+    # Ubuntu:
+    > sudo apt-get install libplplot-dev
+```
     
 
 ### PGPLOT
 
 PGPLOT is a fortran-based plotting library that has gotten a lot of use with PDL. It has a well-developed interface for PDL, so if you have a fortran compiler or can get your hands on a pre-compiled copy, it is a great way to graph your data. 
     
-    Ubuntu
-    #> sudo apt-get install pgplot5
+```shell
+    # Ubuntu
+    > sudo apt-get install pgplot5
+```
     
 
 ### Slatec
 
 Slatec is an ancient (circa '95) fortran library for matrix operations and general math. However, it is well tested and fast. 
     
-    Ubuntu Dapper
-    #> sudo apt-get install slatec-dev
+```shell
+    # Ubuntu Dapper
+    > sudo apt-get install slatec-dev
+```
     
 
 ### Term-Readline
 
 You'll want this for a nice perldl command-line. It will also enable the command-line history of the cpan shell, if that's not working for you. 
     
-    Ubuntu
-    #> sudo apt-get install libterm-readline-perl-perl
+```shell
+    # Ubuntu
+    > sudo apt-get install libterm-readline-perl-perl
+```
     
-    Arch Linux
-    #> sudo pacman -S perl-term-readline
+```shell
+    # Arch Linux
+    > sudo pacman -S perl-term-readline
+```
     
 
 ## Installing Necessary Perl Dependencies
@@ -110,8 +129,10 @@ PDL has a few Perl dependencies. If you plan on installing PDL straight from Sou
 
 Begin by firing up the CPAN shell. You'll want to do this with root/administrative privileges because it will eventually install files into some of your system folders. To start CPAN, issue a command like one of these: 
     
+```shell
     $> cpan       # as root/administrator
     $> sudo cpan  # if your systems uses sudo, like with Ubuntu
+```
     
 
 ### Side Note: Starting CPAN for the first time
@@ -440,11 +461,7 @@ Although
     
     make test
 
-, like all the other steps, will give lots of output, it will give a summary at the end of which tests failed. If you like, you can get lots of details on what worked and what didn't by running the individual tests with 
-    
-    prove
-
-, like this: 
+, like all the other steps, will give lots of output, it will give a summary at the end of which tests failed. If you like, you can get lots of details on what worked and what didn't by running the individual tests with `prove`, like this: 
     
     prove -vb t/fastraw.t
 
