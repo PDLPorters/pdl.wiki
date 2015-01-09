@@ -319,31 +319,31 @@ You might also consider checking out [Matlab's online documentation](http://www.
 
 ## in ABC order
 
-    abs - [Core perl abs](http://perldoc.perl.org/functions/abs.html) works on PDLs as well
-    cat - see pdl(), cat(), and append() for PDL routines
-    double - in [PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL)
-    end - in Perl complex expressions are wrapped by curly braces { }, no end keyword is used
-    exit - [Core perl exit](http://perldoc.perl.org/functions/exit.html), the finish.m probably maps to the END blocks in Perl
-    function - [Core perl sub](http://perldoc.perl.org/functions/sub.html),
-    if - See the *if* statement in perldoc
-    length - no easy "get the size of the longest dimension" here, calculate as pdl($pdl->dims)->max, see [dims in PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL#dims)
-    magic - see <http://search.cpan.org/dist/Math-MagicSquare-Generator> or <http://search.cpan.org/dist/Math-MagicSquare>
-    max - see List::Util for lists
-    repmat - see PDL dummy() and clump() methods
-    size(A) - see PDL shape() method, also dims() which returns perl list and not PDL vector of values
-    size(A, N) - see PDL dim() method
-    um2str
-    unique - see PDL uniq() method for values and uniqvec() for unique(A,'rows')
-    uniq_pairs
-    unix - [Core perl qx{} or backtick](http://perldoc.perl.org/perlop.html)
-    zeros - see PDL zeros() 
+ - abs - [Core perl abs](http://perldoc.perl.org/functions/abs.html) works on PDLs as well
+ - cat - see pdl(), cat(), and append() for PDL routines
+ - double - in [PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL)
+ - end - in Perl complex expressions are wrapped by curly braces { }, no end keyword is used
+ - exit - [Core perl exit](http://perldoc.perl.org/functions/exit.html), the finish.m probably maps to the END blocks in Perl
+ - function - [Core perl sub](http://perldoc.perl.org/functions/sub.html),
+ - if - See the *if* statement in perldoc
+ - length - no easy "get the size of the longest dimension" here, calculate as pdl($pdl->dims)->max, see [dims in PDL::Core](http://search.cpan.org/dist/PDL/Basic/Core/Core.pm.PL#dims)
+ - magic - see <http://search.cpan.org/dist/Math-MagicSquare-Generator> or <http://search.cpan.org/dist/Math-MagicSquare>
+ - max - see List::Util for lists
+ - repmat - see PDL dummy() and clump() methods
+ - size(A) - see PDL shape() method, also dims() which returns perl list and not PDL vector of values
+ - size(A, N) - see PDL dim() method
+ - um2str
+ - unique - see PDL uniq() method for values and uniqvec() for unique(A,'rows')
+ - uniq_pairs
+ - unix - [Core perl qx{} or backtick](http://perldoc.perl.org/perlop.html)
+ - zeros - see PDL zeros() 
 
 # Other terms
 
-    M-files - Modules in Perl with .pm extentsion and the package keyword at the beginning and/or *.pdl files (see PDL::AutoLoader)
-    Creating a matrix: $matrix = pdl( [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14 ,1] ] );
-    sum($matrix) will return 136
-    A' - transpose($matrix) from PDL::Basic 
+ - M-files - Modules in Perl with .pm extentsion and the package keyword at the beginning and/or *.pdl files (see PDL::AutoLoader)
+ - Creating a matrix: $matrix = pdl( [[16, 3, 2, 13], [5, 10, 11, 8], [9, 6, 7, 12], [4, 15, 14 ,1] ] );
+ - sum($matrix) will return 136
+ - A' - transpose($matrix) from PDL::Basic 
 
 # Toolbox
 
