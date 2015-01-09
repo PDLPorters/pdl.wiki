@@ -347,9 +347,10 @@ You might also consider checking out [Matlab's online documentation](http://www.
 
 # Toolbox
 
-In this section we will list all the toolboxes that can be added to Matlab and see how they map to solutions using Perl and PDL.
+In this section we will list all the [toolboxes](http://www.mathworks.com/products/product_listing/index.html) that can be added to Matlab and see how they map to solutions using Perl and PDL.
 
 
 ## Database Connectivity and Reporting
 
-Perl (and thus PDL) can use DBI and the database drivers in the DBD::* namespace on CPAN 
+Perl (and thus PDL) can use [DBI](http://dbi.perl.org/) and the database drivers in the [DBD::* namespace on CPAN](http://web.archive.org/web/20131123025018/http://search.cpan.org/search?query=dbd%3A%3A&mode=all).
+
