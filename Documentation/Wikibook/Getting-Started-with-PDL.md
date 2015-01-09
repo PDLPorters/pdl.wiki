@@ -7,12 +7,12 @@ The Contents of "Getting Started with PDL" are:
   3. [[Installing PDL Manually]] 
   4. [[The PDL environment]] 
   5. [[Reading and writing data]] 
-  6. 2 D Plotting 
+  6. 2D Plotting 
   7. [[Introduction to PDL Threading]] 
   8. Signal Processing. 
   9. Surface and Contour Plotting 
   10. Image processing 
-  11. 3 D Plotting 
+  11. 3D Plotting 
   12. PDL::PP Basics: [[Using Inline::Pdlpp|How to Learn PDL::PP using Inline::Pdlpp]] 
   13. Mapping 
   14. Plotting Irregularly Gridded Data. 
