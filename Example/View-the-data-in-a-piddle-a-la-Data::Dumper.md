@@ -1,3 +1,5 @@
+**FIXME**: PDL has a `->string` method that does this, but also handles columns widths so that the data is aligned along the columns.
+
 Sometimes you want to just view the data in piddle, but you don't have PDL::IO::Browser installed. What to do? From Craig DeForest comes this gem. It only looks like a piece of barbed wire, but it is even sharper. 
     
     
@@ -23,4 +25,3 @@ Sometimes you want to just view the data in piddle, but you don't have PDL::IO::
         print bigstring($bighonkingpdl,"%5g");
     
     
-FIXME: PDL has a `->string` method that does this, but also handles columns.
