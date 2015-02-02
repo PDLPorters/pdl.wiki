@@ -23,3 +23,4 @@ Sometimes you want to just view the data in piddle, but you don't have PDL::IO::
         print bigstring($bighonkingpdl,"%5g");
     
     
+FIXME: PDL has a `->string` method that does this, but also handles columns.
