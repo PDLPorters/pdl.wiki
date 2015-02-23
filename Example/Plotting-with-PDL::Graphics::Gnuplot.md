@@ -14,54 +14,25 @@ You load
     
     PDL::Graphics::Gnuplot
 
-in the usual way. Two symbols are exported by default: 
-    
-    gplot
-
-and 
-    
-    gpwin
-
-. The former is a catch-all entry point for plotting stuff with usual subroutine-calling syntax. The latter is a constructor for the object oriented interface. 
+in the usual way. Two symbols are exported by default: `gplot` and `gpwin`. The former is a catch-all entry point for plotting stuff with usual subroutine-calling syntax. The latter is a constructor for the object oriented interface.
 
 ## Plot syntax
 
-The main entry point for plotting is the 
-    
-    PDL::Graphics::Gnuplot::plot
+The main entry point for plotting is the `PDL::Graphics::Gnuplot::plot` method, which is also exported by default as `gplot`. It accepts three kinds of arguments: 
 
-method, which is also exported by default as 
-    
-    gplot
+### Plot options:
 
-. It accepts three kinds of arguments: 
+These are named options that affect the appearance or behavior of the plot as a whole. They include things like 2D/3D selection, location of the legend (called the "key" by `gnuplot` ), axis positioning and labeling, plot title, etc. You can set persistent plot options in the object itself with the `options` method, or just set transient ones on-the-fly in a call to `plot`. Plot options are supplied in a leading or trailing hash ref (or both) in the arg list. 
 
-Plot options: these are named options that affect the appearance or behavior of the plot as a whole. They include things like 2D/3D selection, location of the legend (called the "key" by 
-    
-    gnuplot
 
-), axis positioning and labeling, plot title, etc. You can set persistent plot options in the object itself with the 
-    
-    options
+### Curve options
 
-method, or just set transient ones on-the-fly in a call to 
-    
-    plot
+These are named options that affect an individual curve only, such as the curve style (set by the `with` option). Curve options can be run inline in the argument list, or can be supplied as a hash ref. 
 
-. Plot options are supplied in a leading or trailing hash ref (or both) in the arg list. 
+### Data
 
-Curve options: these are named options that affect an individual curve only, such as the curve style (set by the 
-    
-    with
-
-option). Curve options can be run inline in the argument list, or can be supplied as a hash ref. 
-
-Data: Data for each plot are passed in as a collection of PDLs or array refs, called a "tuple". Each element of a "tuple" is called a "column", and represents some parameter of the data to be plotted -- e.g. ordinate, abscissa, color, glyph size, or error bar extent. Most types of plot use 1-D data; higher dimensions are threaded over, so you can pass in a 2-D column to generate many lines on a plot. Some types of plot use 2-D columns - for example, a grid mesh to be plotted in 3-D, or an image. 
-The argument list to 
-    
-    plot
-
-thus contains: 
+Data for each plot are passed in as a collection of PDLs or array refs, called a "tuple". Each element of a "tuple" is called a "column", and represents some parameter of the data to be plotted -- e.g. ordinate, abscissa, color, glyph size, or error bar extent. Most types of plot use 1-D data; higher dimensions are threaded over, so you can pass in a 2-D column to generate many lines on a plot. Some types of plot use 2-D columns - for example, a grid mesh to be plotted in 3-D, or an image. 
+The argument list to `plot` thus contains: 
 
   * an optional hash ref containing plot options; 
   * Zero or more "curve blocks", each of which contains zero or more curve options followed by a tuple of data; 
@@ -73,7 +44,6 @@ Because the size of a tuple is not known in advance (and different tuple sizes c
     
     use PDL::Graphics::Gnuplot;
     gplot( xvals(5)**2 );
-    
 
 That should produce a simple plot on your default output device. On most systems, it will appear on your screen and look more-or-less like this: 
 
@@ -83,35 +53,10 @@ Different systems will render the plot slightly differently because they use dif
 
 ## Object Oriented plotting
 
-It is recommended that you use the object-oriented interface. The exported constructor 
-    
-    gpwin
-
-builds PDL::Graphics::Gnuplot objects, that represent a connection to a particular underlying gnuplot process. The objects store persistent options and other state, and you can use them to send the same plot to multiple devices (for example, to tweak a plot interactively so you like it, and then render it in a publication-quality form). The constructor takes, as its first argument, the *name* of the output device (what 
-    
-    gnuplot
-
-calles a "terminal") you want to use. The rest of the arguments are a collection of *terminal options* that modify the behavior of the terminal. Different terminals take different options. The 
-    
-    enhanced
-
-option is a flag (on terminals that support it) indicating that you expect to use LaTeX-like markup for font and formatting information in text strings. Other common options include 
-    
-    output
-
-(names an output file where appropriate), 
-    
-    size
-
-(specifies an output size for the plot, in one of many convenient units), and 
-    
-    font
-
-(names a system font and size to use by default for text markup on the plot). 
+It is recommended that you use the object-oriented interface. The exported constructor `gpwin` builds PDL::Graphics::Gnuplot objects, that represent a connection to a particular underlying gnuplot process. The objects store persistent options and other state, and you can use them to send the same plot to multiple devices (for example, to tweak a plot interactively so you like it, and then render it in a publication-quality form). The constructor takes, as its first argument, the *name* of the output device (what `gnuplot` calles a "terminal") you want to use. The rest of the arguments are a collection of *terminal options* that modify the behavior of the terminal. Different terminals take different options. The `enhanced` option is a flag (on terminals that support it) indicating that you expect to use LaTeX-like markup for font and formatting information in text strings. Other common options include `output` (names an output file where appropriate), `size` (specifies an output size for the plot, in one of many convenient units), and `font` (names a system font and size to use by default for text markup on the plot). 
     
     use PDL::Graphics::Gnuplot;
     $w = gpwin( wxt, enhanced=>1 ); # wxt is an anti-aliased X11 interactive terminal
-    
 
 Once you've defined an object, you can plot with it. 
     
@@ -126,19 +71,7 @@ should yield the following:
 
 ## Interactive plotting
 
-There are several interactive output terminals. The 
-    
-    wxt
-
-device is available on Gnu/Linux, MacOS, and Microsoft Windows, and allows you to pan and zoom the plot, and also to read off coordinates by placing the cursor over them. The 
-    
-    wxt
-
-and 
-    
-    x11
-
-terminals also let you read mouse input into your script. 
+There are several interactive output terminals. The `wxt` device is available on Gnu/Linux, MacOS, and Microsoft Windows, and allows you to pan and zoom the plot, and also to read off coordinates by placing the cursor over them. The `wxt` and `x11` terminals also let you read mouse input into your script. 
 
 You can read mouse input like this: 
     
@@ -148,23 +81,7 @@ You can read mouse input like this:
     ($x,$y,$status) = $w->read_mouse();
     
 
-The 
-    
-    read_mouse()
-
-call will die unless $w is an interactive device that can accept mouse input. On return, 
-    
-    $x
-
-and 
-    
-    $y
-
-are the scientific coordinates of the click (in polar coordinates, they are actually *r* and *theta*); and 
-    
-    $status
-
-is a hash containing mouse status. The "b" key points to the mouse button that was pressed, and the "m" key points to a string that indicates which, if any, modifier keys (like SHIFT) were pressed with the mouse button. 
+The `read_mouse()` call will die unless `$w` is an interactive device that can accept mouse input. On return, `$x` and `$y` are the scientific coordinates of the click (in polar coordinates, they are actually *r* and *theta*); and `$status` is a hash containing mouse status. The "b" key points to the mouse button that was pressed, and the "m" key points to a string that indicates which, if any, modifier keys (like SHIFT) were pressed with the mouse button. 
 
 You can also read in a polygon with a simple event loop: 
     
@@ -174,61 +91,27 @@ You can also read in a polygon with a simple event loop:
     $p = $w->read_polygon();
     
     
-    read_polygon
-
-is a simple event loop that lets the user input a polygon with simple editing ("DEL" key works) and returns the coordinates of its vertices in a PDL. You can modify the event loop to do pretty much anything, by passing in code refs to carry out actions when specific buttons are pressed. 
-
-  
+`read_polygon` is a simple event loop that lets the user input a polygon with simple editing ("DEL" key works) and returns the coordinates of its vertices in a PDL. You can modify the event loop to do pretty much anything, by passing in code refs to carry out actions when specific buttons are pressed. 
 
 
 ## Display-and-save plots
 
-If you are using object-oriented plotting, then you can generate and tweak your plot with an immediate display terminal like 
-    
-    wxt
-
-, 
-    
-    aqua
-
-, 
-    
-    x11
-
-, or even 
-    
-    dumb
-
-, then redirect the output to a publication-quality file format and replot directly to a file. You do it like this: 
+If you are using object-oriented plotting, then you can generate and tweak your plot with an immediate display terminal like `wxt`, `aqua`, `x11`, or even `dumb`, then redirect the output to a publication-quality file format and replot directly to a file. You do it like this: 
     
     $w = gpwin(wxt); # or any immediate display device
     $w->plot( with=>'points', xvals(5), xvals(5)**4 ); # or whatever
     $w->output( png, output=>"foo.png" );  # or pdf, or jpg, or whatever format you want
     $w->replot;
-    
 
-Remember that some formats, like 
-    
-    pdf
-
-, require you to close the plot window before the plot is fully written to disk. (This is a requirement of gnuplot itself): 
+Remember that some formats, like `pdf`, require you to close the plot window before the plot is fully written to disk. (This is a requirement of gnuplot itself): 
     
     $w->close;
-    
 
 will close the file. 
 
 # Basic examples of plot styles
 
-Gnuplot treats plot styles on a per-curve basis, but the plot must be in 2-D or 3-D mode. The mode is set with the 
-    
-    trid
-
-(synonym 
-    
-    3d
-
-) plot option flag (default value 0). If it is set to a true value the plot is in 3-D. 
+Gnuplot treats plot styles on a per-curve basis, but the plot must be in 2-D or 3-D mode. The mode is set with the `trid` (synonym `3d`) plot option flag (default value 0). If it is set to a true value the plot is in 3-D. 
 
 ## 2-D plots
 
@@ -238,7 +121,9 @@ In 2-D, most of the plotting styles accept one-dimensional columns of data, each
 
 These curve styles are the workhorses of scientific plotting. 
 
-lines and linespoints:These are basic connect-the-dots styles with and without glyphs at the data points themselves. 
+#### `lines` and `linespoints`
+
+These are basic connect-the-dots styles with and without glyphs at the data points themselves. 
     
      $x = xvals(101)/100;
      $y = cos( $x * 12 * 3.14 ) / (($x - 0.25)**2 + 0.2);
@@ -256,25 +141,16 @@ lines and linespoints:These are basic connect-the-dots styles with and without g
               with=>"lines",       legend=>"lines",        $y,
               with=>"linespoints", legend=>"linespoints", -$y
              );
-    
-    
-    
 
 [[/image/Lines.png]] [[/image/Lines2.png]] 
 
-steps, fsteps, and histeps: The "steps" styles are useful for displaying data domain bins directly. The 
-    
-    histeps
+#### `steps`, `fsteps`, and `histeps`
 
-style centers each range (Y) value on the corresponding domain location. The 
-    
-    steps
-
-style places each range value between its associated domain point and the next one. The 
-    
-    fsteps
-
-style places the range segment *before* the corresponding domain element. 
+The "steps" styles are useful for displaying data domain bins directly. The
+`histeps` style centers each range (Y) value on the corresponding domain
+location. The `steps` style places each range value between its associated
+domain point and the next one. The `fsteps` style places the range segment
+*before* the corresponding domain element. 
     
     $x = xvals(10);
     $y = pdl(7,2,1,4,3,6,5,0,9,8);
@@ -290,7 +166,9 @@ style places the range segment *before* the corresponding domain element.
 
 [[/image/Steps.png]] 
 
-filledcurves: There are several variants You can use filledcurves to draw a filled shape. If you feed in two columns of data, that is the default style: 
+#### `filledcurves`
+
+There are several variants You can use filledcurves to draw a filled shape. If you feed in two columns of data, that is the default style: 
     
     $t = xvals(6) * 3.14159 * 4 / 5;
     $x = cos($t); $y = sin($t);
@@ -334,18 +212,12 @@ You can also fill the distance between two different curves, by feeding a third 
 
 [[/image/Filled3.png]] 
 
-  
-
 
 ### Points, glyphs, and labels
 
 Basic point plots are OK, but there's so much *more*... 
 
-points: glyphs at (x,y) locations. Shouldn't you be using one of the 
-    
-    errorbars
-
-styles? 
+`points`: glyphs at (x,y) locations. Shouldn't you be using one of the `errorbars` styles? 
     
     $w=gpwin(png, output=>"points.png", size=>[5,3,'in'],font=>',11');
     $w->plot(title=>"Points. Yawn.",xlab=>"X value", ylab=>"Y value", 
@@ -356,10 +228,9 @@ styles?
 
 [[/image/Points.png]] 
 
-  
 
 
-dots: tiny points at (x,y) locations - useful for scatterplots. On pixelated devices like PNG or the screen, scatterplots can get overwhelmed quickly (this one does!) -- but on a high resolution device like a PDF, they are far more useful. 
+`dots`: tiny points at (x,y) locations - useful for scatterplots. On pixelated devices like PNG or the screen, scatterplots can get overwhelmed quickly (this one does!) -- but on a high resolution device like a PDF, they are far more useful. 
     
     $a = rfits("/usr/local/src/PDL/m51.fits");
     $b = $a->convolveND(ones(9,9)/81);
@@ -370,7 +241,7 @@ dots: tiny points at (x,y) locations - useful for scatterplots. On pixelated dev
 
 [[/image/Dots.png]] 
 
-circles: useful for filled circles, outlined circles, or both. 
+`circles`: useful for filled circles, outlined circles, or both. 
     
     $x = xvals(51);
     $y = sin($x/5);
@@ -383,7 +254,7 @@ circles: useful for filled circles, outlined circles, or both.
 
 [[/image/Circles.png]] 
 
-ellipses:accepts x, y, major_diameter, minor_diameter, angle. If you omit the angle the major diameter is horizontal. If you omit the minor diameter, the ellipses are circles. 
+`ellipses`: accepts x, y, major_diameter, minor_diameter, angle. If you omit the angle the major diameter is horizontal. If you omit the minor diameter, the ellipses are circles. 
 
 Notice that the major diameter as delivered doesn't have to be the actual major diameter of the ellipse -- the ellipses at the left hand side of the plot have a "major diameter" that is small than their "minor diameter". 
     
@@ -398,7 +269,8 @@ Notice that the major diameter as delivered doesn't have to be the actual major 
 
 [[/image/Ellipses.png]] 
 
-labels:Places text labels at (x,y) locations on your plot. You can also vary the size and color of the labels by feeding in additional columns. 
+`labels`: Places text labels at (x,y) locations on your plot. You can also vary the size and color of the labels by feeding in additional columns. 
+
 The example text here shows both how to place generic labels around the field, and also how to modify their size. It's a little awkward - you have to use the enhanced text mode to do so. That requires using a "{/=<fontsize> foo}" string for each "foo" you want plotted. We generate it on the fly with Perl's 
     
     map {} @list
