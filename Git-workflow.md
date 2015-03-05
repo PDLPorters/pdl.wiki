@@ -1,4 +1,4 @@
-# Git workflow
+# Merging a topic branch
 
 Say you have a remote called `origin` which points to a PDL repository that has a topic branch called `enable-widgets` that you want to bring in to the `master` branch.
 
