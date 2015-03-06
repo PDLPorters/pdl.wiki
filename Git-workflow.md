@@ -6,7 +6,7 @@ First, you want to fetch the branches from the git repository.
 ```shell
 git fetch origin
 ```
-This will allow you to access all the branches that are currently at the `origin` remote. You can check by running `git branch -v`.
+This will allow you to access all the branches that are currently at the `origin` remote. You can check which branches are available by running `git branch -v`.
 
 Now you need to choose the branch that you want to merge the commits on to. We'll go with bringing in the commits to the `master` branch:
 ```shell
