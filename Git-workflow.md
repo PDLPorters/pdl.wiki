@@ -13,14 +13,12 @@ Now you need to choose the branch that you want to merge the commits on to. We'l
 git checkout master
 ```
 
-Finally, we bring in the commits from the feature branch `enable-widgets` and place them on top of the current state of `master`:
+Finally, we bring in the commits from the feature branch `enable-widgets` and merge them on top of the current state of `master`:
 ```shell
-git merge --ff-only enable-widgets
+git merge enable-widgets
 ```
 
 Now you can push the commits on `master` to the repository you want:
 ```shell
 git push origin master
 ```
-
-Note: to understand what the `--ff-only` option does, you can read <http://ariya.ofilabs.com/2013/09/fast-forward-git-merge.html>.
