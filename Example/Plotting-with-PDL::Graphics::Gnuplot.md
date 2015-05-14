@@ -10,11 +10,7 @@ Here we include some cookbooks and recipes for simple plots.
 
 # Basics
 
-You load 
-    
-    PDL::Graphics::Gnuplot
-
-in the usual way. Two symbols are exported by default: `gplot` and `gpwin`. The former is a catch-all entry point for plotting stuff with usual subroutine-calling syntax. The latter is a constructor for the object oriented interface.
+You load `PDL::Graphics::Gnuplot` in the usual way. Two symbols are exported by default: `gplot` and `gpwin`. The former is a catch-all entry point for plotting stuff with usual subroutine-calling syntax. The latter is a constructor for the object oriented interface.
 
 ## Plot syntax
 
@@ -41,9 +37,11 @@ The argument list to `plot` thus contains:
 Because the size of a tuple is not known in advance (and different tuple sizes can change the style of plot), you *must* place either a curve option or an empty hash in between separate tuples. Curve options are cumulative, so you don't have to re-enter them for each curve block if they don't change. The empty hash between tuples serves to delimit curve blocks that have the same curve options. 
 
 ## The simplest plot
-    
+
+```perl
     use PDL::Graphics::Gnuplot;
     gplot( xvals(5)**2 );
+```
 
 That should produce a simple plot on your default output device. On most systems, it will appear on your screen and look more-or-less like this: 
 
@@ -54,16 +52,19 @@ Different systems will render the plot slightly differently because they use dif
 ## Object Oriented plotting
 
 It is recommended that you use the object-oriented interface. The exported constructor `gpwin` builds PDL::Graphics::Gnuplot objects, that represent a connection to a particular underlying gnuplot process. The objects store persistent options and other state, and you can use them to send the same plot to multiple devices (for example, to tweak a plot interactively so you like it, and then render it in a publication-quality form). The constructor takes, as its first argument, the *name* of the output device (what `gnuplot` calles a "terminal") you want to use. The rest of the arguments are a collection of *terminal options* that modify the behavior of the terminal. Different terminals take different options. The `enhanced` option is a flag (on terminals that support it) indicating that you expect to use LaTeX-like markup for font and formatting information in text strings. Other common options include `output` (names an output file where appropriate), `size` (specifies an output size for the plot, in one of many convenient units), and `font` (names a system font and size to use by default for text markup on the plot). 
-    
+
+```perl
     use PDL::Graphics::Gnuplot;
     $w = gpwin( wxt, enhanced=>1 ); # wxt is an anti-aliased X11 interactive terminal
+```
 
 Once you've defined an object, you can plot with it. 
-    
+
+```perl
     $x = xvals(51)/50;
     $w = gpwin( png, output=>"PGG-points.png",size=>[320,240,'px'],font=>'Arial,9',enhanced=>1);
     $w->plot( {key=>'top center'}, legend=>"x^2", with=>"points", $x, $x**2 );
-    
+```
 
 should yield the following: 
 
@@ -74,38 +75,44 @@ should yield the following:
 There are several interactive output terminals. The `wxt` device is available on Gnu/Linux, MacOS, and Microsoft Windows, and allows you to pan and zoom the plot, and also to read off coordinates by placing the cursor over them. The `wxt` and `x11` terminals also let you read mouse input into your script. 
 
 You can read mouse input like this: 
-    
+
+```perl
     $r = sin(rvals(51,51)/5) + sin(xvals(51,51)/10); # Generate some data
     $w = gpwin(wxt);
     $w->image($r);
     ($x,$y,$status) = $w->read_mouse();
-    
+```
 
 The `read_mouse()` call will die unless `$w` is an interactive device that can accept mouse input. On return, `$x` and `$y` are the scientific coordinates of the click (in polar coordinates, they are actually *r* and *theta*); and `$status` is a hash containing mouse status. The "b" key points to the mouse button that was pressed, and the "m" key points to a string that indicates which, if any, modifier keys (like SHIFT) were pressed with the mouse button. 
 
 You can also read in a polygon with a simple event loop: 
-    
+
+```perl
     $r = sin(rvals(51,51)/5) + sin(xvals(51,51)/10); # Generate some data
     $w = gpwin(wxt);
     $w->image($r);
     $p = $w->read_polygon();
-    
-    
+```
+
 `read_polygon` is a simple event loop that lets the user input a polygon with simple editing ("DEL" key works) and returns the coordinates of its vertices in a PDL. You can modify the event loop to do pretty much anything, by passing in code refs to carry out actions when specific buttons are pressed. 
 
 
 ## Display-and-save plots
 
 If you are using object-oriented plotting, then you can generate and tweak your plot with an immediate display terminal like `wxt`, `aqua`, `x11`, or even `dumb`, then redirect the output to a publication-quality file format and replot directly to a file. You do it like this: 
-    
+
+```perl
     $w = gpwin(wxt); # or any immediate display device
     $w->plot( with=>'points', xvals(5), xvals(5)**4 ); # or whatever
     $w->output( png, output=>"foo.png" );  # or pdf, or jpg, or whatever format you want
     $w->replot;
+```
 
 Remember that some formats, like `pdf`, require you to close the plot window before the plot is fully written to disk. (This is a requirement of gnuplot itself): 
-    
+
+```perl
     $w->close;
+```
 
 will close the file. 
 
@@ -124,7 +131,8 @@ These curve styles are the workhorses of scientific plotting.
 #### `lines` and `linespoints`
 
 These are basic connect-the-dots styles with and without glyphs at the data points themselves. 
-    
+
+```perl
      $x = xvals(101)/100;
      $y = cos( $x * 12 * 3.14 ) / (($x - 0.25)**2 + 0.2);
      
@@ -141,6 +149,7 @@ These are basic connect-the-dots styles with and without glyphs at the data poin
               with=>"lines",       legend=>"lines",        $y,
               with=>"linespoints", legend=>"linespoints", -$y
              );
+```
 
 [[/image/Lines.png]] [[/image/Lines2.png]] 
 
@@ -151,7 +160,8 @@ The "steps" styles are useful for displaying data domain bins directly. The
 location. The `steps` style places each range value between its associated
 domain point and the next one. The `fsteps` style places the range segment
 *before* the corresponding domain element. 
-    
+
+```perl
     $x = xvals(10);
     $y = pdl(7,2,1,4,3,6,5,0,9,8);
     
@@ -162,14 +172,15 @@ domain point and the next one. The `fsteps` style places the range segment
          with=>"steps",   legend=>"steps",   $x+0.05, $y+0.05,
          with=>"fsteps",  legend=>"fsteps",  $x+0.10, $y+0.10
      );
-    
+```
 
 [[/image/Steps.png]] 
 
 #### `filledcurves`
 
 There are several variants You can use filledcurves to draw a filled shape. If you feed in two columns of data, that is the default style: 
-    
+
+```perl
     $t = xvals(6) * 3.14159 * 4 / 5;
     $x = cos($t); $y = sin($t);
     
@@ -177,12 +188,13 @@ There are several variants You can use filledcurves to draw a filled shape. If y
     $w->plot( title=>"Star with filledcurves", justify=>1, xlab=>"X", ylab=>"Y",
              with=>filledcurves, $x, $y 
       );
-    
+```
 
 [[/image/Star.png]] 
 
 Other two-column variants include distance to an axis or line, and distance from a point: 
-    
+
+```perl
     $w = gpwin(png, output=>"filled.png", size=>[5,3,'in'], font=>",11");
      
     $w->plot({title=>"Filled curves", xlab=>"X value", ylab=>"Y value",yrange=>[-1.5,1.5]},
@@ -195,20 +207,22 @@ Other two-column variants include distance to an axis or line, and distance from
     $w->plot({title=>"Filled to a point", xlab=>"X value", ylab=>"Y value", yrange=>[0,8]}, 
            with=>"filledcurves xy=5,6", legend=>"filledcurves xy=5,6", xvals(31)/3, 1 - sin(xvals(31)/3)
        );
-    
+```
 
 [[/image/Filled.png]] [[/image/Filled2.png]] 
 
 You can also fill the distance between two different curves, by feeding a third column into the tuple: 
-    
+
+```perl
     $x = xvals(10);
     $yhi = sin($x) + 4 + $x/10;
     $ylo = ($x**2)/50;
-     
+    
     $w = gpwin(png, output=>"filled3.png", size=>[5,3,'in'], font=>",11");
     $w->plot({yrange=>[0,8],title=>"Filled between curves", xlab=>"X value", ylab=>"Y value"},
         with=>"filledcurves", legend=>"filledcurves (3-tuple)", $x, $ylo, $yhi );
-    
+```
+
 
 [[/image/Filled3.png]] 
 
@@ -218,31 +232,34 @@ You can also fill the distance between two different curves, by feeding a third 
 Basic point plots are OK, but there's so much *more*... 
 
 `points`: glyphs at (x,y) locations. Shouldn't you be using one of the `errorbars` styles? 
-    
+
+```perl
     $w=gpwin(png, output=>"points.png", size=>[5,3,'in'],font=>',11');
     $w->plot(title=>"Points. Yawn.",xlab=>"X value", ylab=>"Y value", 
          wi=>"points", le=>"sine",  xvals(46)*8,  sin(xvals(46)*3.14159*2/45),
          wi=>"points", le=>"flat",  xvals(46)*8, pdl(0)
      );
-    
+```
 
 [[/image/Points.png]] 
 
 
 
 `dots`: tiny points at (x,y) locations - useful for scatterplots. On pixelated devices like PNG or the screen, scatterplots can get overwhelmed quickly (this one does!) -- but on a high resolution device like a PDF, they are far more useful. 
-    
+
+```perl
     $a = rfits("/usr/local/src/PDL/m51.fits");
     $b = $a->convolveND(ones(9,9)/81);
     $w=gpwin(png, output=>"dots.png", size=>[4,4],font=>",11");
     $w->plot(title=>"Image smear",xlab="Original image value", ylab=>"Smoothed image value",
           with=>'dots', $a->flat, $b->flat);
-    
+```
 
 [[/image/Dots.png]] 
 
 `circles`: useful for filled circles, outlined circles, or both. 
-    
+
+```perl
     $x = xvals(51);
     $y = sin($x/5);
     $r = cos($x/5) / 3;
@@ -250,14 +267,15 @@ Basic point plots are OK, but there's so much *more*...
     $w = gpwin(png, output=>"circles.png", size=>[5,3,'in'],font=>',11');
     $w->plot(title=>"Circles", xlab=>"X",ylab=>"Y",style=>"fill solid", 
            with=>"circles fillcolor palette", $x, $y, $r, $color);
-    
+```
 
 [[/image/Circles.png]] 
 
 `ellipses`: accepts x, y, major_diameter, minor_diameter, angle. If you omit the angle the major diameter is horizontal. If you omit the minor diameter, the ellipses are circles. 
 
 Notice that the major diameter as delivered doesn't have to be the actual major diameter of the ellipse -- the ellipses at the left hand side of the plot have a "major diameter" that is small than their "minor diameter". 
-    
+
+```perl
     $x = xvals(51)/50;
     $y = $x**2;
     $rmaj = sin($x*3.14159*2);
@@ -265,18 +283,21 @@ Notice that the major diameter as delivered doesn't have to be the actual major 
     $w = gpwin(png,output=>"ellipses.png", size=>[5,5,'in'],font=>',11');
     $w->plot(title=>"Ellipses", xlab=>"X value", ylab=>"Y value",j=>1,
        with=>"ellipses",$x,$y,$rmaj, $rmin);
-    
+```
 
 [[/image/Ellipses.png]] 
 
 `labels`: Places text labels at (x,y) locations on your plot. You can also vary the size and color of the labels by feeding in additional columns. 
 
 The example text here shows both how to place generic labels around the field, and also how to modify their size. It's a little awkward - you have to use the enhanced text mode to do so. That requires using a "{/=<fontsize> foo}" string for each "foo" you want plotted. We generate it on the fly with Perl's 
-    
+
+```perl
     map {} @list
+```
 
 construct. 
-    
+
+```perl
     $t = xvals(8)*2*PI/7;
     $x = 10*sin($t); $x(7).=0;
     $y = 10*cos($t); $y(7).=0;
@@ -288,20 +309,20 @@ construct.
                     with=>"labels",$x,$y,$labels);
     $w->plot(title=>"Labels with variable size",xr=>[-12,12],yr=>[-12,12],
                     with=>"labels", $x, $y, [ map { "{/=".(12+9*m/White/)."$_}" } @$labels]);
-    
+```
 
-  
 [[/image/Labels.png]] 
 
 vectors:You can plot vector fields using little arrows. See the gnuplot documentation for how to modify the arrows' style -- you can. 
-    
+
+```perl
     $xy = ndcoords(11,11)->clump(1,2) - 5; 
     $theta = 80*PI/180;
     $rotmat = pdl( [ cos($theta), sin($theta) ], [-sin($theta), cos($theta)]);
     $vec = $xy x $rotmat;
     $w=gpwin(png,output=>"vectors.png",size=>[4,4],font=>",11");
     $w->plot( {title=>"A simple vector field plot",j=>1}, with=>'vectors', $xy((0)), $xy((1)), $vec((0))/10, $vec((1))/10 );
-    
+```
 
 [[/image/Vectors.png]] 
 
@@ -310,7 +331,8 @@ vectors:You can plot vector fields using little arrows. See the gnuplot document
 Error bar plots are the bread-and-butter of correct scientific plotting, and there are many to choose from. Most of the styles can accept either a single error size (and create a symmetric error bar of that size, *relative* to each plotted point) or a pair of bounds (and create a not-necessarily-symmetric error bar between those *absolute* bounds for each plotted point). 
 
 yerrorbars, xerrorbars, xyerrorbars: these are the basic bread-and-butter point plots, with I-beam error bars in the vertical and/or horizontal directions. 
-    
+
+```perl
     $x = xvals(31);
     $y = $x**2 / 30;
     $dy1 = 10*cos($x/2);
@@ -332,7 +354,7 @@ yerrorbars, xerrorbars, xyerrorbars: these are the basic bread-and-butter point 
                       $x, $y/2-15, ($x-$dy1**2/10), ($x+$dy2**2/10), ($y-$dy1**2/3)/2-15, ($y+$dy2**2/3)/2-15
                    );
     $w->end_multi;
-    
+```
 
 [[/image/Xyerrorbars.png]] 
 
@@ -341,7 +363,8 @@ yerrorlines, xerrorlines, xyerrorlines: These work just like the errorbars plots
 boxerrorbars and boxxyerrorbars: boxes (see the histogram plots), only ... with errorbars added. 
 
 candlesticks and financebars: Candlestick style and stem-and-leaf style dual-error-bar plots. They're used for financial reporting, and also for describing slightly more about your error distribution than just mean and standard deviation. 
-    
+
+```perl
     $x = xvals(18)+ asin((xvals(18)-3)%7 <math>x^y</math> for <math>-10</math> and <math>y \in [0,1,2,3,4]</math>.
     $x = sequence(101)->xlinvals(-10,10);
     $y = sequence(1,5);
@@ -352,19 +375,20 @@ candlesticks and financebars: Candlestick style and stem-and-leaf style dual-err
     $leg = [map{sprintf("x^%d",$_)}(0..4)];
     $w=gpwin('png',(output=>'3dlines.png',size=>[8,5,'in'],enhanced=>1));
     $w->plot({title=>"3D line plot (x^y)",view=>$view,trid=>1,xlabel=>"X", ylabel=>"y (power)",zlabel=>"x^y"},{legend=>$leg,with=>'lines linewidth 3'},$x,$yp,$z);
-    
+```
 
 [[/image/3Dlines.png]] 
 
 ### Wireframe surface plots
 
 You can plot surfaces as a wireframe by feeding 2-D data into the "lines" command. 
-    
+
+```perl
     $rv = rvals(51,51)/25 * 3.14159 * 4;
     $z = cos($rv) / (0.25 + $rv/3.15159);
     $w = gpwin('png',output=>'3dgrid.png',size=>[8,5,'in'],enhanced=>1);
     $w->plot3d({title=>"'with lines' in 3D mode gives a grid"}, with=>'lines', $z);
-    
+```
 
   
 [[/image/3dgrid.png]] 
@@ -372,18 +396,20 @@ You can plot surfaces as a wireframe by feeding 2-D data into the "lines" comman
 ### True surface plots
 
 To plot a real surface, use "with pm3d" . In its simplest form you just feed in a single 2-D PDL and it will be automagically shaded using the default color map (you can use 'clut' to change the color map, or feed in color table parameters manually, just as with an image). 
-    
+
+```perl
     use PDL::Constants;
     $rv = rvals(51,51)/25 * PI * 4;
     $z = cos($rv) / (0.25 + $rv / PI);
     $w=gpwin('png',output=>'pm3d-simple.png',size=>[8,5,'in'], enhanced=>1);
     $w->plot3d({title=>"'with pm3d' with one 2-D PDL gives autoshading'"},with=>'pm3d',$z);
-    
+```
 
 [[/image/Pm3d-simple.png]] 
 
 You can distort the image by feeding in an XY coordinate for every point. 
-    
+
+```perl
     use PDL::Constants;
     $rv = rvals(51,51)/25 * PI * 4;
     $z = cos($rv) / (0.25 + $rv/PI);
@@ -391,7 +417,7 @@ You can distort the image by feeding in an XY coordinate for every point.
     $y = yvals($rv) ** 2;
     $w=gpwin('png', output=>'pm3d-distorted.png',size=>[8,5,'in'],enhanced=>1);
     $w->plot3d({title=>"'with pm3d' with sqrt scaling in x and y^{2} scaling in y"},with=>'pm3d',$x,$y,$z);
-    
+```
 
 [[/image/Pm3d-distorted.png]] 
 
@@ -410,7 +436,8 @@ You can distort the image by feeding in an XY coordinate for every point.
 ## Playing with axis direction and threading
 
 Here's an example involving plotting a vector field on top of an image. 
-    
+
+```perl
     ## Data setup
     $tails = ndcoords(10,10)->mv(0,-1);        # a grid
     $rel_heads = pdl(sin(sequence(10,10)/10*PI),
@@ -434,7 +461,7 @@ Here's an example involving plotting a vector field on top of an image.
              {title=>”video-indexing style image”, yrange=>[9.5,-0.1]}); # reverse direction of yrange
     
     $w->end_multi;
-    
+```
 
 [[/image/Axes.png]] 
 
@@ -445,7 +472,8 @@ Here's an example two-panel rendering of the geometry of several spacecraft in o
 This is a little more complicated than it has to be, to demonstrate a couple of types of iteration over glyph lists, and drawing arbitrary shapes using "with lines". The circular graticule, for example, could equally well be rendered in radial coordinate mode. 
 
 This code uses inline modifiers to the "with" specifier, which (as of PDL::Graphics::Gnuplot 1.3) still require interpolating Gnuplot command fragments into a string. That behavior should remain backward-compatible but will be replaced with hash ref parameter passing. 
-    
+
+```perl
     use PDL::NiceSlice; use PDL::Constants;
     
     ## Data entry
@@ -527,6 +555,6 @@ This code uses inline modifiers to the "with" specifier, which (as of PDL::Graph
     
     ### Close out window - necessary for some devices.  Also ends multiplot.
     $w->close;
-    
+```
 
 [[/image/Solar-system.png]] 
