@@ -141,7 +141,7 @@ complete as possible.
      filter those out as well:
 
      ```shell
-     find . -name '*.html' |xargs perl -pi -e 's/href="\.\//href="/;'
+     find . -name '*.html' |xargs perl -pi -e 's/href="\.\//href="/g;'
      ```
 
      if you mess something up you can always remake the html documents by going
