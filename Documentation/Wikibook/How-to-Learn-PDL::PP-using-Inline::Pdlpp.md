@@ -16,29 +16,48 @@ Enter Inline, and Inline::Pdlpp. You can read more about both of those on the we
 
 ### A Trivial Example
     
-    
-    #!/usr/bin/perl
-    use PDL;
-    use Inline qw( Pdlpp );
-    
-    # Most first programs in a language say 'Hello world!'
-    # For numerical programming, we show you how to write an incrementer.  :)
-    my $seq = sequence(5,2);
-    print "Original sequence: ", $seq, "\n";
-    print "Incremented: ", $seq->increment, "\n";
-    
-    __DATA__
-    
-    __Pdlpp__
-    
-    pp_def('increment',
-        Pars => 'in(); [o] out();',
-        Code =>
-            '
-                $out() = $in() + 1;
-            ',
-    );
-    
+```perl
+#!/usr/bin/perl 
+use PDL; 
+use Inline qw( Pdlpp ); 
+
+my $seq1 = sequence(4) + 1; my $seq2 = 2 + 3 * sequence(4);
+print "Original sequences: ", $seq1, $seq2, "\n";
+my ($sum, $mult) = accum($seq1, $seq2);
+print "Sum: $sum; Multiplicative accumulation: $mult\n";
+
+=head3 accum
+ Here's a little bit of syntactic sugar to make calling the function a bit 
+ more natural; otherwise we'd have to call the accumulator as 
+ $seq1->accum($seq2) 
+ which seems awkward. 
+=cut
+
+sub accum { 
+    my $piddle = shift;
+    $piddle->accum(@_);
+} 
+
+__DATA__
+
+__Pdlpp__
+
+pp_def('accum', 
+
+       Pars => 'a(n); b(n); [o] sum(); [o] mult();',
+       Code =>
+           '
+               $sum() = 0;
+               $mult() = 1;
+               loop(n) %{
+                   $sum() += $a() + $b();
+                   $mult() *= $a() * $b();
+               %}
+           ',
+
+
+); 
+```   
 
 An almost useless example, yes, but it demonstrates many things for us. 
 
@@ -51,33 +70,38 @@ The first argument is the name of the function and the remaining arguments are k
         
         (<dimension>); <var-name>(<dimension>); ...
 
-I've not used the dimension spec here; we'll get to that shortly. Output variables are preceded by [o], as in <pre>[o] <output-var-name>(<dimension>); ... and do not necessarily have to come at the end of the parameter specification. 
-  3. In order to access function parameters in the code itself, we use the syntax <pre>$<var>() The parentheses at this point may seem unnecessary, but they clarify the code under certain circumstances (se PDL::PP for details). 
+I've not used the dimension spec here; we'll get to that shortly. Output variables are preceded by [o], as in
+
+        [o] <output-var-name>(<dimension>); ... 
+
+and do not necessarily have to come at the end of the parameter specification. 
+  3. In order to access function parameters in the code itself, we use the syntax <pre>$<var>()</pre> The parentheses at this point may seem unnecessary, but they clarify the code under certain circumstances (se PDL::PP for details). 
   4. We only told PDL::PP what to do with a single input, but we were able to call the function on an array and it Does What I Mean. This is threading in action and helps to vastly simplify our code. 
 
 ### A Less Trivial Example
 
 Now we'll look at something almost as trivial: an accumulator that operates on two piddles and returns two results: 
 
-<pre>
+```perl
+#!/usr/bin/perl 
+use PDL; 
+use Inline qw( Pdlpp ); 
 
-  1. !/usr/bin/perl 
+my $seq1 = sequence(4) + 1; my $seq2 = 2 + 3 * sequence(4);
+print "Original sequences: ", $seq1, $seq2, "\n";
+my ($sum, $mult) = accum($seq1, $seq2);
+print "Sum: $sum; Multiplicative accumulation: $mult\n";
 
-use PDL; use Inline qw( Pdlpp ); 
-
-my $seq1 = sequence(4) + 1; my $seq2 = 2 + 3 * sequence(4); print "Original sequences: ", $seq1, $seq2, "\n"; my ($sum, $mult) = accum($seq1, $seq2); print "Sum: $sum; Multiplicative accumulation: $mult\n"; 
-
-  1. Here's a little bit of syntactic sugar to make calling the function a bit 
-  2. more natural; otherwise we'd have to call the accumulator as 
-  3. $seq1->accum($seq2) 
-  4. which seems awkward. 
+=head3 accum
+ Here's a little bit of syntactic sugar to make calling the function a bit 
+ more natural; otherwise we'd have to call the accumulator as 
+ $seq1->accum($seq2) 
+ which seems awkward. 
+=cut
 
 sub accum { 
-    
     my $piddle = shift;
     $piddle->accum(@_);
-    
-
 } 
 
 __DATA__ 
@@ -99,7 +123,7 @@ pp_def('accum',
     
 
 ); 
-
+```
 What's changed between this code and the last? Note the following: 
 
   1. We have multiple inputs, a and b. If we wanted to include even more, we would tac them onto the list. 
@@ -107,4 +131,6 @@ What's changed between this code and the last? Note the following:
   3. The inputs must be at least one-dimensional, and their dimension place-holder is specified in the parentheses in the Pars section. Notice that a and b have the same size for their dimension, so the place-holder (n) is the same. 
   4. To create a loop over a dimension, we use the loop construction:<pre>loop(<dimension>) %{ <looped code> %} Notice we don't have to reference the placeholder when accessing that element of a or b when working within the loop construction. 
 
-Both Inline::Pdlpp and PDL::PP have many more capabilities that I have not touched upon here. Hopefully now you have enough of a foot-hold to read through the PDL::PP documentation, and enough of a working template to experiment as you go along. Good luck and have fun! 
+Both Inline::Pdlpp and PDL::PP have many more capabilities that I have not touched upon here. Hopefully now you have enough of a foot-hold to read through the PDL::PP documentation, and enough of a working template to experiment as you go along. 
+
+Good luck and have fun! 
