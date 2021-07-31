@@ -41,15 +41,15 @@ This is a short-term list. Please add things here that need to be done before
     routines like fibonacci (i.e. those that have no input piddles). At present
     the code is doing stuff it needn't. It probably won't save much execution time,
     but might reduce code size/build time/...
-  * It would be great if, post 2.4.3, we could move from using
-    ExtUtils::MakeMaker to Module::Build
-  * At the very least we could do with an overhaul of the build processr:
+  * <s>It would be great if, post 2.4.3, we could move from using
+    ExtUtils::MakeMaker to Module::Build</s>
+  * At the very least we could do with an overhaul of the build process:
     1. there are a number of optional modules that have slightly-different
        ways of determining whether to be built or not.
-    2. there's too much screen output during the `perl Makefile.PL` phase. This info is useful for testing/debugging/developing but:
-         1. should be made optional
-         2. could be output at the end of the run rather than during it,
-            to make it easier to track down what has/has not been decided
+    2. <s>there's too much screen output during the `perl Makefile.PL` phase. This info is useful for testing/debugging/developing but</s>:
+         1. <s>should be made optional</s>
+         2. <s>could be output at the end of the run rather than during it,
+            to make it easier to track down what has/has not been decided</s>
 
 
   * Think about subclassed PDLs and how to stop them from breaking indexing
