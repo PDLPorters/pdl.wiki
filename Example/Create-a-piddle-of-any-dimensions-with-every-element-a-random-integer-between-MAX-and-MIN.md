@@ -1,10 +1,8 @@
-   perldl> $a = (( (zeroes( <dim> [, <dim> ..] ))->random * ( <max> - <min> + 1 )) + <min> )->floor
-    
+       perldl> $a = (( (random( <dim> [, <dim> ..] )) * ( <max> - <min> + 1 )) + <min> )->floor
 
 For example, a 5, 5, 3 piddle with random integers between 1000 and 500 
     
-       perldl> $a = (( (zeroes( 5, 5, 3 ))->random * ( 1000 - 500 + 1 )) + 500 )->floor
-       perldl> p $a
+       perldl> $a = (( (random( 5, 5, 3 )) * ( 1000 - 500 + 1 )) + 500 )->floor
        perldl> p $a
        [
         [
@@ -29,9 +27,3 @@ For example, a 5, 5, 3 piddle with random integers between 1000 and 500
          [831 874 662 965 601]
         ]
        ]
-    
-
-Per Chris Marshall, zeroes() is not needed to start the piddle. The following works just as well, with less typing 
-    
-       perldl> $a = (random(5,5,3)*(1000-500+1)+500)->floor
-    
