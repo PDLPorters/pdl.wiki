@@ -118,10 +118,7 @@ forum for discussing ideas, but not for organizing them. The
 [[Developer's Corner]] is a place for the developers and any other interested
 PDL folk to flesh-out and organize the directions for future development. 
 
-Please review and edit/update/delete items from the [[PDL TODO List]]. The TODO
-file from the PDL source tree has been dormant for too long. This wiki page
-contains the items from that file and a new TODO file will be implemented with
-current items. 
+Please use GitHub issues to track "to do" items, not a wiki page. 
 
 There is also a [[Roadmap]] to see where the project is going.
 
