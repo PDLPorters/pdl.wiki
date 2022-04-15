@@ -2,50 +2,10 @@ This page contains documentation and links related to the maintenance and develo
 
 [[TOC]]
 
-## Accessing the latest from Git
+## Developing PDL using Git
 
 The first step in developing PDL is getting the source files from the Git
-repository on Sourceforge. To begin, [you should install Git](http://git-scm.com/book/en/v2/Getting-Started-Installing-Git).
-Once you've done that, go to an appropriate directory and issue this command:
-
-```shell
-git clone git://pdl.git.sourceforge.net/gitroot/pdl/pdl
-```
-
-After running this command, you should have a copy of the current state of PDL
-in a subdirectory named `pdl`. You can then edit the files as you like. As you
-are going along, you should regularly commit your changes to your local
-repository by issuing a command like this:
-
-```shell
-git commit -a
-```
-
-at which point you will be put into your normal text editor so that you can
-explain what it is you've done so far. You should give a one-line summary of
-what this commit contains, followed optionally by more verbose paragraphs
-explaining some of the details. You should probably also occasionally check for
-any recent updates from other developers by pulling from the repository on
-sourceforge with a command like this:
-
-```
-git pull
-```
-
-I could go into further details, but I believe that most of this (and much more
-yet to be added) should be put into a PDL-Git best-practices page, so I will
-hold off for now.
-
-## Pushing commits
-
-Note that if you have developer access and you want to push your most recent
-work back to the repository at Sourceforge, you will need to set up your local
-repository's remote-configuration option to use the ssh protocol. A command
-along these lines should work:
-
-```shell
-git config remote.origin.url ssh://YOUR-USER-NAME@pdl.git.sourceforge.net/gitroot/pdl/pdl
-```
+repository on Sourceforge. To begin, [you should install Git](http://git-scm.com/book/en/v2/Getting-Started-Installing-Git). Then see the [PDL FAQ 4.11 I have gotten developer access to Git, how do I upload my changes?](https://metacpan.org/pod/PDL::FAQ#Q:-4.11-I-have-gotten-developer-access-to-Git,-how-do-I-upload-my-changes?).
 
 ## Modifying the Website
 
