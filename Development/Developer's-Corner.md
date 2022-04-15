@@ -76,45 +76,9 @@ git config remote.origin.url ssh://YOUR-USER-NAME@pdl.git.sourceforge.net/gitroo
 
 ## Modifying the Website
 
-Daniel did a big rewrite of the website, so many things do not work like they
-used to. The site now makes heavy use of PHP (instead of the previous Server
-Side Includes), and he also installed some Javascript libraries to make the
-banner, the front page slideshow, and the interactive installation
-instructions. If you want to make an edit to the website, here are the steps:
+As of April 2022, [pdl.perl.org](https://pdl.perl.org) is hosted by GitHub Pages from [github.com/PDLPorters/pdlporters.github.com](https://github.com/PDLPorters/pdlporters.github.com). See [their docs](https://pages.github.com/) for how to operate this.
 
-  1. pull the latest `pdl-www` git repository.
-  2. set up two convenience aliases (see below) in your `~/.bashrc` or `~/.profile`
-     or wherever is appropriate on your machine.
-  3. make your changes, use `pdl-www-sync-test` to push them to `/future`,
-     iterate until satisfied.
-  4. use `pdl-www-sync` to push your changes to the main site.
-  5. use the standard `git status`, `diff`, `add`, `commit`, and
-     `push origin master` commands to upload your changes to the git
-     repository.
-
-Here are the recommended aliases, where `USER` is your Sourceforge username, and
-we assume that `~/Build/PDL-WWW/` is the directory where the `pdl-www` git
-repository is stored on your machine.
-
-```shell
-alias pdl-www-sync-test='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs/future; cd -;'
-alias pdl-www-sync='cd ~/Build/PDL-WWW; rsync -avi --delete --exclude-from=rsync.excludes . USER,pdl@web.sourceforge.net:htdocs; cd -;'
-```
-
-The first of these aliases pushes your changes to the server and they are
-available at <http://pdl.perl.org/future>. This is important because you want
-to see how your changes will look with the PHP processor working and all of the
-image links correct, etc. If you are satisfied, then you can run the second
-one, which will push those changes to the main website. Note that you may wish
-to add the `-n` option to the `rsync` command at first, i.e.,
-
-```shell
-rysnc -avin <etc>
-```
-
-which just does a dry-run and does not actually push anything. This is helpful
-because of the `--delete` option, which will delete anything in the destination
-directory that is not excluded by the `rsync.excludes` file.
+As a temporary measure, there are redirecting HTML pages under `PDLdocs/` with `<link rel=canonical>` to tell Google to use MetaCPAN pages instead. Once Google searches for e.g. `whistogram` stop giving hits for pdl.perl.org those can safely be removed.
 
 ## Survey Results
 
