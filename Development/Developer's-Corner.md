@@ -116,59 +116,6 @@ which just does a dry-run and does not actually push anything. This is helpful
 because of the `--delete` option, which will delete anything in the destination
 directory that is not excluded by the `rsync.excludes` file.
 
-### Updating the Online Documentation
-
-To do this, you need to have some documentation to put online. At present this
-requires building PDL, so it is best to do this from a machine on which you can
-install all the optional libraries. The online documentation should be as
-complete as possible.
-
-  1. `perl Makefile.PL` (make sure there are no modules that will not be built)
-  2. `make`
-  3. `make doctest`
-  4. `cd blib/lib/PDL/HtmlDocs/PDL`
-  5. if `perl -V:perladmin` gives a personal email address that you don't want
-     in the header of every HTML file, then run:
-
-     ```shell
-     find . -name '*.html' |xargs perl -pi -e 's/mailto:email-adress//;'
-     ```
-
-     where `email-address` is the appropriately \escaped perladmin email address
-
-  6. if the links in `Index.html` look like `./API.html` instead of just
-     `API.html`, the current PHP link post-processor will mangle them, so
-     filter those out as well:
-
-     ```shell
-     find . -name '*.html' |xargs perl -pi -e 's/href="\.\//href="/g;'
-     ```
-
-     if you mess something up you can always remake the html documents by going
-     up a few directories and redoing the 'make doctest' step.
-
-  7. log into the SF shell service:
-
-     ```shell
-     ssh -t USER,pdl@shell.sourceforge.net create
-     ```
-
-  8. go to the PDL project webspace, and
-
-     ```shell
-     rm -rf PDLdocsOld
-     cp -R PDLdocs PDLdocsOld
-     ```
-
-  9. then on your local machine, upload the changes:
-
-     ```shell
-     rsync -avi --delete . USER,pdl@web.sourceforge.net:htdocs/PDLdocs
-     ```
-
-  10. if you're really nervous you can upload them to `htdocs/future/PDLdocs`
-      first and check them out at <http://pdl.perl.org/future>
-
 ## Survey Results
 
 Read the [[Results from the Fall 2009 Usage and Installation Survey]].
