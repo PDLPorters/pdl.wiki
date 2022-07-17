@@ -123,7 +123,8 @@ git rev-list --all --pretty=format:"%aN" |grep -v commit |sort -f |uniq -ciw8 |s
 ```
     
 As of 2022-Jul-18, after the release of PDL-2.080, this produced: 
-    
+
+```
    2279 Ed J
    1615 Chris Marshall
     576 Craig DeForest
@@ -189,4 +190,4 @@ As of 2022-Jul-18, after the release of PDL-2.080, this produced:
       1 Igor Vlasenko
       1 Father Chrysostomos
       1 Bryan Jurish
-    
+```    
