@@ -122,51 +122,71 @@ project operated under source control:
 git rev-list --all --pretty=format:"%aN" |grep -v commit |sort -f |uniq -ciw8 |sort -nr;
 ```
     
-
-As of 2013-Oct-12, with the release of PDL-2.007, this produced: 
+As of 2022-Jul-18, after the release of PDL-2.080, this produced: 
     
-      1411 Chris Marshall
-       526 Craig DeForest
-       350 Douglas Burke
-       213 Christian Soeller
-       208 David Mertens
-       176 Sisyphus
-       151 Henning Glawe
-       139 Derek Lamb
-        71 Jarle Brinchmann
-        60 Tim Jenness
-        56 Jim Edwards
-        51 John Cerney
-        50 Doug Hunt
-        48 Daniel Carrera
-        42 Rafael Laboissiere
-        42 Judd Taylor
-        36 Andres Jordan
-        33 Karl Glazebrook
-        23 Dima Kogan
-        15 data.collection
-        11 Robin Williams
-         9 Diab Jerius
-         7 Edward Baudrez
-         6 Joel Berger
-         6 Dov Grobgeld
-         4 olpc user
-         3 Tim Haines
-         3 Marc Lehmann
-         3 Bill Coffman
-         2 unknown
-         2 cosmic operator
-         2 Xavier Calbet
-         2 Tim Pickering
-         2 Matthew Kenworthy
-         2 C.Soeller
-         1 run4flat
-         1 rschwebel
-         1 djerius@cfa.harvard.edu
-         1 dhunt
-         1 William Parker
-         1 Tuomas J. Lukka
-         1 Shlomi Fish
-         1 Rob
-         1 Josh Narins
+   2279 Ed J
+   1615 Chris Marshall
+    576 Craig DeForest
+    350 Douglas Burke
+    300 Derek Lamb
+    213 Christian Soeller
+    204 Sisyphus
+    196 Zakariyya Mughal
+    194 David Mertens
+    153 Henning Glawe
+     71 Jarle Brinchmann
+     60 Tim Jenness
+     56 Jim Edwards
+     51 John Cerney
+     50 Doug Hunt
+     48 Daniel Carrera
+     42 Rafael Laboissiere
+     42 Judd Taylor
+     36 Dima Kogan
+     36 Andres Jordan
+     34 Karl Glazebrook
+     31 mohawk2
+     28 kmx
+     22 Diab Jerius
+     15 data.collection
+     12 Bas Couwenberg
+     11 Robin Williams
+      8 Zaki Mughal [sivoais]
+      7 Luis Mochan
+      6 Dov Grobgeld
+      4 shawnlaffan
+      4 olpc user
+      4 Tim Haines
+      4 Joel Berger
+      3 Marc Lehmann
+      3 Ingo Schmid
+      3 Bill Coffman
+      2 unknown
+      2 cosmic operator
+      2 Xavier Calbet
+      2 William Parker
+      2 Tim Pickering
+      2 Shawn Laffan
+      2 Reiner Herrmann
+      2 Petr Písař
+      2 Matthew Kenworthy
+      2 C.Soeller
+      1 run4flat
+      1 rschwebel
+      1 djerius@cfa.harvard.edu
+      1 dhunt
+      1 Vikas N Kumar
+      1 Tuomas J. Lukka
+      1 Thomas Klausner
+      1 Simon Reinhardt
+      1 Shlomi Fish
+      1 Rob
+      1 Pierre Masci
+      1 Matt Newville
+      1 Josh Narins
+      1 Jitka Plesníková
+      1 Jerry Leibold
+      1 Igor Vlasenko
+      1 Father Chrysostomos
+      1 Bryan Jurish
     
